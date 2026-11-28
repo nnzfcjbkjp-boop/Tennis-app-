@@ -67,10 +67,20 @@
     <!-- FINANCIEEL OVERZICHT -->
     <div class="dashboard-financieel">
 
-        <div class="dashboard-financieel-kop">
-            Financieel deze maand
-        </div>
+        <div class="dashboard-financieel-kop dashboard-financieel-header">
 
+    <span>Financieel deze maand</span>
+
+    <button
+        type="button"
+        id="toggleFinancieelBlur"
+        class="financieel-blur-knop"
+        onclick="toggleFinancieelBlur()"
+        aria-label="Bedragen verbergen">
+        ◉
+    </button>
+
+</div>
         <div class="dashboard-financieel-grid">
 
             <div class="dashboard-financieel-stat">
