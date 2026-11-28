@@ -2499,3 +2499,20 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { passive: true });
 
 });
+
+// Financiële bedragen verbergen of tonen
+
+function toggleFinancieelBlur() {
+
+    const financieel = document.querySelector(".dashboard-financieel");
+    const knop = document.getElementById("toggleFinancieelBlur");
+
+    const verborgen = financieel.classList.toggle("bedragen-verbergen");
+
+    knop.textContent = verborgen ? "◎" : "◉";
+
+    knop.setAttribute(
+        "aria-label",
+        verborgen ? "Bedragen tonen" : "Bedragen verbergen"
+    );
+}
