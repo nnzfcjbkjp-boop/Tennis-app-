@@ -2073,3 +2073,12 @@ html.standalone-mode {
     border-radius: 14px;
     font-size: 16px !important;
 }
+
+/* Type les: tekst centreren in het selectievak */
+
+#fabSubMenu select#popupType {
+    text-align: center !important;
+    text-align-last: center !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
