@@ -577,10 +577,10 @@ else if (type === "activiteit") {
             placeholder="Bijvoorbeeld: racket bespannen">
 
         <label>Datum</label>
-        <input
-            type="date"
-            id="activiteitDatum"
-            value="${vandaag()}">
+<input
+    type="date"
+    id="activiteitDatum"
+    value="${geselecteerdeKalenderDatum}">
 
         <label>Starttijd</label>
         <input
