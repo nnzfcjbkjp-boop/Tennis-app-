@@ -2109,3 +2109,110 @@ html.standalone-mode {
     filter: blur(8px);
     user-select: none;
 }
+
+
+/* POPUP APPNAAM AANPASSEN */
+
+.app-naam-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 10, 25, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+.app-naam-popup {
+    width: 100%;
+    max-width: 380px;
+    box-sizing: border-box;
+    padding: 24px;
+    border: 1px solid rgba(168, 240, 68, 0.25);
+    border-radius: 20px;
+    background: #1B294D;
+    color: white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.app-naam-popup-kop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.app-naam-popup-kop h3 {
+    margin: 0;
+    font-size: 20px;
+    color: white;
+}
+
+.app-naam-sluiten {
+    border: none;
+    background: transparent;
+    color: #AAB5CC;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.app-naam-popup p {
+    margin: 8px 0 22px;
+    color: #AAB5CC;
+    font-size: 14px;
+}
+
+.app-naam-popup label {
+    display: block;
+    margin-bottom: 9px;
+    color: #A8F044;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.app-naam-popup input {
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 1px solid #52618A;
+    border-radius: 12px;
+    outline: none;
+    background: #172443;
+    color: white;
+    font-size: 16px;
+}
+
+.app-naam-popup input:focus {
+    border-color: #A8F044;
+}
+
+.app-naam-acties {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.app-naam-acties button {
+    flex: 1;
+    height: 46px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.app-naam-annuleren {
+    background: #344363;
+    color: white;
+}
+
+.app-naam-opslaan {
+    background: #A8F044;
+    color: #0B1230;
+}
+
