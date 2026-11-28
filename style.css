@@ -51,11 +51,17 @@ body {
 }
 
 .dashboard-title {
-    display: block;
-    font-size: 30px;
-    font-weight: 800;
-    color: white;
-    letter-spacing: -.5px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    width: 100%;
+
 }
 
 .dashboard-date {
@@ -2150,6 +2156,13 @@ html.standalone-mode {
     color: white;
 }
 
+#appNaamTitel {
+
+    min-width: 0;
+
+    flex: 1;
+}
+
 .app-naam-sluiten {
     border: none;
     background: transparent;
@@ -2217,27 +2230,32 @@ html.standalone-mode {
 }
 
 .app-naam-bewerk {
+
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
-    width: 42px;
-    height: 36px;
+    width: 30px;
+
+    height: 30px;
+
     padding: 0;
 
-    border: 1.5px solid #A8F044;
-    border-radius: 12px;
-
-    background: rgba(168, 240, 68, 0.10);
-    color: #A8F044;
-
-    font-size: 19px;
-    font-weight: 600;
-
-    cursor: pointer;
     flex-shrink: 0;
 
-    transition: all 0.2s ease;
+    border: 1px solid #A8F044;
+
+    border-radius: 9px;
+
+    background: rgba(168, 240, 68, 0.08);
+
+    color: #A8F044;
+
+    font-size: 15px;
+
+    cursor: pointer;
 }
 
 .app-naam-bewerk:active {
