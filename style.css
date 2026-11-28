@@ -1628,7 +1628,7 @@ hr {
 
 .dashboard-maand-kop {
     display: flex;
-    align-items: center;
+    align-items: left;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
