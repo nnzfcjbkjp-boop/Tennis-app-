@@ -2082,3 +2082,30 @@ html.standalone-mode {
     padding-left: 15px !important;
     padding-right: 15px !important;
 }
+
+/* Financiële bedragen verbergen */
+
+.dashboard-financieel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.financieel-blur-knop {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    border: 1px solid rgba(168, 240, 68, .3);
+    border-radius: 10px;
+    background: #26365F;
+    color: var(--lime);
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.dashboard-financieel.bedragen-verbergen
+.dashboard-financieel-bedrag {
+    filter: blur(8px);
+    user-select: none;
+}
