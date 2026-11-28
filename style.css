@@ -887,7 +887,7 @@ hr {
     }
 
     .dashboard-title {
-        font-size: 28px !important;
+        font-size: 26px !important;
         line-height: 1.15;
     }
 
@@ -2214,5 +2214,34 @@ html.standalone-mode {
 .app-naam-opslaan {
     background: #A8F044;
     color: #0B1230;
+}
+
+.app-naam-bewerk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 36px;
+    padding: 0;
+
+    border: 1.5px solid #A8F044;
+    border-radius: 12px;
+
+    background: rgba(168, 240, 68, 0.10);
+    color: #A8F044;
+
+    font-size: 19px;
+    font-weight: 600;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    transition: all 0.2s ease;
+}
+
+.app-naam-bewerk:active {
+    background: rgba(168, 240, 68, 0.22);
+    transform: scale(0.94);
 }
 
