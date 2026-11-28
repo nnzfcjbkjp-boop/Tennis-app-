@@ -2452,4 +2452,50 @@ document.addEventListener("click", function(event) {
 
 }, true);
 
+// ===============================
+// SWIPE NAVIGATIE KALENDER
+// ===============================
 
+document.addEventListener("DOMContentLoaded", function () {
+
+    const kalender = document.getElementById("kalenderInhoud");
+
+    if (!kalender) return;
+
+    let startX = 0;
+    let startY = 0;
+
+    kalender.addEventListener("touchstart", function (event) {
+
+        startX = event.changedTouches[0].screenX;
+        startY = event.changedTouches[0].screenY;
+
+    }, { passive: true });
+
+    kalender.addEventListener("touchend", function (event) {
+
+        const eindX = event.changedTouches[0].screenX;
+        const eindY = event.changedTouches[0].screenY;
+
+        const verschilX = eindX - startX;
+        const verschilY = eindY - startY;
+
+        // Alleen horizontale swipes verwerken
+        if (Math.abs(verschilX) < 70) return;
+        if (Math.abs(verschilX) < Math.abs(verschilY) * 1.3) return;
+
+        if (verschilX < 0) {
+
+            // Swipe naar links = volgende maand
+            veranderKalenderMaand(1);
+
+        } else {
+
+            // Swipe naar rechts = vorige maand
+            veranderKalenderMaand(-1);
+
+        }
+
+    }, { passive: true });
+
+});
