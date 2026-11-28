@@ -2516,3 +2516,91 @@ function toggleFinancieelBlur() {
         verborgen ? "Bedragen tonen" : "Bedragen verbergen"
     );
 }
+
+
+function bewerkAppNaam() {
+    // Voorkom dat er meerdere vensters tegelijk verschijnen
+    if (document.getElementById("appNaamOverlay")) return;
+
+    const overlay = document.createElement("div");
+    overlay.id = "appNaamOverlay";
+    overlay.className = "app-naam-overlay";
+
+    overlay.innerHTML = `
+        <div class="app-naam-popup">
+            <div class="app-naam-popup-kop">
+                <h3>Naam aanpassen</h3>
+                <button type="button" class="app-naam-sluiten"
+                    aria-label="Sluiten">&times;</button>
+            </div>
+
+            <p>Geef je administratie een herkenbare naam.</p>
+
+            <label for="nieuweAppNaam">Naam van je administratie</label>
+            <input
+                type="text"
+                id="nieuweAppNaam"
+                maxlength="40"
+                value="${appNaam.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}"
+                autocomplete="off"
+            >
+
+            <div class="app-naam-acties">
+                <button type="button" class="app-naam-annuleren">
+                    Annuleren
+                </button>
+                <button type="button" class="app-naam-opslaan">
+                    Opslaan
+                </button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const invoer = document.getElementById("nieuweAppNaam");
+
+    function sluiten() {
+        overlay.remove();
+    }
+
+    function opslaanNaam() {
+        const nieuweNaam = invoer.value.trim();
+
+        if (!nieuweNaam) {
+            alert("De naam mag niet leeg zijn.");
+            invoer.focus();
+            return;
+        }
+
+        appNaam = nieuweNaam;
+        localStorage.setItem("appNaam", appNaam);
+
+        document.getElementById("appNaamTitel").textContent = appNaam;
+        document.title = appNaam;
+
+        sluiten();
+    }
+
+    overlay.querySelector(".app-naam-sluiten")
+        .addEventListener("click", sluiten);
+
+    overlay.querySelector(".app-naam-annuleren")
+        .addEventListener("click", sluiten);
+
+    overlay.querySelector(".app-naam-opslaan")
+        .addEventListener("click", opslaanNaam);
+
+    overlay.addEventListener("click", function(event) {
+        if (event.target === overlay) sluiten();
+    });
+
+    invoer.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") opslaanNaam();
+        if (event.key === "Escape") sluiten();
+    });
+
+    invoer.focus();
+    invoer.select();
+}
+
