@@ -18,7 +18,8 @@ let groepTarief =
 
 let btwPercentage =
     Number(localStorage.getItem("btwPercentage")) || 21;
-
+let appNaam =
+    localStorage.getItem("appNaam") || "Mijn lesadministratie 📋";
 let lessen =
     JSON.parse(localStorage.getItem("lessen")) || [];
     
@@ -78,10 +79,11 @@ let openKalenderBewerkLes = null;
 // =========================
 
 window.onload = function () {
-    
-    
-    toonDatum();
 
+    document.getElementById("appNaamTitel").textContent = appNaam;
+    document.title = appNaam;
+
+    toonDatum();
     document.getElementById("priveTarief").value =
         priveTarief;
 
