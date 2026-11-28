@@ -2159,8 +2159,8 @@ html.standalone-mode {
 #appNaamTitel {
 
     min-width: 0;
-
     flex: 1;
+    font-weight: 700;
 }
 
 .app-naam-sluiten {
