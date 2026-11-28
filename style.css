@@ -2263,3 +2263,10 @@ html.standalone-mode {
     transform: scale(0.94);
 }
 
+html,
+body {
+    overflow-x: hidden !important;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+}
+
