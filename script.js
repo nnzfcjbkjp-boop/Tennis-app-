@@ -411,7 +411,7 @@ function openSubMenu(type) {
         <div class="popup-title">🎾 Les toevoegen</div>
 
         <label>Datum</label>
-        <input type="date" id="popupDatum" value="${vandaag()}">
+        <input type="date" id="popupDatum" value="${geselecteerdeKalenderDatum}">
 
         <label>Tijd</label>
         <input type="time" id="popupTijd" value="${huidigeTijd()}">
@@ -806,21 +806,19 @@ function volgendeWeek() {
 function registreerLes() {
 
     const type =
-        document.getElementById(
-            "lesType"
-        ).value;
+        document.getElementById("lesType").value;
+
+    // Gebruik de geselecteerde agendadatum
+    document.getElementById("lesDatum").value =
+        geselecteerdeKalenderDatum;
 
     if (bewerkIndex !== null) {
 
         lessen[bewerkIndex].datum =
-            document.getElementById(
-                "lesDatum"
-            ).value;
+            document.getElementById("lesDatum").value;
 
         lessen[bewerkIndex].tijdstip =
-            document.getElementById(
-                "lesTijd"
-            ).value;
+            document.getElementById("lesTijd").value;
 
         lessen[bewerkIndex].type =
             type;
@@ -838,9 +836,7 @@ function registreerLes() {
 
         updateDashboard();
 
-        toonMelding(
-            "✅ Les gewijzigd"
-        );
+        toonMelding("✅ Les gewijzigd");
 
         return;
     }
