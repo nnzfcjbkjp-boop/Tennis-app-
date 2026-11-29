@@ -2332,3 +2332,14 @@ body {
 .nav-item[data-scherm="dashboard"] span {
     font-size: 28px;
 }
+
+.nav-item span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+}
+
+.nav-item span svg {
+    display: block;
+}
