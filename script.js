@@ -2627,3 +2627,29 @@ function navigeerNaar(scherm) {
         behavior: "instant"
     });
 }
+
+function navigeerNaar(scherm) {
+
+    document.querySelectorAll(".app-scherm").forEach(element => {
+        element.classList.remove("actief");
+    });
+
+    document.querySelectorAll(".nav-item").forEach(element => {
+        element.classList.remove("actief");
+    });
+
+    const doelScherm = document.getElementById(`scherm-${scherm}`);
+    const doelKnop = document.querySelector(
+        `.nav-item[data-scherm="${scherm}"]`
+    );
+
+    if (!doelScherm || !doelKnop) return;
+
+    doelScherm.classList.add("actief");
+    doelKnop.classList.add("actief");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+}
