@@ -397,6 +397,38 @@
             <div id="kalenderDagoverzicht" class="kalender-dagoverzicht"></div>
         </div>
     </div>
+    
+    <!-- SCHERM: ALLE LESSEN -->
+
+    <div class="card alle-lessen-card">
+
+    <div class="kalender-kop">
+        <h2 id="alleLessenTitel">
+            📚 Alle lessen (0)
+        </h2>
+
+        <button
+            type="button"
+            id="alleLessenToggle"
+            class="kalender-toggle"
+            onclick="toggleAlleLessen()">
+            ▼
+        </button>
+    </div>
+
+    <div id="alleLessenInhoud" style="display:none;">
+
+        <div id="alleLessenLijst"></div>
+
+        <button
+            class="alles-reset-button"
+            onclick="resetAlleLessen()">
+            🗑️ Wis alle lessen
+        </button>
+
+    </div>
+
+    </div>
 
 </div> <!-- Einde scherm-kalender -->
 
@@ -432,41 +464,6 @@
 <div id="fabSubMenu"></div>
 <div id="overlay" onclick="closePopup()"></div>
 
-
-<!-- SCHERM: ALLE LESSEN -->
-<div id="scherm-lessen" class="app-scherm">
-
-    <div class="card alle-lessen-card">
-
-    <div class="kalender-kop">
-        <h2 id="alleLessenTitel">
-            📚 Alle lessen (0)
-        </h2>
-
-        <button
-            type="button"
-            id="alleLessenToggle"
-            class="kalender-toggle"
-            onclick="toggleAlleLessen()">
-            ▼
-        </button>
-    </div>
-
-    <div id="alleLessenInhoud" style="display:none;">
-
-        <div id="alleLessenLijst"></div>
-
-        <button
-            class="alles-reset-button"
-            onclick="resetAlleLessen()">
-            🗑️ Wis alle lessen
-        </button>
-
-    </div>
-
-    </div>
-
-</div> <!-- Einde scherm-lessen -->
 
 <script src="script.js"></script>
 
@@ -613,13 +610,6 @@
             onclick="navigeerNaar('seizoen')">
         <span>◷</span>
         <small>Seizoen</small>
-    </button>
-
-    <button class="nav-item"
-            data-scherm="lessen"
-            onclick="navigeerNaar('lessen')">
-        <span>☷</span>
-        <small>Alle lessen</small>
     </button>
 
     <button class="nav-item"
