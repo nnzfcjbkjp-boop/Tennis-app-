@@ -2616,28 +2616,6 @@ function navigeerNaar(scherm) {
         element.classList.remove("actief");
     });
 
-    document.getElementById(`scherm-${scherm}`)
-        .classList.add("actief");
-
-    document.querySelector(`[data-scherm="${scherm}"]`)
-        .classList.add("actief");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "instant"
-    });
-}
-
-function navigeerNaar(scherm) {
-
-    document.querySelectorAll(".app-scherm").forEach(element => {
-        element.classList.remove("actief");
-    });
-
-    document.querySelectorAll(".nav-item").forEach(element => {
-        element.classList.remove("actief");
-    });
-
     const doelScherm = document.getElementById(`scherm-${scherm}`);
     const doelKnop = document.querySelector(
         `.nav-item[data-scherm="${scherm}"]`
