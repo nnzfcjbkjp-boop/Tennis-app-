@@ -1126,10 +1126,11 @@ hr {
         gap: 7px;
     }
 
-    #fabSubMenu .blok-tijden {
-        gap: 7px;
-    }
+   #fabSubMenu .blok-tijden {
+    gap: 7px;
 }
+
+} /* Sluit max-width: 768px */
 
 /* Extra compacte lesblokweergave op kleine telefoons */
 @media screen and (max-width: 480px) {
