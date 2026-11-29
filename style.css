@@ -2328,3 +2328,7 @@ body {
 .nav-item[data-scherm="seizoen"] span {
     font-size: 26px;
 }
+
+.nav-item[data-scherm="dashboard"] span {
+    font-size: 28px;
+}
