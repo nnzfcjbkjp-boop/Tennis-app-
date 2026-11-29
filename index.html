@@ -210,31 +210,6 @@
 
 <div id="beheerContainer">
             
-    <div class="instellingen-kolom">
-
-        <label>Groep (€)</label>
-
-        <input
-    id="groepTarief"
-    type="number"
-    onchange="slaInstellingenOp()">
-
-    </div>
-
-    <div class="instellingen-kolom btw-kolom">
-
-        <label>BTW (%)</label>
-
-        <input
-    id="btwPercentage"
-    type="number"
-    onchange="slaInstellingenOp()">
-
-        </div>
-
-    </div>
-    
-</div>
        
       <!-- Lesregistratie -->
 
@@ -520,6 +495,26 @@
 
     </div>
     
+    <div class="instellingen-kolom">
+    <label>Groep (€)</label>
+    <input
+        id="groepTarief"
+        type="number"
+        onchange="slaInstellingenOp()">
+</div>
+
+<div class="instellingen-kolom btw-kolom">
+    <label>BTW (%)</label>
+    <input
+        id="btwPercentage"
+        type="number"
+        onchange="slaInstellingenOp()">
+</div>
+</div> <!-- Einde tarievenkaart -->
+
+<div class="card">
+    <h2>Back-up & Herstel</h2>
+    
 <div id="backup-section" style="padding:16px;margin:16px 0;background:#162033;color:#f8fafc;border-radius:16px;border:1px solid #26354f;font-family:sans-serif;">
   <div style="font-weight:700;font-size:16px;margin-bottom:4px;">💾 Back-up & Herstel</div>
   <div style="font-size:13px;color:#94a3b8;margin-bottom:12px;">Bewaar een kopie van je lesadministratie of zet een eerder bestand terug.</div>
@@ -593,6 +588,7 @@
   });
 </script>
 
+</div> <!-- Einde back-upkaart -->
 </div> <!-- Einde scherm-instellingen -->
 
 <!-- ONDERSTE NAVIGATIE -->
