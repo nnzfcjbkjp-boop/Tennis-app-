@@ -122,6 +122,90 @@
 </div>
 
 </div> <!-- Einde dashboardkaart -->
+
+      <!-- Vandaag geregistreerd -->
+
+       <div class="card vandaag-card">
+
+            <h2>🕒 Vandaag geregistreerd</h2>
+
+            <div id="lessenLijst"></div>
+
+        </div>
+
+
+        <!-- Omzetverdeling -->
+
+       <div class="card">
+
+    <h2>📊 Omzetverdeling</h2>
+
+    <div class="regel">
+
+        <span>Omzet excl. btw</span>
+
+        <strong id="kaartExcl">
+            € 0,00
+        </strong>
+
+    </div>
+
+    <div class="regel">
+
+        <span>BTW vandaag</span>
+
+        <strong id="kaartBTW">
+            € 0,00
+        </strong>
+
+    </div>
+
+    <hr>
+
+    <div class="totaal-regel">
+
+        <span>Totaal incl. btw vandaag</span>
+
+        <strong id="kaartIncl">
+            € 0,00
+        </strong>
+
+    </div>
+
+    <hr>
+
+    <div class="totaal-regel">
+
+        <span>Totale omzet alle lessen</span>
+
+        <strong id="kaartTotaalOmzet">
+            € 0,00
+        </strong>
+
+    </div>
+
+    <div class="totaal-regel">
+
+        <span>Totale BTW alle lessen</span>
+
+        <strong id="kaartTotaalBTW">
+            € 0,00
+        </strong>
+
+    </div>
+
+    <div class="totaal-regel">
+
+        <span>Totaal aantal lessen</span>
+
+        <strong id="kaartTotaalLessen">
+            0
+        </strong>
+
+    </div>
+
+</div>
+ 
 </div> <!-- Einde scherm-dashboard -->
 
 <div id="beheerContainer">
@@ -358,7 +442,6 @@
 
 </div> <!-- Einde scherm-kalender -->
 
-
 <!-- SCHERM: SEIZOENSVOORTGANG -->
 <div id="scherm-seizoen" class="app-scherm">
 
@@ -369,89 +452,34 @@
 
 </div> <!-- Einde scherm-seizoen -->
 
-        <!-- Vandaag geregistreerd -->
+<!-- Meldingen -->
+<div id="toastMelding" class="toast"></div>
 
-       <div class="card vandaag-card">
+<!-- Actiemenu -->
+<button id="fab" onclick="toggleMenu()">+</button>
 
-            <h2>🕒 Vandaag geregistreerd</h2>
+<div id="fabMenu">
+    <button class="fab-item fab-les" onclick="openSubMenu('les')">
+        🎾 Les toevoegen
+    </button>
 
-            <div id="lessenLijst"></div>
+    <button class="fab-item fab-activiteit" onclick="openSubMenu('activiteit')">
+        📌 Activiteit toevoegen
+    </button>
 
-        </div>
+    <button class="fab-item fab-blok" onclick="openSubMenu('blok')">
+        📝 Lesblok toevoegen
+    </button>
 
-
-        <!-- Omzetverdeling -->
-
-       <div class="card">
-
-    <h2>📊 Omzetverdeling</h2>
-
-    <div class="regel">
-
-        <span>Omzet excl. btw</span>
-
-        <strong id="kaartExcl">
-            € 0,00
-        </strong>
-
-    </div>
-
-    <div class="regel">
-
-        <span>BTW vandaag</span>
-
-        <strong id="kaartBTW">
-            € 0,00
-        </strong>
-
-    </div>
-
-    <hr>
-
-    <div class="totaal-regel">
-
-        <span>Totaal incl. btw vandaag</span>
-
-        <strong id="kaartIncl">
-            € 0,00
-        </strong>
-
-    </div>
-
-    <hr>
-
-    <div class="totaal-regel">
-
-        <span>Totale omzet alle lessen</span>
-
-        <strong id="kaartTotaalOmzet">
-            € 0,00
-        </strong>
-
-    </div>
-
-    <div class="totaal-regel">
-
-        <span>Totale BTW alle lessen</span>
-
-        <strong id="kaartTotaalBTW">
-            € 0,00
-        </strong>
-
-    </div>
-
-    <div class="totaal-regel">
-
-        <span>Totaal aantal lessen</span>
-
-        <strong id="kaartTotaalLessen">
-            0
-        </strong>
-
-    </div>
-
+    <button class="fab-item fab-tarieven" onclick="openSubMenu('instellingen')">
+        ⚙️ Instellingen
+    </button>
 </div>
- 
+
+<div id="fabSubMenu"></div>
+<div id="overlay" onclick="closePopup()"></div>
+
+
 <!-- SCHERM: ALLE LESSEN -->
 <div id="scherm-lessen" class="app-scherm">
 
