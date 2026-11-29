@@ -2281,3 +2281,56 @@ body {
     display: block;
 }
 
+/* =========================
+   ONDERSTE NAVIGATIE
+========================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 650px;
+    height: 68px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #19264A;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    z-index: 1000;
+}
+
+.nav-item {
+    flex: 1;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: #B8C3DD;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.nav-item span {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.nav-item small {
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.nav-item.actief {
+    color: #A8F044;
+}
+
+.container {
+    padding-bottom: 100px;
+}
+
