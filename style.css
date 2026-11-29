@@ -2272,3 +2272,12 @@ body {
     touch-action: pan-y;
 }
 
+/* Navigatieschermen */
+.app-scherm {
+    display: none;
+}
+
+.app-scherm.actief {
+    display: block;
+}
+
