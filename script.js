@@ -20,6 +20,8 @@ let btwPercentage =
     Number(localStorage.getItem("btwPercentage")) || 21;
 let appNaam =
     localStorage.getItem("appNaam") || "Mijn lesadministratie 📋";
+let seizoenDoel =
+    Number(localStorage.getItem("seizoenDoel")) || 250;
 let lessen =
     JSON.parse(localStorage.getItem("lessen")) || [];
     
@@ -82,6 +84,8 @@ window.onload = function () {
 
     document.getElementById("appNaamTitel").textContent = appNaam;
     document.title = appNaam;
+    
+    document.getElementById("seizoenDoel").value = seizoenDoel;
 
     toonDatum();
     document.getElementById("priveTarief").value =
@@ -609,6 +613,54 @@ else if (type === "activiteit") {
 overlay.classList.add("open");
 popup.classList.add("open");
 
+}
+
+function slaSeizoenDoelOp() {
+    const nieuwDoel = Number(
+        document.getElementById("seizoenDoel").value
+    );
+
+    if (!Number.isInteger(nieuwDoel) || nieuwDoel < 1) {
+        toonMelding("⚠️ Vul een geldig seizoendoel in");
+        document.getElementById("seizoenDoel").value = seizoenDoel;
+        return;
+    }
+
+    seizoenDoel = nieuwDoel;
+
+    localStorage.setItem("seizoenDoel", seizoenDoel);
+
+    updateDashboard();
+    toonMelding("✅ Seizoendoel opgeslagen");
+}
+
+
+function updateSeizoensTotaal() {
+    const totaal = lessen.filter(les =>
+        ["prive", "groep"].includes(les.type)
+    ).length;
+
+    const percentage = Math.round(
+        (totaal / seizoenDoel) * 100
+    );
+
+    const resterend = Math.max(0, seizoenDoel - totaal);
+
+    document.getElementById("seizoenTotaalAantal").textContent = totaal;
+
+    document.getElementById("seizoenTotaalDoel").textContent =
+        `van ${seizoenDoel} lessen`;
+
+    document.getElementById("seizoenTotaalBalk").style.width =
+        `${Math.min(100, percentage)}%`;
+
+    document.getElementById("seizoenTotaalPercentage").textContent =
+        `${percentage}% voltooid`;
+
+    document.getElementById("seizoenTotaalResterend").textContent =
+        resterend === 0
+            ? "Seizoendoel behaald!"
+            : `${resterend} lessen resterend`;
 }
 
 // Instellingen opslaan vanuit popup
@@ -2140,6 +2192,7 @@ if (!openSeizoensDagen[dag]) {
     });
 
 document.getElementById("seizoensMonitor").innerHTML = seizoenHtml;
+updateSeizoensTotaal();
 
 tekenKalender();
 }
