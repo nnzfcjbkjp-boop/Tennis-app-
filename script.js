@@ -20,8 +20,8 @@ let btwPercentage =
     Number(localStorage.getItem("btwPercentage")) || 21;
 let appNaam =
     localStorage.getItem("appNaam") || "Mijn lesadministratie 📋";
-let seizoenDoel =
-    Number(localStorage.getItem("seizoenDoel")) || 250;
+let seizoenWeken =
+    Number(localStorage.getItem("seizoenWeken")) || 40;
 let lessen =
     JSON.parse(localStorage.getItem("lessen")) || [];
     
@@ -85,7 +85,7 @@ window.onload = function () {
     document.getElementById("appNaamTitel").textContent = appNaam;
     document.title = appNaam;
     
-    document.getElementById("seizoenDoel").value = seizoenDoel;
+    document.getElementById("seizoenWeken").value = seizoenWeken;
 
     toonDatum();
     document.getElementById("priveTarief").value =
@@ -615,34 +615,52 @@ popup.classList.add("open");
 
 }
 
-function slaSeizoenDoelOp() {
-    const nieuwDoel = Number(
-        document.getElementById("seizoenDoel").value
+function slaSeizoenWekenOp() {
+    const nieuwAantal = Number(
+        document.getElementById("seizoenWeken").value
     );
 
-    if (!Number.isInteger(nieuwDoel) || nieuwDoel < 1) {
-        toonMelding("⚠️ Vul een geldig seizoendoel in");
-        document.getElementById("seizoenDoel").value = seizoenDoel;
+    if (!Number.isInteger(nieuwAantal) || nieuwAantal < 1) {
+        toonMelding("Vul een geldig aantal lesweken in");
+        document.getElementById("seizoenWeken").value = seizoenWeken;
         return;
     }
 
-    seizoenDoel = nieuwDoel;
+    seizoenWeken = nieuwAantal;
 
-    localStorage.setItem("seizoenDoel", seizoenDoel);
+    localStorage.setItem("seizoenWeken", seizoenWeken);
 
     updateDashboard();
-    toonMelding("✅ Seizoendoel opgeslagen");
+    toonMelding("Aantal lesweken opgeslagen");
 }
 
 
 function updateSeizoensTotaal() {
-    const totaal = lessen.filter(les =>
-        ["prive", "groep"].includes(les.type)
-    ).length;
 
-    const percentage = Math.round(
-        (totaal / seizoenDoel) * 100
+    const normaleLessen = lessen.filter(les =>
+        ["prive", "groep"].includes(les.type)
     );
+
+    const roosterSlots = new Set();
+
+    normaleLessen.forEach(les => {
+        if (!les.datum || !les.tijdstip) return;
+
+        const dag = stringNaarDatum(les.datum)
+            .toLocaleDateString("nl-NL", {
+                weekday: "long"
+            })
+            .toLowerCase();
+
+        roosterSlots.add(`${dag}-${les.tijdstip}`);
+    });
+
+    const seizoenDoel = roosterSlots.size * seizoenWeken;
+    const totaal = normaleLessen.length;
+
+    const percentage = seizoenDoel > 0
+        ? Math.round((totaal / seizoenDoel) * 100)
+        : 0;
 
     const resterend = Math.max(0, seizoenDoel - totaal);
 
@@ -658,7 +676,9 @@ function updateSeizoensTotaal() {
         `${percentage}% voltooid`;
 
     document.getElementById("seizoenTotaalResterend").textContent =
-        resterend === 0
+        seizoenDoel === 0
+            ? "Nog geen lesrooster bekend"
+            : resterend === 0
             ? "Seizoendoel behaald!"
             : `${resterend} lessen resterend`;
 }
@@ -2096,13 +2116,7 @@ const weekdagen = {
 lessen.forEach(les => {
 
   
-if (
-    les.type === "uitgevallen" ||
-    les.type === "weersomstandigheden" ||
-    les.type === "vakantie" ||
-    les.type === "afwezig" ||
-    les.type === "trainer_afwezig"
-) {
+if (!["prive", "groep"].includes(les.type)) {
     return;
 }
 
@@ -2176,13 +2190,13 @@ if (!openSeizoensDagen[dag]) {
 
     <div
         class="voortgang-balk"
-        style="width: ${(aantal / seizoenTotaal) * 100}%">
+      style="width: ${Math.min(100, (aantal / seizoenWeken) * 100)}%">
     </div>
 
 </div>
 
 <strong>
-    ${aantal}/${seizoenTotaal}
+    ${aantal}/${seizoenWeken}
 </strong>
 
                     </div>
