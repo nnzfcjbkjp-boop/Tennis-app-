@@ -1129,6 +1129,7 @@ hr {
     #fabSubMenu .blok-tijden {
         gap: 7px;
     }
+}
 
 /* Extra compacte lesblokweergave op kleine telefoons */
 @media screen and (max-width: 480px) {
