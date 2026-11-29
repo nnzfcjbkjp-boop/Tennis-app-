@@ -604,23 +604,6 @@ hr {
 
 /* 13. FLOATING ACTION BUTTON EN MENU */
 
-#fab {
-    position: fixed;
-    z-index: 9999;
-    right: 20px;
-    bottom: 20px;
-    width: 64px;
-    height: 64px;
-    border: none;
-    border-radius: 50%;
-    background: var(--lime);
-    color: var(--bg);
-    font-size: 32px;
-    font-weight: 700;
-    box-shadow: 0 10px 28px rgba(168, 240, 68, .35);
-    transition: transform .3s ease;
-}
-
 #fab.open {
     transform: rotate(45deg);
 }
@@ -2026,48 +2009,6 @@ html.standalone-mode {
     margin: 8px 0 14px;
 }
 
-/* =========================================
-   FAB MENU – VERBETERDE MOBIELE WEERGAVE
-========================================= */
-
-@media screen and (max-width: 768px) {
-
-    #fab {
-        width: 76px;
-        height: 76px;
-        right: 20px;
-        bottom: 24px;
-        font-size: 38px;
-    }
-
-    #fabMenu .fab-item {
-        right: 20px;
-        width: 270px;
-        max-width: calc(100vw - 110px);
-        height: 64px;
-        min-height: 64px;
-        padding: 0 16px;
-        border-radius: 19px;
-        font-size: 16px;
-    }
-
-    #fabMenu .fab-les {
-        bottom: 340px;
-    }
-
-    #fabMenu .fab-activiteit {
-        bottom: 264px;
-    }
-
-    #fabMenu .fab-blok {
-        bottom: 188px;
-    }
-
-    #fabMenu .fab-tarieven {
-        bottom: 112px;
-    }
-}
-
 /* Type les exact gelijk aan datum en tijd */
 
 #fabSubMenu select#popupType {
@@ -2334,21 +2275,33 @@ body {
     padding-bottom: 100px;
 }
 
-/* Compacte plusknop boven de navigatie */
+/* Plusknop in het midden van de navigatie */
+.nav-add-button {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background: var(--lime);
+    color: #0B1230;
+    font-size: 34px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 5px;
+    padding: 0;
+    box-shadow: 0 4px 14px rgba(168, 240, 68, 0.25);
+    z-index: 1101;
+}
+
+/* Oude positie en afmetingen uitschakelen */
 #fab {
-    position: fixed !important;
-    width: 62px !important;
-    height: 62px !important;
-    min-width: 62px !important;
-    padding: 0 !important;
-    border-radius: 50% !important;
-
-    right: 18px !important;
-    bottom: calc(82px + env(safe-area-inset-bottom)) !important;
-
-    font-size: 32px !important;
-    line-height: 1 !important;
-
-    z-index: 1100 !important;
+    position: static !important;
     transform: none !important;
+    min-width: 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    bottom: auto !important;
+    right: auto !important;
 }
