@@ -437,7 +437,27 @@
 
     <div class="card">
         <h2>🎯 Seizoensvoortgang</h2>
-        <div id="seizoensMonitor"></div>
+<div class="seizoen-totaal-card">
+
+    <h3>Totale seizoenvoortgang</h3>
+
+    <div class="seizoen-totaal-cijfers">
+        <strong id="seizoenTotaalAantal">0</strong>
+        <span id="seizoenTotaalDoel">van 250 lessen</span>
+    </div>
+
+    <div class="seizoen-totaal-balk">
+        <div id="seizoenTotaalBalk"></div>
+    </div>
+
+    <div class="seizoen-totaal-onder">
+        <span id="seizoenTotaalPercentage">0% voltooid</span>
+        <span id="seizoenTotaalResterend">250 resterend</span>
+    </div>
+
+</div>
+
+<div id="seizoensMonitor"></div>
     </div>
 
 </div> <!-- Einde scherm-seizoen -->
@@ -504,6 +524,22 @@
 </div>
 </div> <!-- Einde instellingen-rij -->
 </div> <!-- Einde tarievenkaart -->
+
+<div class="card">
+    <h2>🎯 Seizoendoel</h2>
+
+    <label>Gewenst aantal lessen</label>
+
+    <input
+        type="number"
+        id="seizoenDoel"
+        min="1"
+        step="1"
+        value="250"
+        onchange="slaSeizoenDoelOp()">
+
+    <p>Stel het gewenste aantal lessen voor dit seizoen in.</p>
+</div>
 
 <div class="card">
     <h2>Back-up & Herstel</h2>
