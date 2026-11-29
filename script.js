@@ -42,7 +42,7 @@ let dashboardMaand = dashboardNu.getMonth();
 
 const seizoenTotaal = 16;
 
-let alleLessenOpen = true;
+let alleLessenOpen = false;
 
 let openDagen = {
     maandag: false,
