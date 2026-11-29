@@ -11,6 +11,8 @@
 <body>
 
     <div class="container">
+        
+<div id="scherm-dashboard" class="app-scherm actief">
 
 <div class="card">
 
@@ -119,7 +121,10 @@
 
 </div>
 
-        <div id="beheerContainer">
+</div> <!-- Einde dashboardkaart -->
+</div> <!-- Einde scherm-dashboard -->
+
+<div id="beheerContainer">
             
 <div class="card">
 
@@ -309,107 +314,60 @@
             
 </div>
 
-<!-- Maandkalender -->
-<div class="card kalender-card">
-    <div class="kalender-kop">
-        <h2>📅 Kalender</h2>
-        <button type="button" id="kalenderToggle"
-                class="kalender-toggle"
-                onclick="toggleKalender()">▲</button>
-    </div>
+<!-- SCHERM: KALENDER -->
+<div id="scherm-kalender" class="app-scherm">
 
-    <div id="kalenderInhoud">
-        <div class="kalender-navigatie">
-            <button type="button" onclick="veranderKalenderMaand(-1)">‹</button>
+    <div class="card kalender-card">
+        <div class="kalender-kop">
+            <h2>📅 Kalender</h2>
+            <button type="button" id="kalenderToggle"
+                    class="kalender-toggle"
+                    onclick="toggleKalender()">▲</button>
+        </div>
 
-            <div class="kalender-keuze">
-                <select id="kalenderMaandKeuze"
-                        onchange="kiesKalenderMaand()"></select>
-                <select id="kalenderJaarKeuze"
-                        onchange="kiesKalenderMaand()"></select>
+        <div id="kalenderInhoud">
+            <div class="kalender-navigatie">
+                <button type="button" onclick="veranderKalenderMaand(-1)">‹</button>
+
+                <div class="kalender-keuze">
+                    <select id="kalenderMaandKeuze"
+                            onchange="kiesKalenderMaand()"></select>
+                    <select id="kalenderJaarKeuze"
+                            onchange="kiesKalenderMaand()"></select>
+                </div>
+
+                <button type="button" onclick="veranderKalenderMaand(1)">›</button>
             </div>
 
-            <button type="button" onclick="veranderKalenderMaand(1)">›</button>
+            <div class="kalender-weekdagen">
+                <span>Ma</span><span>Di</span><span>Wo</span>
+                <span>Do</span><span>Vr</span><span>Za</span><span>Zo</span>
+            </div>
+
+            <div id="kalenderGrid" class="kalender-grid"></div>
+
+            <div class="kalender-legenda">
+                <span><i class="kalender-dot kalender-dot-les"></i>Lessen</span>
+                <span><i class="kalender-dot kalender-dot-afwezig"></i>Afwezigheid / uitval</span>
+                <span><i class="kalender-dot kalender-dot-activiteit"></i>Activiteiten</span>
+            </div>
+
+            <div id="kalenderDagoverzicht" class="kalender-dagoverzicht"></div>
         </div>
-
-        <div class="kalender-weekdagen">
-            <span>Ma</span><span>Di</span><span>Wo</span>
-            <span>Do</span><span>Vr</span><span>Za</span><span>Zo</span>
-        </div>
-
-        <div id="kalenderGrid" class="kalender-grid"></div>
-
-       <div class="kalender-legenda">
-    <span><i class="kalender-dot kalender-dot-les"></i>Lessen</span>
-    <span><i class="kalender-dot kalender-dot-afwezig"></i>Afwezigheid / uitval</span>
-    <span><i class="kalender-dot kalender-dot-activiteit"></i>Activiteiten</span>
-</div>
-
-        <div id="kalenderDagoverzicht" class="kalender-dagoverzicht"></div>
     </div>
-</div>
 
-<!-- Seizoensmonitor -->
-
-        
-<div id="toastMelding" class="toast">
-
-    ✅ Les succesvol geregistreerd
-
-</div> 
-
-        <div class="card">
-
-    <h2>🎯 Seizoensvoortgang</h2>
-
-    <div id="seizoensMonitor"></div>
-
-</div>
-        
-
-        <button
-    id="fab"
-    onclick="toggleMenu()">
-
-    +
-
-</button>
-        
-<div id="fabMenu">
-
-    <button
-        class="fab-item fab-les"
-        onclick="openSubMenu('les')">
-        🎾 Les toevoegen
-    </button>
-
-    <button
-        class="fab-item fab-activiteit"
-        onclick="openSubMenu('activiteit')">
-        📌 Activiteit toevoegen
-    </button>
-
-    <button
-        class="fab-item fab-blok"
-        onclick="openSubMenu('blok')">
-        📝 Lesblok toevoegen
-    </button>
-
-    <button
-        class="fab-item fab-tarieven"
-        onclick="openSubMenu('instellingen')">
-        ⚙️ Instellingen
-    </button>
-
-</div>
+</div> <!-- Einde scherm-kalender -->
 
 
-<div id="fabSubMenu">
+<!-- SCHERM: SEIZOENSVOORTGANG -->
+<div id="scherm-seizoen" class="app-scherm">
 
-</div>
+    <div class="card">
+        <h2>🎯 Seizoensvoortgang</h2>
+        <div id="seizoensMonitor"></div>
+    </div>
 
-<div id="overlay" onclick="closePopup()"></div>
-
+</div> <!-- Einde scherm-seizoen -->
 
         <!-- Vandaag geregistreerd -->
 
@@ -494,9 +452,10 @@
 
 </div>
  
-<!-- Alle lessen -->
+<!-- SCHERM: ALLE LESSEN -->
+<div id="scherm-lessen" class="app-scherm">
 
-<div class="card alle-lessen-card">
+    <div class="card alle-lessen-card">
 
     <div class="kalender-kop">
         <h2 id="alleLessenTitel">
@@ -524,9 +483,14 @@
 
     </div>
 
-</div>
+    </div>
+
+</div> <!-- Einde scherm-lessen -->
 
 <script src="script.js"></script>
+
+<!-- SCHERM: INSTELLINGEN -->
+<div id="scherm-instellingen" class="app-scherm">
 
 <div id="backup-section" style="padding:16px;margin:16px 0;background:#162033;color:#f8fafc;border-radius:16px;border:1px solid #26354f;font-family:sans-serif;">
   <div style="font-weight:700;font-size:16px;margin-bottom:4px;">💾 Back-up & Herstel</div>
@@ -600,6 +564,8 @@
     reader.readAsText(file);
   });
 </script>
+
+</div> <!-- Einde scherm-instellingen -->
 
 </body>
 </html>
