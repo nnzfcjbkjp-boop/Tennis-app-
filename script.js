@@ -486,7 +486,7 @@ function openSubMenu(type) {
             <input type="number" id="popupBtw"
                 min="0" step="0.1" value="${btwPercentage}">
 
-           <button class="registreren-button actie-toevoegen-button" onclick="slaInstellingenOp()">
+           <button class="registreren-button actie-toevoegen-button" onclick="slaPopupInstellingenOp()">
                 💾 Instellingen opslaan
             </button>
 
@@ -2606,3 +2606,24 @@ function bewerkAppNaam() {
     invoer.select();
 }
 
+function navigeerNaar(scherm) {
+
+    document.querySelectorAll(".app-scherm").forEach(element => {
+        element.classList.remove("actief");
+    });
+
+    document.querySelectorAll(".nav-item").forEach(element => {
+        element.classList.remove("actief");
+    });
+
+    document.getElementById(`scherm-${scherm}`)
+        .classList.add("actief");
+
+    document.querySelector(`[data-scherm="${scherm}"]`)
+        .classList.add("actief");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+}
