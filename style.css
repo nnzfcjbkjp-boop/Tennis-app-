@@ -2305,3 +2305,26 @@ body {
     bottom: auto !important;
     right: auto !important;
 }
+
+/* Uniforme navigatie-iconen */
+.nav-item span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-size: 25px;
+    line-height: 1;
+}
+
+/* Navigatieteksten */
+.nav-item small {
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 650;
+}
+
+/* Seizoen-icoon */
+.nav-item[data-scherm="seizoen"] span {
+    font-size: 26px;
+}
