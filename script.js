@@ -94,32 +94,38 @@ let openKalenderBewerkLes = null;
 // =========================
 
 window.onload = async function () {
+    const loginScherm = document.getElementById("loginScherm");
+    const appContainer = document.querySelector(".container");
+
+    const { data: { session }, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error || !session) {
+        loginScherm.style.display = "flex";
+        appContainer.style.display = "none";
+        return;
+    }
+
+    loginScherm.style.display = "none";
+    appContainer.style.display = "";
 
     document.getElementById("appNaamTitel").textContent = appNaam;
     document.title = appNaam;
-    
+
     document.getElementById("seizoenWeken").value = seizoenWeken;
 
     toonDatum();
-    document.getElementById("priveTarief").value =
-        priveTarief;
 
-    document.getElementById("groepTarief").value =
-        groepTarief;
+    document.getElementById("priveTarief").value = priveTarief;
+    document.getElementById("groepTarief").value = groepTarief;
+    document.getElementById("btwPercentage").value = btwPercentage;
 
-    document.getElementById("btwPercentage").value =
-        btwPercentage;
-
-    document.getElementById("lesDatum").value =
-        vandaag();
-
-    document.getElementById("lesTijd").value =
-        huidigeTijd();
+    document.getElementById("lesDatum").value = vandaag();
+    document.getElementById("lesTijd").value = huidigeTijd();
 
     updateTariefPreview();
-
     updateBlokType();
-    
+
     await laadLessenUitSupabase();
     await laadActiviteitenUitSupabase();
 
@@ -2936,12 +2942,19 @@ async function voegActiviteitToeAanSupabase(activiteit) {
 }
 
 async function verwijderActiviteitUitSupabase(id) {
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
 
-    const { error } =
-        await supabaseClient
-            .from("Activiteiten")
-            .delete()
-            .eq("id", id);
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        return false;
+    }
+
+    const { error } = await supabaseClient
+        .from("Activiteiten")
+        .delete()
+        .eq("id", id)
+        .eq("user_id", user.id);
 
     if (error) {
         console.error("Activiteit verwijderen mislukt:", error);
