@@ -2324,7 +2324,7 @@ function closePopup() {
     document.getElementById("fab").textContent = "+";
 }
 
-function registreerPopupLes() {
+async function registreerPopupLes()
 
     const datum = document.getElementById("popupDatum").value;
     const tijd = document.getElementById("popupTijd").value;
@@ -2367,15 +2367,20 @@ function registreerPopupLes() {
         }
     }
 
-    lessen.push({
-        datum: datum,
-        tijdstip: tijd,
-        type: type,
-        tarief: tarief
-    });
+const nieuweLes = {
+    datum: datum,
+    tijdstip: tijd,
+    type: type,
+    tarief: tarief
+};
 
-    opslaan();
-    updateDashboard();
+lessen.push(nieuweLes);
+
+await voegLesToeAanSupabase(nieuweLes);
+
+opslaan();
+updateDashboard();
+
 
     const [uren, minuten] = tijd.split(":").map(Number);
     const volgendeTijd = new Date();
@@ -2756,3 +2761,18 @@ async function laadLessenUitSupabase() {
     updateDashboard();
 }
 
+async function voegLesToeAanSupabase(les) {
+
+    const { error } =
+        await supabaseClient
+            .from("Lessen")
+            .insert([les]);
+
+    if (error) {
+        console.error("Supabase fout:", error);
+        toonMelding("❌ Opslaan mislukt");
+        return false;
+    }
+
+    return true;
+}
