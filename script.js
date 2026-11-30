@@ -2832,54 +2832,76 @@ async function voegLesToeAanSupabase(les) {
 
     return true;
 }
+
 async function verwijderLesUitSupabase(id) {
 
-    console.log("ID:", id);
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
 
-    const { data, error } =
-        await supabaseClient
-            .from("Lessen")
-            .delete()
-            .eq("id", id)
-            .select();
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        return false;
+    }
 
-    console.log("Data:", data);
-    console.log("Error:", error);
+    const { error } = await supabaseClient
+        .from("Lessen")
+        .delete()
+        .eq("id", id)
+        .eq("user_id", user.id);
 
-    return !error;
+    if (error) {
+        console.error("Les verwijderen mislukt:", error);
+        return false;
+    }
+
+    return true;
 }
 
 async function updateLesInSupabase(les) {
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
 
-    console.log("UPDATE LES:", les);
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        return false;
+    }
 
-    const { data, error } =
-        await supabaseClient
-            .from("Lessen")
-            .update({
-                datum: les.datum,
-                tijdstip: les.tijdstip,
-                type: les.type,
-                tarief: les.tarief
-            })
-            .eq("id", les.id)
-            .select();
+    const { error } = await supabaseClient
+        .from("Lessen")
+        .update({
+            datum: les.datum,
+            tijdstip: les.tijdstip,
+            type: les.type,
+            tarief: les.tarief
+        })
+        .eq("id", les.id)
+        .eq("user_id", user.id);
 
-    console.log("UPDATE DATA:", data);
-    console.log("UPDATE ERROR:", error);
+    if (error) {
+        console.error("Les bijwerken mislukt:", error);
+        return false;
+    }
 
-    return !error;
+    return true;
 }
 
 async function laadActiviteitenUitSupabase() {
 
-    const { data, error } =
-        await supabaseClient
-            .from("Activiteiten")
-            .select("*");
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet gevonden:", userError);
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("Activiteiten")
+        .select("*")
+        .eq("user_id", user.id);
 
     if (error) {
-        console.error(error);
+        console.error("Activiteiten ophalen mislukt:", error);
         return;
     }
 
@@ -2888,15 +2910,25 @@ async function laadActiviteitenUitSupabase() {
 
 async function voegActiviteitToeAanSupabase(activiteit) {
 
-    const { data, error } =
-        await supabaseClient
-            .from("Activiteiten")
-            .insert([activiteit])
-            .select()
-            .single();
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet gevonden:", userError);
+        return null;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("Activiteiten")
+        .insert([{
+            ...activiteit,
+            user_id: user.id
+        }])
+        .select()
+        .single();
 
     if (error) {
-        console.error("Activiteit fout:", error);
+        console.error("Activiteit opslaan mislukt:", error);
         return null;
     }
 
