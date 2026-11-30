@@ -2722,5 +2722,4 @@ async function testSupabase() {
 
     console.log("Data:", data);
     console.log("Error:", error);
-
 }
