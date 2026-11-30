@@ -2403,3 +2403,70 @@ body {
     color: var(--text-secondary);
     font-size: 12px;
 }
+
+.omzet-grid {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(2, 1fr);
+
+    gap: 14px;
+
+}
+
+.omzet-stat {
+
+    background: #24335F;
+
+    border-radius: 20px;
+
+    padding: 18px;
+
+    border: 1px solid rgba(
+        255,
+        255,
+        255,
+        .05
+    );
+
+    transition: .2s;
+
+}
+
+.omzet-stat:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.omzet-label {
+
+    font-size: 13px;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 10px;
+
+}
+
+.omzet-waarde {
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    color: var(--lime);
+
+}
+
+@media (max-width: 600px) {
+
+    .omzet-grid {
+
+        grid-template-columns:
+        1fr;
+
+    }
+
+}
