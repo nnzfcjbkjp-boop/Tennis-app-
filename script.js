@@ -2902,3 +2902,15 @@ async function verwijderActiviteitUitSupabase(id) {
 
     return true;
 }
+
+function toonRegistratie() {
+    document.getElementById("loginFormulier").style.display = "none";
+    document.getElementById("registratieFormulier").style.display = "block";
+    document.getElementById("authMelding").textContent = "";
+}
+
+function toonLogin() {
+    document.getElementById("registratieFormulier").style.display = "none";
+    document.getElementById("loginFormulier").style.display = "block";
+    document.getElementById("authMelding").textContent = "";
+}
