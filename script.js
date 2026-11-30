@@ -12,11 +12,12 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_BsmW4mxxdg1xV7sIwz0efA_x3TjJ7Sy";
 
-const supabase =
+const supabaseClient =
 window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
+
 
 // =========================
 // Instellingen
@@ -2715,11 +2716,11 @@ function navigeerNaar(scherm) {
 
 async function testSupabase() {
 
-    const { data, error } =
-    await supabase
-        .from("lessen")
-        .select("*");
+ const { data, error } =
+ await supabaseClient
+ .from("lessen")
+ .select("*");
 
-    console.log("Data:", data);
-    console.log("Error:", error);
+ console.log("Data:", data);
+ console.log("Error:", error);
 }
