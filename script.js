@@ -325,7 +325,7 @@ function toggleBewerken(index) {
     updateDashboard();
 }
 
-function opslaanLes(index) {
+async function opslaanLes(index) {
 
     const datum = document.getElementById(
         `edit-datum-${index}`
@@ -363,9 +363,12 @@ function opslaanLes(index) {
     openBewerkLes = null;
 
     opslaan();
-    updateDashboard();
 
-    toonMelding("✅ Les bijgewerkt");
+await updateLesInSupabase(lessen[index]);
+
+updateDashboard();
+
+toonMelding("✅ Les bijgewerkt");
 }
 
 function updateEditTarief(index) {
@@ -1528,7 +1531,7 @@ function updateKalenderEditTarief(index) {
     }
 }
 
-function opslaanKalenderLes(index) {
+async function opslaanKalenderLes(index) {
     if (!lessen[index]) return;
 
     const type = document.getElementById(
@@ -1550,6 +1553,9 @@ function opslaanKalenderLes(index) {
     openKalenderBewerkLes = null;
 
     opslaan();
+
+    await updateLesInSupabase(lessen[index]);
+    
     updateDashboard();
 
     toonMelding("Registratie bijgewerkt");
@@ -2811,4 +2817,24 @@ async function verwijderLesUitSupabase(id) {
     return !error;
 }
 
+async function updateLesInSupabase(les) {
 
+    console.log("UPDATE LES:", les);
+
+    const { data, error } =
+        await supabaseClient
+            .from("Lessen")
+            .update({
+                datum: les.datum,
+                tijdstip: les.tijdstip,
+                type: les.type,
+                tarief: les.tarief
+            })
+            .eq("id", les.id)
+            .select();
+
+    console.log("UPDATE DATA:", data);
+    console.log("UPDATE ERROR:", error);
+
+    return !error;
+}
