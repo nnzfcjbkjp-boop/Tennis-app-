@@ -539,13 +539,13 @@ else if (type === "blok") {
                 <div class="blok-field">
                     <label>Startdatum</label>
                     <input type="date" id="popupBlokStartDatum"
-                        value="${vandaag()}">
+    value="${geselecteerdeKalenderDatum}">
                 </div>
 
                 <div class="blok-field">
                     <label>Einddatum</label>
                     <input type="date" id="popupBlokEindDatum"
-                        value="${vandaag()}">
+    value="${geselecteerdeKalenderDatum}">
                 </div>
             </div>
 
