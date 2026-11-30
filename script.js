@@ -2796,17 +2796,19 @@ async function voegLesToeAanSupabase(les) {
 
 async function verwijderLesUitSupabase(id) {
 
-    const { error } =
+    console.log("ID:", id);
+
+    const { data, error } =
         await supabaseClient
             .from("Lessen")
             .delete()
-            .eq("id", id);
+            .eq("id", id)
+            .select();
 
-    if (error) {
-        console.error("Verwijderen mislukt:", error);
-        return false;
-    }
+    console.log("Data:", data);
+    console.log("Error:", error);
 
-    return true;
+    return !error;
 }
+
 
