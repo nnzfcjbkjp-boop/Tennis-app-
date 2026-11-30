@@ -218,7 +218,7 @@ function verwijderLes(index) {
 }
 
 
-function verwijderLesUitKalender(index) {
+async function verwijderLesUitKalender(index) {
 
     const bevestiging = confirm(
         "Weet je zeker dat je deze les wilt verwijderen?"
@@ -228,10 +228,16 @@ function verwijderLesUitKalender(index) {
 
     if (index < 0 || index >= lessen.length) return;
 
-    lessen.splice(index, 1);
+    const les = lessen[index];
 
-    opslaan();
-    updateDashboard();
+if (les?.id) {
+    await verwijderLesUitSupabase(les.id);
+}
+
+lessen.splice(index, 1);
+
+opslaan();
+updateDashboard();
 
     toonMelding("Les verwijderd");
 }
@@ -277,7 +283,7 @@ function toonMelding(tekst) {
     }, 1800);
 }
 
-function verwijderHistorischeLes(index) {
+async function verwijderHistorischeLes(index) {
 
     const bevestiging = confirm(
         "Deze les verwijderen?"
@@ -285,6 +291,11 @@ function verwijderHistorischeLes(index) {
 
     if (!bevestiging) return;
 
+    const les = lessen[index];
+
+if (les?.id) {
+    await verwijderLesUitSupabase(les.id);
+}
     lessen.splice(index, 1);
 
     opslaan();
@@ -2782,3 +2793,20 @@ async function voegLesToeAanSupabase(les) {
 
     return true;
 }
+
+async function verwijderLesUitSupabase(id) {
+
+    const { error } =
+        await supabaseClient
+            .from("Lessen")
+            .delete()
+            .eq("id", id);
+
+    if (error) {
+        console.error("Verwijderen mislukt:", error);
+        return false;
+    }
+
+    return true;
+}
+
