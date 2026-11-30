@@ -2948,3 +2948,29 @@ async function registreerAccount() {
     melding.textContent =
         "Account aangemaakt! Controleer je e-mail om je account te bevestigen.";
 }
+
+async function logIn() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const wachtwoord = document.getElementById("loginWachtwoord").value;
+    const melding = document.getElementById("authMelding");
+
+    if (!email || !wachtwoord) {
+        melding.textContent = "Vul je e-mailadres en wachtwoord in.";
+        return;
+    }
+
+    melding.textContent = "Bezig met inloggen...";
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: wachtwoord
+    });
+
+    if (error) {
+        melding.textContent = error.message;
+        return;
+    }
+
+    melding.textContent = "Inloggen gelukt. Even laden...";
+    location.reload();
+}
