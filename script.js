@@ -244,7 +244,7 @@ updateDashboard();
     toonMelding("Les verwijderd");
 }
 
-async function verwijderActiviteitUitKalender(index) { 
+async function verwijderActiviteitUitKalender(index) {
 
     const bevestiging = confirm(
         "Weet je zeker dat je deze activiteit wilt verwijderen?"
@@ -254,12 +254,21 @@ async function verwijderActiviteitUitKalender(index) {
 
     if (index < 0 || index >= activiteiten.length) return;
 
+    const activiteit = activiteiten[index];
+
+    if (activiteit?.id) {
+        await verwijderActiviteitUitSupabase(
+            activiteit.id
+        );
+    }
+
     activiteiten.splice(index, 1);
 
     opslaanActiviteiten();
     updateDashboard();
 
     toonMelding("Activiteit verwijderd");
+}
 }
 
 function toonMelding(tekst) {
