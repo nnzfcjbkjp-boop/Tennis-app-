@@ -2914,3 +2914,37 @@ function toonLogin() {
     document.getElementById("loginFormulier").style.display = "block";
     document.getElementById("authMelding").textContent = "";
 }
+
+async function registreerAccount() {
+    const email = document.getElementById("registratieEmail").value.trim();
+    const wachtwoord = document.getElementById("registratieWachtwoord").value;
+    const melding = document.getElementById("authMelding");
+
+    if (!email || !wachtwoord) {
+        melding.textContent = "Vul je e-mailadres en wachtwoord in.";
+        return;
+    }
+
+    if (wachtwoord.length < 8) {
+        melding.textContent = "Je wachtwoord moet minimaal 8 tekens bevatten.";
+        return;
+    }
+
+    melding.textContent = "Account wordt aangemaakt...";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: wachtwoord,
+        options: {
+            emailRedirectTo: window.location.origin + window.location.pathname
+        }
+    });
+
+    if (error) {
+        melding.textContent = error.message;
+        return;
+    }
+
+    melding.textContent =
+        "Account aangemaakt! Controleer je e-mail om je account te bevestigen.";
+}
