@@ -2786,20 +2786,26 @@ async function uploadBestaandeLessen() {
 
 async function laadLessenUitSupabase() {
 
-    const { data, error } =
-        await supabaseClient
-            .from("Lessen")
-            .select("*");
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet gevonden:", userError);
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("Lessen")
+        .select("*")
+        .eq("user_id", user.id);
 
     if (error) {
-        console.error(error);
+        console.error("Lessen ophalen mislukt:", error);
         return;
     }
 
     lessen = data || [];
-
 }
-
 async function voegLesToeAanSupabase(les) {
 
     const { data: { user }, error: userError } =
