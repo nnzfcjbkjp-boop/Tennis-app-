@@ -2724,3 +2724,18 @@ async function testSupabase() {
  console.log("Data:", data);
  console.log("Error:", error);
 }
+
+async function uploadBestaandeLessen() {
+
+    console.log("Aantal lessen:", lessen.length);
+
+    const { data, error } =
+        await supabaseClient
+            .from("Lessen")
+            .insert(lessen)
+            .select();
+
+    console.log("Resultaat:", data);
+    console.log("Error:", error);
+}
+
