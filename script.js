@@ -121,8 +121,10 @@ window.onload = async function () {
     updateBlokType();
     
     await laadLessenUitSupabase();
-};
+    await laadActiviteitenUitSupabase();
 
+    updateDashboard();
+};
 
 // =========================
 // Les toevoegen
@@ -2429,7 +2431,7 @@ updatePopupTarief();
     );
 }
 
-function registreerActiviteit() {
+async function registreerActiviteit() {
 
     const omschrijving =
         document.getElementById("activiteitOmschrijving").value.trim();
@@ -2453,16 +2455,20 @@ function registreerActiviteit() {
         return;
     }
 
-    activiteiten.push({
-        id: Date.now().toString(),
-        omschrijving: omschrijving,
-        datum: datum,
-        starttijd: starttijd,
-        eindtijd: eindtijd
-    });
+    const activiteit = {
+    omschrijving: omschrijving,
+    datum: datum,
+    starttijd: starttijd,
+    eindtijd: eindtijd
+};
 
-    opslaanActiviteiten();
-    updateDashboard();
+activiteiten.push(activiteit);
+
+await voegActiviteitToeAanSupabase(activiteit);
+
+opslaanActiviteiten();
+updateDashboard();
+    
     closePopup();
 
     toonMelding("✅ Activiteit toegevoegd");
@@ -2781,7 +2787,6 @@ async function laadLessenUitSupabase() {
 
     lessen = data || [];
 
-    updateDashboard();
 }
 
 async function voegLesToeAanSupabase(les) {
@@ -2837,4 +2842,34 @@ async function updateLesInSupabase(les) {
     console.log("UPDATE ERROR:", error);
 
     return !error;
+}
+
+async function laadActiviteitenUitSupabase() {
+
+    const { data, error } =
+        await supabaseClient
+            .from("Activiteiten")
+            .select("*");
+
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    activiteiten = data || [];
+}
+
+async function voegActiviteitToeAanSupabase(activiteit) {
+
+    const { error } =
+        await supabaseClient
+            .from("Activiteiten")
+            .insert([activiteit]);
+
+    if (error) {
+        console.error("Activiteit fout:", error);
+        return false;
+    }
+
+    return true;
 }
