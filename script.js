@@ -2802,20 +2802,30 @@ async function laadLessenUitSupabase() {
 
 async function voegLesToeAanSupabase(les) {
 
-    const { error } =
-        await supabaseClient
-            .from("Lessen")
-            .insert([les]);
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        toonMelding("Je moet ingelogd zijn.");
+        return false;
+    }
+
+    const { error } = await supabaseClient
+        .from("Lessen")
+        .insert([{
+            ...les,
+            user_id: user.id
+        }]);
 
     if (error) {
         console.error("Supabase fout:", error);
-        toonMelding("❌ Opslaan mislukt");
+        toonMelding("Opslaan mislukt");
         return false;
     }
 
     return true;
 }
-
 async function verwijderLesUitSupabase(id) {
 
     console.log("ID:", id);
