@@ -531,6 +531,7 @@ else if (type === "blok") {
                     <option value="weersomstandigheden">🌧️ Weer</option>
                     <option value="vakantie">🏖️ Vakantie</option>
                     <option value="afwezig">🙃 Leerling afwezig</option>
+                    <option value="trainer_afwezig">🚫 Trainer afwezig</option>
                 </select>
             </div>
 
@@ -1101,24 +1102,27 @@ function registreerBlok() {
 
     while (dag <= laatsteDag) {
 
-        lessen.push({
+ const nieuweLes = {
 
-            datum:
-                dag
-                    .toISOString()
-                    .split("T")[0],
+    datum:
+        dag
+            .toISOString()
+            .split("T")[0],
 
-            tijdstip:
-                type === "vakantie"
-                    ? "Vakantie"
-                    : "Afwezig",
+    tijdstip:
+        type === "vakantie"
+            ? "Vakantie"
+            : "Afwezig",
 
-            type: type,
+    type: type,
 
-            tarief: 0
+    tarief: 0
+};
 
-        });
+lessen.push(nieuweLes);
 
+await voegLesToeAanSupabase(nieuweLes);
+        
         teller++;
 
         dag.setDate(
@@ -1189,23 +1193,25 @@ while (dag <= laatsteDag) {
                     }
                 );
 
-        lessen.push({
+const nieuweLes = {
 
-            datum: datumString,
+    datum: datumString,
 
-            tijdstip: tijdstip,
+    tijdstip: tijdstip,
 
-            type: type,
+    type: type,
 
-            tarief:
-                type === "prive"
-                    ? priveTarief
-                    : type === "groep"
-                    ? groepTarief
-                    : 0
+    tarief:
+        type === "prive"
+            ? priveTarief
+            : type === "groep"
+            ? groepTarief
+            : 0
+};
 
-        });
+lessen.push(nieuweLes);
 
+await voegLesToeAanSupabase(nieuweLes);
         huidige.setMinutes(
             huidige.getMinutes() +
             interval
