@@ -256,6 +256,8 @@ async function verwijderActiviteitUitKalender(index) {
 
     const activiteit = activiteiten[index];
 
+    console.log("Activiteit:", activiteit);
+
     if (activiteit?.id) {
         await verwijderActiviteitUitSupabase(
             activiteit.id
@@ -268,7 +270,6 @@ async function verwijderActiviteitUitKalender(index) {
     updateDashboard();
 
     toonMelding("Activiteit verwijderd");
-}
 }
 
 function toonMelding(tekst) {
