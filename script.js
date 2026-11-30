@@ -1055,7 +1055,7 @@ function registreerUitval() {
     );
 }
 
-function registreerBlok() {
+async function registreerBlok() {
 
     const type =
         document.getElementById(
