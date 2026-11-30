@@ -1942,8 +1942,16 @@ document.getElementById("dashboardOmzetExcl").innerText =
     document.getElementById("kaartTotaalBTW").innerText =
         euro(totaalBTW);
 
-    document.getElementById("kaartTotaalLessen").innerText =
-        lessen.length;
+   const echteLessen =
+lessen.filter(les =>
+
+    les.type === "prive" ||
+    les.type === "groep"
+
+).length;
+
+document.getElementById("kaartTotaalLessen").innerText =
+echteLessen;
 
     document.getElementById("alleLessenTitel").innerText =
     `📚 Alle lessen (${lessen.length})`;
