@@ -93,7 +93,7 @@ let openKalenderBewerkLes = null;
 // Opstarten
 // =========================
 
-window.onload = function () {
+window.onload = async function () {
 
     document.getElementById("appNaamTitel").textContent = appNaam;
     document.title = appNaam;
@@ -120,7 +120,7 @@ window.onload = function () {
 
     updateBlokType();
     
-    updateDashboard();
+    await laadLessenUitSupabase();
 };
 
 
@@ -2737,5 +2737,22 @@ async function uploadBestaandeLessen() {
 
     console.log("Resultaat:", data);
     console.log("Error:", error);
+}
+
+async function laadLessenUitSupabase() {
+
+    const { data, error } =
+        await supabaseClient
+            .from("Lessen")
+            .select("*");
+
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    lessen = data || [];
+
+    updateDashboard();
 }
 
