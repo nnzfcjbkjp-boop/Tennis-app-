@@ -1933,12 +1933,6 @@ document.getElementById("dashboardBtw").innerText =
 document.getElementById("dashboardOmzetExcl").innerText =
     euro(maandOmzetExcl);
     
-    document.getElementById("kaartExcl").innerText =
-        euro(omzetExcl);
-
-    document.getElementById("kaartBTW").innerText =
-        euro(btw);
-
     document.getElementById("kaartIncl").innerText =
         euro(omzetIncl);
 
