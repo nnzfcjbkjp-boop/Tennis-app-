@@ -244,7 +244,7 @@ updateDashboard();
     toonMelding("Les verwijderd");
 }
 
-function verwijderActiviteitUitKalender(index) {
+async function verwijderActiviteitUitKalender(index) { 
 
     const bevestiging = confirm(
         "Weet je zeker dat je deze activiteit wilt verwijderen?"
@@ -2462,9 +2462,10 @@ async function registreerActiviteit() {
     eindtijd: eindtijd
 };
 
-activiteiten.push(activiteit);
+const opgeslagenActiviteit =
+    await voegActiviteitToeAanSupabase(activiteit);
 
-await voegActiviteitToeAanSupabase(activiteit);
+activiteiten.push(opgeslagenActiviteit);
 
 opslaanActiviteiten();
 updateDashboard();
@@ -2861,13 +2862,31 @@ async function laadActiviteitenUitSupabase() {
 
 async function voegActiviteitToeAanSupabase(activiteit) {
 
-    const { error } =
+    const { data, error } =
         await supabaseClient
             .from("Activiteiten")
-            .insert([activiteit]);
+            .insert([activiteit])
+            .select()
+            .single();
 
     if (error) {
         console.error("Activiteit fout:", error);
+        return null;
+    }
+
+    return data;
+}
+
+async function verwijderActiviteitUitSupabase(id) {
+
+    const { error } =
+        await supabaseClient
+            .from("Activiteiten")
+            .delete()
+            .eq("id", id);
+
+    if (error) {
+        console.error("Activiteit verwijderen mislukt:", error);
         return false;
     }
 
