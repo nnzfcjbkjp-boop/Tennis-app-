@@ -10,6 +10,77 @@
 
 <body>
 
+<!-- LOGIN SCHERM -->
+<div id="loginScherm" class="login-scherm">
+
+    <div class="login-kaart">
+
+        <h1>🎾 Mijn lesadministratie</h1>
+        <p>Log in om je administratie te openen.</p>
+
+        <div id="loginFormulier">
+
+            <label>E-mailadres</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="naam@voorbeeld.nl"
+                autocomplete="email">
+
+            <label>Wachtwoord</label>
+            <input
+                type="password"
+                id="loginWachtwoord"
+                placeholder="Wachtwoord"
+                autocomplete="current-password">
+
+            <button type="button" onclick="logIn()">
+                Inloggen
+            </button>
+
+            <button type="button" onclick="toonRegistratie()">
+                Account aanmaken
+            </button>
+
+            <button type="button" onclick="wachtwoordVergeten()">
+                Wachtwoord vergeten?
+            </button>
+
+        </div>
+
+        <div id="registratieFormulier" style="display:none;">
+
+            <label>E-mailadres</label>
+            <input
+                type="email"
+                id="registratieEmail"
+                placeholder="naam@voorbeeld.nl"
+                autocomplete="email">
+
+            <label>Wachtwoord</label>
+            <input
+                type="password"
+                id="registratieWachtwoord"
+                placeholder="Minimaal 8 tekens"
+                autocomplete="new-password">
+
+            <button type="button" onclick="registreerAccount()">
+                Registreren
+            </button>
+
+            <button type="button" onclick="toonLogin()">
+                Terug naar inloggen
+            </button>
+
+        </div>
+
+        <p id="authMelding"></p>
+
+    </div>
+
+<div> <!-- einde login-kaart -->
+</div> <!-- einde loginScherm -->  
+    
     <div class="container">
         
 <div id="scherm-dashboard" class="app-scherm actief">
@@ -33,7 +104,6 @@
 
     </div>
 
-   
 
 <div class="dashboard-maand">
 
