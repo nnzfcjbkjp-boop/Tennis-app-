@@ -2324,7 +2324,7 @@ function closePopup() {
     document.getElementById("fab").textContent = "+";
 }
 
-async function registreerPopupLes()
+async function registreerPopupLes() {
 
     const datum = document.getElementById("popupDatum").value;
     const tijd = document.getElementById("popupTijd").value;
