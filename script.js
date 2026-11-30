@@ -6,6 +6,18 @@ if (isBeginschermApp) {
     document.documentElement.classList.add('standalone-mode');
 }
 
+const SUPABASE_URL =
+"https://oneuwiyyzhwuckgcviia.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_BsmW4mxxdg1xV7sIwz0efA_x3TjJ7Sy";
+
+const supabase =
+window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
 // =========================
 // Instellingen
 // =========================
@@ -2699,4 +2711,16 @@ function navigeerNaar(scherm) {
         top: 0,
         behavior: "instant"
     });
+}
+
+async function testSupabase() {
+
+    const { data, error } =
+    await supabase
+        .from("lessen")
+        .select("*");
+
+    console.log("Data:", data);
+    console.log("Error:", error);
+
 }
