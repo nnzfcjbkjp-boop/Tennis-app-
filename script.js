@@ -2718,7 +2718,7 @@ async function testSupabase() {
 
  const { data, error } =
  await supabaseClient
- .from("lessen")
+ .from("Lessen")
  .select("*");
 
  console.log("Data:", data);
