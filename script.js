@@ -232,11 +232,24 @@ async function verwijderLesUitKalender(index) {
 
     const les = lessen[index];
 
-if (les?.id) {
-    await verwijderLesUitSupabase(les.id);
+if (!les?.id) {
+    toonMelding("Les niet gevonden.");
+    return;
+}
+
+const verwijderd = await verwijderLesUitSupabase(les.id);
+
+if (!verwijderd) {
+    toonMelding("Les verwijderen mislukt.");
+    return;
 }
 
 lessen.splice(index, 1);
+
+opslaan();
+updateDashboard();
+
+toonMelding("Les verwijderd");
 
 opslaan();
 updateDashboard();
