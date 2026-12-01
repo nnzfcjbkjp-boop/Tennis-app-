@@ -2570,3 +2570,11 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     fill: #ff9b35;
 }
 
+.kalender-activiteit-acties {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
