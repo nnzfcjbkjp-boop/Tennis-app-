@@ -2239,22 +2239,19 @@ body {
 }
 
 .omzet-stat {
-
-    background: #24335F;
-
-    border-radius: 20px;
-
-    padding: 18px;
-
-    border: 1px solid rgba(
-        255,
-        255,
-        255,
-        .05
+    background: linear-gradient(
+        145deg,
+        #293B68,
+        #22335B
     );
 
-    transition: .2s;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 20px;
+    padding: 18px;
 
+    box-shadow: 0 5px 14px rgba(0,0,0,.12);
+
+    transition: transform .2s ease, border-color .2s ease;
 }
 
 .omzet-stat:hover {
@@ -2274,13 +2271,11 @@ body {
 }
 
 .omzet-waarde {
-
-    font-size: 28px;
-
+    font-size: 27px;
     font-weight: 800;
-
     color: var(--lime);
-
+    letter-spacing: -.5px;
+    font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 600px) {
