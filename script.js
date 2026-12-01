@@ -1794,8 +1794,6 @@ dagActiviteiten.forEach(activiteit => {
                 </span>
             </div>
 
-    <div class="kalender-activiteit-acties">
-
   <div class="kalender-activiteit-acties">
 
     <button
