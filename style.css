@@ -2423,28 +2423,4 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     transform: translateX(9px);
 }
 
-/* TEST: alle navigatieschermen dezelfde startpositie */
-#scherm-dashboard,
-#scherm-kalender,
-#scherm-seizoen,
-#scherm-instellingen {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-}
-
-#scherm-dashboard > .card:first-child,
-#scherm-kalender > .card:first-child,
-#scherm-seizoen > .card:first-child,
-#scherm-instellingen > .card:first-child {
-    margin-top: 0 !important;
-}
-
-/* Gelijke bovenruimte voor alle navigatiepagina's */
-@media screen and (max-width: 768px) {
-    .container:has(#scherm-kalender.actief),
-    .container:has(#scherm-seizoen.actief),
-    .container:has(#scherm-instellingen.actief) {
-        padding-top: calc(env(safe-area-inset-top) + 20px);
-    }
-}
 
