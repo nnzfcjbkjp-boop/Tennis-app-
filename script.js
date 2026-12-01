@@ -1796,21 +1796,25 @@ dagActiviteiten.forEach(activiteit => {
 
     <div class="kalender-activiteit-acties">
 
-   <button
-    type="button"
-    class="kalender-bewerk-knop"
-    onclick="toggleKalenderBewerkActiviteit(${activiteitIndex})"
-    aria-label="Activiteit bewerken">
-    <span>✏️</span>
-</button>
+  <div class="kalender-activiteit-acties">
 
-<button
-    type="button"
-    class="kalender-verwijder-knop"
-    onclick="verwijderActiviteitUitKalender(${activiteitIndex})"
-    aria-label="Activiteit verwijderen">
-    ×
-</button>
+    <button
+        type="button"
+        class="kalender-bewerk-knop"
+        onclick="toggleKalenderBewerkActiviteit(${activiteitIndex})"
+        aria-label="Activiteit bewerken">
+        ✏️
+    </button>
+
+    <button
+        type="button"
+        class="kalender-verwijder-knop"
+        onclick="verwijderActiviteitUitKalender(${activiteitIndex})"
+        aria-label="Activiteit verwijderen">
+        ×
+    </button>
+
+</div>
         </div>
     `;
 
