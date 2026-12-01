@@ -1120,181 +1120,133 @@ async function registreerUitval() {
     );
 }
 
+
 async function registreerBlok() {
 
     const type =
-        document.getElementById(
-            "blokType"
-        ).value;
+        document.getElementById("blokType").value;
 
     const startDatum =
-    document.getElementById(
-        "blokStartDatum"
-    ).value;
+        document.getElementById("blokStartDatum").value;
 
     const eindDatum =
-    document.getElementById(
-        "blokEindDatum"
-    ).value;
+        document.getElementById("blokEindDatum").value;
 
     const start =
-        document.getElementById(
-            "blokStart"
-        ).value;
+        document.getElementById("blokStart").value;
 
     const einde =
-        document.getElementById(
-            "blokEinde"
-        ).value;
+        document.getElementById("blokEinde").value;
 
     const interval =
-        Number(
-            document.getElementById(
-                "blokInterval"
-            ).value
-        );
-    if (
-    type === "vakantie"
-) {
+        Number(document.getElementById("blokInterval").value);
 
-    let dag =
-        new Date(startDatum);
+    if (!startDatum || !eindDatum || startDatum > eindDatum) {
+        toonMelding("Vul geldige start- en einddatums in.");
+        return;
+    }
 
-    const laatsteDag =
-        new Date(eindDatum);
+    if (type !== "vakantie") {
+
+        if (!start || !einde || !Number.isFinite(interval) || interval <= 0) {
+            toonMelding("Vul geldige tijden en een positief interval in.");
+            return;
+        }
+
+        if (start >= einde) {
+            toonMelding("De eindtijd moet na de starttijd liggen.");
+            return;
+        }
+    }
 
     let teller = 0;
+
+    let dag = new Date(startDatum + "T12:00:00");
+    const laatsteDag = new Date(eindDatum + "T12:00:00");
 
     while (dag <= laatsteDag) {
 
- const nieuweLes = {
+        const datumString =
+            dag.getFullYear() + "-" +
+            String(dag.getMonth() + 1).padStart(2, "0") + "-" +
+            String(dag.getDate()).padStart(2, "0");
 
-    datum:
-        dag
-            .toISOString()
-            .split("T")[0],
+        if (type === "vakantie") {
 
-    tijdstip:
-        type === "vakantie"
-            ? "Vakantie"
-            : "Afwezig",
+            const nieuweLes = {
+                datum: datumString,
+                tijdstip: "Vakantie",
+                type: type,
+                tarief: 0
+            };
 
-    type: type,
+            const opgeslagenLes =
+                await voegLesToeAanSupabase(nieuweLes);
 
-    tarief: 0
-};
+            if (!opgeslagenLes) {
+                opslaan();
+                updateDashboard();
+                toonMelding(`${teller} dagen opgeslagen. Daarna is opslaan mislukt.`);
+                return;
+            }
 
-lessen.push(nieuweLes);
+            lessen.push(opgeslagenLes);
+            teller++;
 
-await voegLesToeAanSupabase(nieuweLes);
-        
-        teller++;
+        } else {
 
-        dag.setDate(
-            dag.getDate() + 1
-        );
-    }
+            let huidige =
+                new Date(`${datumString}T${start}:00`);
 
-    opslaan();
+            const eind =
+                new Date(`${datumString}T${einde}:00`);
 
-    updateDashboard();
+            while (huidige < eind) {
 
-    toonMelding(
-        `✅ ${teller} dagen toegevoegd`
-    );
+                const tijdstip =
+                    String(huidige.getHours()).padStart(2, "0") +
+                    ":" +
+                    String(huidige.getMinutes()).padStart(2, "0");
 
-    return;
-}
+                const nieuweLes = {
+                    datum: datumString,
+                    tijdstip: tijdstip,
+                    type: type,
+                    tarief:
+                        type === "prive"
+                            ? priveTarief
+                            : type === "groep"
+                            ? groepTarief
+                            : 0
+                };
 
-  if (
-    !startDatum ||
-    !eindDatum ||
-    !start ||
-    !einde
-) {
+                const opgeslagenLes =
+                    await voegLesToeAanSupabase(nieuweLes);
 
-    toonMelding(
-        "⚠️ Vul alle velden in"
-    );
+                if (!opgeslagenLes) {
+                    opslaan();
+                    updateDashboard();
+                    toonMelding(`${teller} lessen opgeslagen. Daarna is opslaan mislukt.`);
+                    return;
+                }
 
-    return;
-}
+                lessen.push(opgeslagenLes);
+                teller++;
 
-
-    let teller = 0;
-
-let dag =
-    new Date(startDatum);
-
-const laatsteDag =
-    new Date(eindDatum);
-
-while (dag <= laatsteDag) {
-
-    const datumString =
-        dag
-            .toISOString()
-            .split("T")[0];
-
-    let huidige =
-        new Date(
-            `${datumString}T${start}`
-        );
-
-    const eind =
-        new Date(
-            `${datumString}T${einde}`
-        );
-
-    while (huidige < eind) {
-
-        const tijdstip =
-            huidige
-                .toLocaleTimeString(
-                    "nl-NL",
-                    {
-                        hour: "2-digit",
-                        minute: "2-digit"
-                    }
+                huidige.setMinutes(
+                    huidige.getMinutes() + interval
                 );
+            }
+        }
 
-const nieuweLes = {
-
-    datum: datumString,
-
-    tijdstip: tijdstip,
-
-    type: type,
-
-    tarief:
-        type === "prive"
-            ? priveTarief
-            : type === "groep"
-            ? groepTarief
-            : 0
-};
-
-lessen.push(nieuweLes);
-
-await voegLesToeAanSupabase(nieuweLes);
-        huidige.setMinutes(
-            huidige.getMinutes() +
-            interval
-        );
-
-        teller++;
+        dag.setDate(dag.getDate() + 1);
     }
 
-    dag.setDate(
-        dag.getDate() + 1
-    );
-}
     opslaan();
-
     updateDashboard();
 
     toonMelding(
-        `✅ ${teller} lessen toegevoegd`
+        `${teller} ${type === "vakantie" ? "dagen" : "lessen"} toegevoegd`
     );
 }
 
