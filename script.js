@@ -1050,59 +1050,61 @@ function updateBlokType() {
     }
 }
 
-function registreerUitval() {
+
+async function registreerUitval() {
 
     const type =
-        document.getElementById(
-            "uitvalType"
-        ).value;
+        document.getElementById("uitvalType").value;
 
     const start =
-        document.getElementById(
-            "uitvalStart"
-        ).value;
+        document.getElementById("uitvalStart").value;
 
     const einde =
-        document.getElementById(
-            "uitvalEinde"
-        ).value;
+        document.getElementById("uitvalEinde").value;
 
     if (!start || !einde) {
-
-        toonMelding(
-            "⚠️ Vul een start- en einddatum in"
-        );
-
+        toonMelding("Vul een start- en einddatum in");
         return;
     }
 
-    let huidigeDatum =
-        new Date(start);
+    if (start > einde) {
+        toonMelding("De einddatum mag niet vóór de startdatum liggen.");
+        return;
+    }
 
-    const eindDatum =
-        new Date(einde);
+    let huidigeDatum = new Date(start + "T12:00:00");
+    const eindDatum = new Date(einde + "T12:00:00");
 
     let teller = 0;
 
-    while (
-        huidigeDatum <= eindDatum
-    ) {
+    while (huidigeDatum <= eindDatum) {
 
-        lessen.push({
+        const datum =
+            huidigeDatum.getFullYear() + "-" +
+            String(huidigeDatum.getMonth() + 1).padStart(2, "0") + "-" +
+            String(huidigeDatum.getDate()).padStart(2, "0");
 
-            datum:
-                huidigeDatum
-                    .toISOString()
-                    .split("T")[0],
-
+        const nieuweLes = {
+            datum: datum,
             tijdstip: "Uitval",
-
             type: type,
-
             tarief: 0
+        };
 
-        });
+        const opgeslagenLes =
+            await voegLesToeAanSupabase(nieuweLes);
 
+        if (!opgeslagenLes) {
+            opslaan();
+            updateDashboard();
+
+            toonMelding(
+                `${teller} uitvaldagen opgeslagen. Opslaan is daarna mislukt.`
+            );
+            return;
+        }
+
+        lessen.push(opgeslagenLes);
         teller++;
 
         huidigeDatum.setDate(
@@ -1111,11 +1113,10 @@ function registreerUitval() {
     }
 
     opslaan();
-
     updateDashboard();
 
     toonMelding(
-        `✅ ${teller} uitvaldagen toegevoegd`
+        `${teller} uitvaldagen toegevoegd`
     );
 }
 
