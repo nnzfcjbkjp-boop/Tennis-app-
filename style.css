@@ -2603,3 +2603,6 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     margin-left: auto;
 }
 
+.kalender-les-regel .kalender-bewerk-knop {
+    transform: translateX(15px);
+}
