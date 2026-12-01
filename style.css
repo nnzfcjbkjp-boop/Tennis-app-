@@ -2771,3 +2771,37 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     transform: scale(.97);
 }
 
+/* SEIZOEN HEADER */
+
+.seizoen-kop {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 15px;
+}
+
+.seizoen-icoon {
+    width: 58px;
+    height: 52px;
+    flex: 0 0 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #293B68;
+    color: var(--lime);
+}
+
+.seizoen-icoon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.seizoen-kop h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 750;
+    color: var(--text);
+}
+
