@@ -1799,7 +1799,7 @@ dagActiviteiten.forEach(activiteit => {
                 class="kalender-bewerk-knop"
                 onclick="toggleKalenderBewerkActiviteit(${activiteitIndex})"
                 aria-label="Activiteit bewerken">
-                ✎
+                <span style="display:inline-block; transform:scaleX(-1);">✏️</span>
             </button>
 
             <button
