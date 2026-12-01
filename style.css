@@ -142,6 +142,19 @@ h1 {
     gap: 10px;
 }
 
+.maandoverzicht-titel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.maandoverzicht-titel svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    color: var(--lime);
+}
+
 .omzet-dashboard-titel svg {
     width: 21px;
     height: 21px;
