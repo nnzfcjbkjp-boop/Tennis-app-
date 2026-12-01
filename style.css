@@ -618,13 +618,14 @@ hr {
 }
 
 #fabMenu .fab-item {
+    white-space: nowrap;
     position: fixed;
     right: 24px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     box-sizing: border-box;
-    width: 230px;
+    width: 250px;
     height: 56px;
     padding: 0 18px;
     border: 1px solid rgba(255, 255, 255, .08);
