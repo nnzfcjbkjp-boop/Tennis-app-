@@ -1569,128 +1569,9 @@ hr {
 }
 
 
-/* =========================================
-   NIEUW DASHBOARD – MAANDOVERZICHT
-========================================= */
-
-.dashboard-maand {
-    margin-top: 20px;
-}
-
-.dashboard-maand-kop {
-    display: flex;
-    align-items: left;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 16px;
-}
-
-.dashboard-maand-kop h2 {
-    margin: 0;
-    font-size: 18px;
-    color: var(--text);
-}
-
-.dashboard-maand-navigatie {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.dashboard-maand-navigatie button {
-    width: 36px;
-    height: 38px;
-    border: none;
-    border-radius: 11px;
-    background: #26365F;
-    color: var(--lime);
-    font-size: 24px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.dashboard-maand-navigatie select {
-    width: auto;
-    max-width: 155px;
-    height: 38px;
-    padding: 0 8px;
-    border: 1px solid #34446B;
-    border-radius: 11px;
-    background: #24335F;
-    color: white;
-    font-size: 13px;
-}
-
-.dashboard-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.dashboard-stat {
-    min-width: 0;
-    min-height: 100px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 6px;
-    border: 1px solid rgba(255,255,255,.04);
-    border-radius: 19px;
-    background: #22325d;
-    text-align: center;
-}
-
-.dashboard-stat-getal {
-    color: var(--lime);
-    font-size: 30px;
-    line-height: 1.15;
-    font-weight: 800;
-    overflow-wrap: anywhere;
-}
-
-.dashboard-stat-label {
-    margin-top: 5px;
-    color: white;
-    font-size: 12px;
-    line-height: 1.3;
-    font-weight: 600;
-}
-
-.dashboard-stat-getal.dashboard-bedrag {
-    font-size: 19px;
-    letter-spacing: -.5px;
-}
-
-@media screen and (max-width: 380px) {
-
-    .dashboard-maand-kop {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .dashboard-stat {
-        min-height: 94px;
-        padding: 10px 4px;
-    }
-
-    .dashboard-stat-getal {
-        font-size: 27px;
-    }
-
-    .dashboard-stat-getal.dashboard-bedrag {
-        font-size: 16px;
-    }
-
-    .dashboard-stat-label {
-        font-size: 11px;
-    }
-}
 
 /* =========================================
-   DASHBOARD MAANDOVERZICHT
+   DASHBOARD – MAANDOVERZICHT
 ========================================= */
 
 .dashboard-maand {
@@ -1714,35 +1595,45 @@ hr {
 .dashboard-maand-navigatie {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
 }
 
 .dashboard-maand-navigatie button {
-    width: 48px;
-    height: 46px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
     flex-shrink: 0;
     border: none;
-    border-radius: 14px;
+    border-radius: 13px;
     background: #26365F;
     color: var(--lime);
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 700;
+    cursor: pointer;
 }
 
 .dashboard-maand-navigatie select {
-    flex: 1;
-    height: 46px;
+    flex: 0 1 260px;
+    width: 260px;
+    max-width: calc(100% - 112px);
     min-width: 0;
-    background: #26365F;
-    color: white;
+    height: 44px;
+    padding: 0 8px;
+    box-sizing: border-box;
     border: 1px solid #34446B;
     border-radius: 14px;
-    font-size: 16px;
+    background: #26365F;
+    color: white;
+    font-size: 15px;
     font-weight: 600;
     text-align: center;
 }
 
-/* Aantallen */
+/* Statistieken */
 
 .dashboard-stats-grid {
     display: grid;
@@ -1757,12 +1648,13 @@ hr {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    text-align: center;
+    justify-content: center;
+    gap: 12px;
     background: #26365F;
     border: 1px solid rgba(255,255,255,.04);
     border-radius: 20px;
+    text-align: center;
 }
 
 .dashboard-stat-getal {
@@ -1771,14 +1663,24 @@ hr {
     line-height: 1.1;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-stat-getal.dashboard-bedrag {
+    font-size: 19px;
+    letter-spacing: -.5px;
 }
 
 .dashboard-stat-label {
-    margin-top: 9px;
+    margin-top: 0;
+    max-width: 100%;
+    padding: 0 4px;
     color: white;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.3;
     font-weight: 650;
+    text-align: center;
+    overflow-wrap: break-word;
 }
 
 /* Financieel gedeelte */
@@ -1848,103 +1750,39 @@ hr {
     font-size: 21px;
 }
 
+/* Specifieke dashboardcijfers */
 
-
-/* Compacte en gecentreerde maandnavigatie */
-
-.dashboard-maand-navigatie {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-}
-
-.dashboard-maand-navigatie button {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    min-height: 44px;
-    padding: 0;
-    flex-shrink: 0;
-    border-radius: 13px;
-    font-size: 24px;
-}
-
-.dashboard-maand-navigatie select {
-    flex: 0 1 260px;
-    width: 260px;
-    max-width: calc(100% - 112px);
-    min-width: 0;
-    height: 44px;
-    padding: 0 8px;
-    box-sizing: border-box;
-    font-size: 15px;
-    text-align: center;
-}
-
-/* Dashboard: aantal lessen deze maand kleiner */
-#dashboardLessen {
-    font-size: 26px !important;
-    line-height: 1.1;
-}
-
-/* Dashboard: bedrag af te dragen btw kleiner */
+#dashboardLessen,
 #dashboardBtw {
     font-size: 26px !important;
     line-height: 1.2;
 }
 
-/* Compactere teksten binnen Alle lessen */
+/* Kleine telefoons */
 
-.alle-lessen-card .dag-header {
-    font-size: 15px;
-    padding: 12px 14px;
+@media screen and (max-width: 380px) {
+    .dashboard-maand-kop {
+        align-items: flex-start;
+    }
+
+    .dashboard-stat {
+        min-height: 94px;
+        padding: 10px 4px;
+    }
+
+    .dashboard-stat-getal {
+        font-size: 27px;
+    }
+
+    .dashboard-stat-getal.dashboard-bedrag {
+        font-size: 16px;
+    }
+
+    .dashboard-stat-label {
+        font-size: 11px;
+    }
 }
 
-.alle-lessen-card .datum-header {
-    font-size: 13px;
-    padding: 9px 12px;
-}
-
-.alle-lessen-card .les-item-compact {
-    font-size: 12px;
-    padding: 8px 10px;
-    min-height: 38px;
-}
-
-.alle-lessen-card .les-tijdstip,
-.alle-lessen-card .les-naam,
-.alle-lessen-card .les-bedrag {
-    font-size: 12px;
-}
-
-.alle-lessen-card .les-acties button {
-    font-size: 12px;
-    padding: 5px;
-}
-
-.alle-lessen-card .bewerk-paneel {
-    font-size: 12px;
-}
-
-/* Dashboard: betere verhouding tussen cijfers en labels */
-.dashboard-stats-grid .dashboard-stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
-
-.dashboard-stats-grid .dashboard-stat-label {
-    font-size: 12px !important;
-    line-height: 1.3 !important;
-    text-align: center;
-    max-width: 100%;
-    padding: 0 4px;
-    overflow-wrap: break-word;
-}
 
 /* Compacte weergave uitsluitend voor de beginschermapp */
 html.standalone-mode {
