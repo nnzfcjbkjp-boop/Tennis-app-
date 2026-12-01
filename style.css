@@ -2608,5 +2608,5 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
 }
 
 .kalender-activiteit-regel .kalender-bewerk-knop {
-    transform: translateX(10px);
+    transform: translateX(9px);
 }
