@@ -1321,7 +1321,8 @@ function resetVandaag() {
     updateDashboard();
 }
 
-function resetAlleLessen() {
+
+async function resetAlleLessen() {
 
     const bevestiging = confirm(
         "Weet je zeker dat je ALLE lessen wilt verwijderen?"
@@ -1331,11 +1332,32 @@ function resetAlleLessen() {
         return;
     }
 
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        toonMelding("Je moet ingelogd zijn.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("Lessen")
+        .delete()
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.error("Alle lessen verwijderen mislukt:", error);
+        toonMelding("Verwijderen van lessen mislukt.");
+        return;
+    }
+
     lessen = [];
 
     opslaan();
-
     updateDashboard();
+
+    toonMelding("Alle lessen zijn verwijderd.");
 }
 
 // =========================
