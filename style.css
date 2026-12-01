@@ -2164,19 +2164,37 @@ body {
     flex: 0 0 58px;
     width: 58px;
     height: 58px;
-    border: none;
-    border-radius: 50%;
-    background: var(--lime);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 20px;
+
+    background: linear-gradient(
+        145deg,
+        #B9FF5A,
+        #91D52B
+    );
+
     color: #0B1230;
     font-size: 34px;
     font-weight: 700;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin: 0 5px;
     padding: 0;
-    box-shadow: 0 4px 14px rgba(168, 240, 68, .25);
+
+    box-shadow: 0 5px 18px rgba(168, 240, 68, .22);
+
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease;
+
     z-index: 1101;
+}
+
+.nav-add-button:active {
+    transform: scale(.93);
+    box-shadow: 0 2px 8px rgba(168, 240, 68, .18);
 }
 
 /* Oude positie en afmetingen van de plusknop uitschakelen */
