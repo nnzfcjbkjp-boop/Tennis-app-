@@ -2380,15 +2380,15 @@ function closePopup() {
     document.getElementById("fab").textContent = "+";
 }
 
+
 async function registreerPopupLes() {
 
     const datum = document.getElementById("popupDatum").value;
     const tijd = document.getElementById("popupTijd").value;
-    
     const type = document.getElementById("popupType").value;
 
     if (!datum || !tijd) {
-        toonMelding("⚠️ Vul datum en tijd in");
+        toonMelding("Vul datum en tijd in");
         return;
     }
 
@@ -2418,27 +2418,32 @@ async function registreerPopupLes() {
         tarief = Number(afwijkendVeld.value);
 
         if (!Number.isFinite(tarief) || tarief < 0) {
-            toonMelding("⚠️ Controleer het afwijkende tarief");
+            toonMelding("Controleer het afwijkende tarief");
             return;
         }
     }
 
-const nieuweLes = {
-    datum: datum,
-    tijdstip: tijd,
-    type: type,
-    tarief: tarief
-};
+    const nieuweLes = {
+        datum: datum,
+        tijdstip: tijd,
+        type: type,
+        tarief: tarief
+    };
 
-lessen.push(nieuweLes);
+    const opgeslagenLes =
+        await voegLesToeAanSupabase(nieuweLes);
 
-await voegLesToeAanSupabase(nieuweLes);
+    if (!opgeslagenLes) {
+        return;
+    }
 
-opslaan();
-updateDashboard();
+    lessen.push(opgeslagenLes);
 
+    opslaan();
+    updateDashboard();
 
     const [uren, minuten] = tijd.split(":").map(Number);
+
     const volgendeTijd = new Date();
     volgendeTijd.setHours(uren, minuten + 60, 0, 0);
 
@@ -2448,17 +2453,17 @@ updateDashboard();
         String(volgendeTijd.getMinutes()).padStart(2, "0");
 
     document.getElementById("popupTijd").value = nieuweTijd;
-    
-    // Afwijkend tarief resetten voor de volgende les
-document.getElementById("afwijkendTariefContainer").style.display = "none";
-document.getElementById("popupAfwijkendTarief").value = "";
-document.getElementById("popupType").value = "prive";
-updatePopupTarief();
+
+    document.getElementById("afwijkendTariefContainer").style.display = "none";
+    document.getElementById("popupAfwijkendTarief").value = "";
+    document.getElementById("popupType").value = "prive";
+
+    updatePopupTarief();
 
     toonMelding(
         isNormaleLes
-            ? "✅ Les toegevoegd"
-            : "✅ Afwezigheid geregistreerd"
+            ? "Les toegevoegd"
+            : "Afwezigheid geregistreerd"
     );
 }
 
