@@ -136,6 +136,19 @@ h1 {
     color: var(--text);
 }
 
+.omzet-dashboard-titel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.omzet-dashboard-titel svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    color: var(--lime);
+}
+
 .vandaag-card {
     margin-top: 20px;
 }
