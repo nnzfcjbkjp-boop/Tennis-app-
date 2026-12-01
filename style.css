@@ -2439,3 +2439,12 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     margin-top: 0 !important;
 }
 
+/* Gelijke bovenruimte voor alle navigatiepagina's */
+@media screen and (max-width: 768px) {
+    .container:has(#scherm-kalender.actief),
+    .container:has(#scherm-seizoen.actief),
+    .container:has(#scherm-instellingen.actief) {
+        padding-top: calc(env(safe-area-inset-top) + 20px);
+    }
+}
+
