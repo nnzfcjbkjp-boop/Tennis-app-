@@ -182,7 +182,8 @@ async function voegLesToe(type) {
 // Les verwijderen
 // =========================
 
-function verwijderLes(index) {
+
+async function verwijderLes(index) {
 
     const lessenVandaag =
         lessen.filter(
@@ -192,22 +193,31 @@ function verwijderLes(index) {
     const les =
         lessenVandaag[index];
 
+    if (!les || !les.id) {
+        toonMelding("Les niet gevonden.");
+        return;
+    }
+
+    const verwijderd =
+        await verwijderLesUitSupabase(les.id);
+
+    if (!verwijderd) {
+        toonMelding("Les verwijderen mislukt.");
+        return;
+    }
+
     const origineelIndex =
         lessen.indexOf(les);
 
     if (origineelIndex !== -1) {
-
-        lessen.splice(
-            origineelIndex,
-            1
-        );
-
-        opslaan();
-
-        updateDashboard();
+        lessen.splice(origineelIndex, 1);
     }
-}
 
+    opslaan();
+    updateDashboard();
+
+    toonMelding("Les verwijderd.");
+}
 
 async function verwijderLesUitKalender(index) {
 
