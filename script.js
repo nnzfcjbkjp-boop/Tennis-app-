@@ -137,65 +137,47 @@ updateDashboard();
 // Les toevoegen
 // =========================
 
-function voegLesToe(type) {
+
+async function voegLesToe(type) {
 
     const tarief =
-    type === "prive"
-        ? priveTarief
-        : type === "groep"
-        ? groepTarief
-        : 0;
+        type === "prive"
+            ? priveTarief
+            : type === "groep"
+            ? groepTarief
+            : 0;
 
-   lessen.push({
+    const nieuweLes = {
+        datum: document.getElementById("lesDatum").value,
+        tijdstip: document.getElementById("lesTijd").value,
+        type: type,
+        tarief: tarief
+    };
 
-    datum:
-        document.getElementById("lesDatum").value,
+    const opgeslagenLes = await voegLesToeAanSupabase(nieuweLes);
 
-    tijdstip:
-        document.getElementById("lesTijd").value,
+    if (!opgeslagenLes) {
+        return;
+    }
 
-    type: type,
+    lessen.push(opgeslagenLes);
 
-    tarief: tarief
+    opslaan();
+    updateDashboard();
 
-});
-
-   opslaan();
-
-updateDashboard();
-
-if (type === "prive") {
-
-    toonMelding(
-        "✅ Privéles toegevoegd"
-    );
-
-} else if (type === "groep") {
-
-    toonMelding(
-        "✅ Groepsles toegevoegd"
-    );
-
-} else if (type === "weersomstandigheden") {
-
-    toonMelding(
-        "🌧️ Weer geregistreerd"
-    );
-
-} else if (type === "vakantie") {
-
-    toonMelding(
-        "🏖️ Vakantie geregistreerd"
-    );
-
-} else {
-
-    toonMelding(
-        "🙃 Leerling afwezig"
-    );
+    if (type === "prive") {
+        toonMelding("Privéles toegevoegd");
+    } else if (type === "groep") {
+        toonMelding("Groepsles toegevoegd");
+    } else if (type === "weersomstandigheden") {
+        toonMelding("Weer geregistreerd");
+    } else if (type === "vakantie") {
+        toonMelding("Vakantie geregistreerd");
+    } else {
+        toonMelding("Leerling afwezig");
+    }
 }
 
-}
 // =========================
 // Les verwijderen
 // =========================
@@ -2874,6 +2856,7 @@ async function laadLessenUitSupabase() {
 
     lessen = data || [];
 }
+
 async function voegLesToeAanSupabase(les) {
 
     const { data: { user }, error: userError } =
@@ -2882,23 +2865,25 @@ async function voegLesToeAanSupabase(les) {
     if (userError || !user) {
         console.error("Gebruiker niet ingelogd:", userError);
         toonMelding("Je moet ingelogd zijn.");
-        return false;
+        return null;
     }
 
-    const { error } = await supabaseClient
+    const { data, error } = await supabaseClient
         .from("Lessen")
         .insert([{
             ...les,
             user_id: user.id
-        }]);
+        }])
+        .select()
+        .single();
 
     if (error) {
         console.error("Supabase fout:", error);
         toonMelding("Opslaan mislukt");
-        return false;
+        return null;
     }
 
-    return true;
+    return data;
 }
 
 async function verwijderLesUitSupabase(id) {
