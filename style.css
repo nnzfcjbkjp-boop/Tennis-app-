@@ -2680,3 +2680,22 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     line-height: 1.5;
 }
 
+.uitloggen-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 1px solid rgba(239, 83, 80, .55);
+    border-radius: 15px;
+    background: rgba(239, 83, 80, .10);
+    color: #FF7777;
+    font-size: 15px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+}
+
+.uitloggen-button:active {
+    transform: scale(.98);
+    background: rgba(239, 83, 80, .18);
+}
+
