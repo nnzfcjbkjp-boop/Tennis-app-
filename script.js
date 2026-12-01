@@ -2734,14 +2734,50 @@ function bewerkAppNaam() {
         overlay.remove();
     }
 
-    function opslaanNaam() {
-        const nieuweNaam = invoer.value.trim();
+    async function opslaanNaam() {
+    const nieuweNaam = invoer.value.trim();
 
-        if (!nieuweNaam) {
-            alert("De naam mag niet leeg zijn.");
-            invoer.focus();
-            return;
-        }
+    if (!nieuweNaam) {
+        alert("De naam mag niet leeg zijn.");
+        invoer.focus();
+        return;
+    }
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        toonMelding("Je moet ingelogd zijn.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("Instellingen")
+        .upsert({
+            user_id: user.id,
+            prive_tarief: priveTarief,
+            groep_tarief: groepTarief,
+            btw_percentage: btwPercentage,
+            seizoen_weken: seizoenWeken,
+            app_naam: nieuweNaam
+        }, {
+            onConflict: "user_id"
+        });
+
+    if (error) {
+        console.error("Appnaam opslaan mislukt:", error);
+        toonMelding("Appnaam opslaan mislukt.");
+        return;
+    }
+
+    appNaam = nieuweNaam;
+
+    document.getElementById("appNaamTitel").textContent = appNaam;
+    document.title = appNaam;
+
+    sluiten();
+    toonMelding("Naam opgeslagen.");
+}
 
         appNaam = nieuweNaam;
         localStorage.setItem("appNaam", appNaam);
