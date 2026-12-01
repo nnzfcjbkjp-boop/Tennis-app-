@@ -641,6 +641,29 @@ hr {
     will-change: transform, opacity;
 }
 
+.fab-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 13px;
+    border-radius: 11px;
+    background: rgba(168, 240, 68, .12);
+    color: var(--lime);
+}
+
+.fab-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.fab-les .fab-icon {
+    background: rgba(11, 18, 48, .10);
+    color: #0B1230;
+}
+
 /* Volgorde van boven naar beneden */
 
 #fabMenu .fab-les {
