@@ -2611,3 +2611,8 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     font-size: 15px;
     cursor: pointer;
 }
+
+.potlood-omgekeerd {
+    display: inline-block;
+    transform: scaleX(-1);
+}
