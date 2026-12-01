@@ -583,52 +583,54 @@
 <!-- SCHERM: INSTELLINGEN -->
 <div id="scherm-instellingen" class="app-scherm">
 
-<div class="card">
 
-    
-<h2 class="instellingen-titel">
-    <svg viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42"/>
-        <path d="M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
-        <circle cx="12" cy="12" r="7"/>
-        <circle cx="12" cy="12" r="2.5"/>
-    </svg>
-    Tarieven
-</h2>
+<div class="instellingen-sectie">
 
+    <div class="instellingen-sectie-kop">
 
-   <div class="instellingen-rij">
+        <div class="instellingen-icoon">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+                <path d="M9 4v4M15 10v4M9 16v4"/>
+            </svg>
+        </div>
 
-    <div class="instellingen-kolom">
-
-        <label>Privé (€)</label>
-
-       <input
-    id="priveTarief"
-    type="number"
-    onchange="slaInstellingenOp()">
+        <div class="instellingen-tekst">
+            <h2>Tarieven</h2>
+            <p>Stel je lesprijzen en btw-percentage in.</p>
+        </div>
 
     </div>
-    
-    <div class="instellingen-kolom">
-    <label>Groep (€)</label>
-    <input
-        id="groepTarief"
-        type="number"
-        onchange="slaInstellingenOp()">
+
+    <div class="instellingen-rij">
+
+        <div class="instellingen-kolom">
+            <label>Privé (€)</label>
+            <input id="priveTarief"
+                   type="number"
+                   onchange="slaInstellingenOp()">
+        </div>
+
+        <div class="instellingen-kolom">
+            <label>Groep (€)</label>
+            <input id="groepTarief"
+                   type="number"
+                   onchange="slaInstellingenOp()">
+        </div>
+
+        <div class="instellingen-kolom btw-kolom">
+            <label>BTW (%)</label>
+            <input id="btwPercentage"
+                   type="number"
+                   onchange="slaInstellingenOp()">
+        </div>
+
+    </div>
+
 </div>
 
-<div class="instellingen-kolom btw-kolom">
-    <label>BTW (%)</label>
-    <input
-        id="btwPercentage"
-        type="number"
-        onchange="slaInstellingenOp()">
-</div>
-</div> <!-- Einde instellingen-rij -->
-</div> <!-- Einde tarievenkaart -->
 
 <div class="card">
     <h2>🎯 Seizoendoel</h2>
