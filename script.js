@@ -126,10 +126,11 @@ window.onload = async function () {
     updateTariefPreview();
     updateBlokType();
 
-    await laadLessenUitSupabase();
-    await laadActiviteitenUitSupabase();
+await laadLessenUitSupabase();
+await laadActiviteitenUitSupabase();
+await laadInstellingenUitSupabase();
 
-    updateDashboard();
+updateDashboard();
 };
 
 // =========================
@@ -1309,41 +1310,49 @@ function resetAlleLessen() {
 // Instellingen opslaan
 // =========================
 
-function slaInstellingenOp() {
+async function slaInstellingenOp() {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        toonMelding("Je moet ingelogd zijn.");
+        return;
+    }
 
     priveTarief =
-        Number(
-            document.getElementById("priveTarief").value
-        );
+        Number(document.getElementById("priveTarief").value);
 
     groepTarief =
-        Number(
-            document.getElementById("groepTarief").value
-        );
+        Number(document.getElementById("groepTarief").value);
 
     btwPercentage =
-        Number(
-            document.getElementById("btwPercentage").value
-        );
+        Number(document.getElementById("btwPercentage").value);
 
-    localStorage.setItem(
-        "priveTarief",
-        priveTarief
-    );
+    const { error } = await supabaseClient
+    .from("Instellingen")
+    .upsert({
+        user_id: user.id,
+        prive_tarief: priveTarief,
+        groep_tarief: groepTarief,
+        btw_percentage: btwPercentage,
+        seizoen_weken: seizoenWeken,
+        app_naam: appNaam
+    }, {
+        onConflict: "user_id"
+    });
 
-    localStorage.setItem(
-        "groepTarief",
-        groepTarief
-    );
-
-    localStorage.setItem(
-        "btwPercentage",
-        btwPercentage
-    );
+    if (error) {
+        console.error("Instellingen opslaan mislukt:", error);
+        toonMelding("Instellingen opslaan mislukt.");
+        return;
+    }
 
     updateDashboard();
-
     updateTariefPreview();
+
+    toonMelding("Instellingen opgeslagen.");
 }
 
 // =========================
@@ -3052,6 +3061,68 @@ async function logUit() {
     }
 
     location.reload();
+}
+
+// =========================
+// Instellingen laden uit Supabase
+// =========================
+
+async function laadInstellingenUitSupabase() {
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("Instellingen")
+        .select("*")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Instellingen ophalen mislukt:", error);
+        return;
+    }
+
+    if (!data) {
+    const { error: insertError } = await supabaseClient
+        .from("Instellingen")
+        .insert({
+            user_id: user.id,
+            prive_tarief: 0,
+            groep_tarief: 0,
+            btw_percentage: 0,
+            seizoen_weken: 0,
+            app_naam: "Mijn lesadministratie"
+        });
+
+    if (insertError) {
+        console.error("Standaardinstellingen aanmaken mislukt:", insertError);
+        return;
+    }
+
+    return await laadInstellingenUitSupabase();
+}
+
+    priveTarief = Number(data.prive_tarief);
+    groepTarief = Number(data.groep_tarief);
+    btwPercentage = Number(data.btw_percentage);
+    seizoenWeken = Number(data.seizoen_weken);
+    appNaam = data.app_naam;
+
+    document.getElementById("priveTarief").value = priveTarief;
+    document.getElementById("groepTarief").value = groepTarief;
+    document.getElementById("btwPercentage").value = btwPercentage;
+    document.getElementById("seizoenWeken").value = seizoenWeken;
+    document.getElementById("appNaamTitel").textContent = appNaam;
+
+    document.title = appNaam;
+
+    updateDashboard();
+    updateTariefPreview();
 }
 
 
