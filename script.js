@@ -3035,3 +3035,23 @@ async function logIn() {
     melding.textContent = "Inloggen gelukt. Even laden...";
     location.reload();
 }
+
+async function logUit() {
+    const bevestigen = confirm(
+        "Weet je zeker dat je wilt uitloggen?"
+    );
+
+    if (!bevestigen) return;
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        console.error("Uitloggen mislukt:", error);
+        alert("Uitloggen is niet gelukt. Probeer het opnieuw.");
+        return;
+    }
+
+    location.reload();
+}
+
+
