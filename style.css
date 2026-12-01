@@ -1251,14 +1251,21 @@ hr {
 
 .kalender-toggle,
 .kalender-navigatie button {
-    background: #26365F;
+    background: linear-gradient(145deg, #293B68, #22335B);
     color: var(--lime);
-    border: none;
-    border-radius: 10px;
+    border: 1px solid rgba(168, 240, 68, .10);
+    border-radius: 12px;
     cursor: pointer;
     font-size: 22px;
     min-width: 38px;
     min-height: 38px;
+    transition: transform .15s ease, background .2s ease;
+}
+
+.kalender-toggle:active,
+.kalender-navigatie button:active {
+    transform: scale(.94);
+    background: #344875;
 }
 
 .kalender-navigatie {
