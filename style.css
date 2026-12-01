@@ -1647,10 +1647,20 @@ hr {
     align-items: center;
     justify-content: center;
     gap: 12px;
-    background: #26365F;
-    border: 1px solid rgba(255,255,255,.04);
+
+    background: linear-gradient(
+        145deg,
+        #293B68,
+        #22335B
+    );
+
+    border: 1px solid rgba(255,255,255,.07);
     border-radius: 20px;
+
+    box-shadow: 0 5px 14px rgba(0,0,0,.12);
+
     text-align: center;
+    transition: transform .2s ease, border-color .2s ease;
 }
 
 .dashboard-stat-getal {
