@@ -632,20 +632,44 @@
 </div>
 
 
-<div class="card">
-    <h2>🎯 Seizoendoel</h2>
 
-    <label>Aantal lesweken</label>
+<div class="instellingen-sectie">
 
-    <input
-        type="number"
-        id="seizoenWeken"
-        min="1"
-        step="1"
-        value="40"
-        onchange="slaSeizoenWekenOp()">
+    <div class="instellingen-sectie-kop">
 
-    <p>Het totale seizoendoel wordt automatisch berekend op basis van je wekelijkse lesrooster.</p>
+        <div class="instellingen-icoon">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="12" cy="12" r="1.5"/>
+            </svg>
+        </div>
+
+        <div class="instellingen-tekst">
+            <h2>Seizoendoel</h2>
+            <p>Stel het aantal lesweken van je seizoen in.</p>
+        </div>
+
+    </div>
+
+    <div class="instellingen-seizoen-invoer">
+        <label for="seizoenWeken">Aantal lesweken</label>
+
+        <input
+            type="number"
+            id="seizoenWeken"
+            min="1"
+            step="1"
+            value="40"
+            onchange="slaSeizoenWekenOp()">
+    </div>
+
+    <p class="instellingen-uitleg">
+        Het totale seizoendoel wordt automatisch berekend op basis van je wekelijkse lesrooster.
+    </p>
+
 </div>
 
 <div class="card uitloggen-card">
