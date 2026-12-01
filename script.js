@@ -1800,7 +1800,7 @@ dagActiviteiten.forEach(activiteit => {
     onclick="toggleKalenderBewerkActiviteit(${activiteitIndex})"
     aria-label="Activiteit bewerken">
    <span class="potlood-omgekeerd">✏️</span>
-</button>
+</button> 
 
             <button
                 type="button"
