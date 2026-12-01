@@ -2779,15 +2779,6 @@ function bewerkAppNaam() {
     toonMelding("Naam opgeslagen.");
 }
 
-        appNaam = nieuweNaam;
-        localStorage.setItem("appNaam", appNaam);
-
-        document.getElementById("appNaamTitel").textContent = appNaam;
-        document.title = appNaam;
-
-        sluiten();
-    }
-
     overlay.querySelector(".app-naam-sluiten")
         .addEventListener("click", sluiten);
 
