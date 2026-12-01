@@ -871,10 +871,6 @@ hr {
         padding: 10px;
     }
 
-    .container {
-        padding-top: calc(env(safe-area-inset-top) + 20px);
-    }
-
     .dashboard-title {
         font-size: 26px !important;
         line-height: 1.15;
