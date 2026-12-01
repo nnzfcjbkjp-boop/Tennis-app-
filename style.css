@@ -2576,5 +2576,6 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     justify-content: flex-end;
     gap: 4px;
     flex-shrink: 0;
+    margin-left: auto;
 }
 
