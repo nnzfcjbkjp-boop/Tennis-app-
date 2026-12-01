@@ -88,6 +88,7 @@ let bewerkIndex = null;
 let openBewerkLes = null;
 
 let openKalenderBewerkLes = null;
+let openKalenderBewerkActiviteit = null;
 
 // =========================
 // Opstarten
@@ -1552,6 +1553,55 @@ function toggleKalenderBewerken(index) {
     tekenKalenderDagoverzicht();
 }
 
+function toggleKalenderBewerkActiviteit(index) {
+    openKalenderBewerkActiviteit =
+        openKalenderBewerkActiviteit === index ? null : index;
+
+    tekenKalenderDagoverzicht();
+}
+
+async function opslaanKalenderActiviteit(index) {
+    const activiteit = activiteiten[index];
+
+    if (!activiteit || !activiteit.id) {
+        toonMelding("Activiteit niet gevonden.");
+        return;
+    }
+
+    const gewijzigdeActiviteit = {
+        ...activiteit,
+        omschrijving: document.getElementById(`kalender-activiteit-omschrijving-${index}`).value.trim(),
+        datum: document.getElementById(`kalender-activiteit-datum-${index}`).value,
+        starttijd: document.getElementById(`kalender-activiteit-start-${index}`).value,
+        eindtijd: document.getElementById(`kalender-activiteit-einde-${index}`).value
+    };
+
+    if (!gewijzigdeActiviteit.omschrijving || !gewijzigdeActiviteit.datum || !gewijzigdeActiviteit.starttijd) {
+        toonMelding("Vul omschrijving, datum en starttijd in.");
+        return;
+    }
+
+    if (gewijzigdeActiviteit.eindtijd && gewijzigdeActiviteit.eindtijd <= gewijzigdeActiviteit.starttijd) {
+        toonMelding("De eindtijd moet na de starttijd liggen.");
+        return;
+    }
+
+    const opgeslagen = await updateActiviteitInSupabase(gewijzigdeActiviteit);
+
+    if (!opgeslagen) {
+        toonMelding("Activiteit wijzigen mislukt.");
+        return;
+    }
+
+    activiteiten[index] = gewijzigdeActiviteit;
+    openKalenderBewerkActiviteit = null;
+
+    opslaanActiviteiten();
+    updateDashboard();
+
+    toonMelding("Activiteit gewijzigd.");
+}
+
 function updateKalenderEditTarief(index) {
     const type = document.getElementById(
         `kalender-edit-type-${index}`
@@ -1725,36 +1775,82 @@ dagLessen.forEach(les => {
 });
 
     // Activiteiten weergeven
-    dagActiviteiten.forEach(activiteit => {
-        const activiteitIndex = activiteiten.indexOf(activiteit);
-        const tijdTekst = activiteit.eindtijd
-            ? `${activiteit.starttijd} - ${activiteit.eindtijd}`
-            : activiteit.starttijd;
+dagActiviteiten.forEach(activiteit => {
+    const activiteitIndex = activiteiten.indexOf(activiteit);
+    const tijdTekst = activiteit.eindtijd
+        ? `${activiteit.starttijd} - ${activiteit.eindtijd}`
+        : activiteit.starttijd;
 
-       html += `
-    <div class="kalender-activiteit-regel">
+    html += `
+        <div class="kalender-activiteit-regel">
 
-        <div class="kalender-activiteit-info">
-            <span class="kalender-activiteit-tijd">
-                ${tijdTekst || ""}
-            </span>
+            <div class="kalender-activiteit-info">
+                <span class="kalender-activiteit-tijd">
+                    ${tijdTekst || ""}
+                </span>
 
-            <span class="kalender-activiteit-omschrijving">
-                ${activiteit.omschrijving}
-            </span>
+                <span class="kalender-activiteit-omschrijving">
+                    ${activiteit.omschrijving}
+                </span>
+            </div>
+
+            <button
+                type="button"
+                class="kalender-bewerk-knop"
+                onclick="toggleKalenderBewerkActiviteit(${activiteitIndex})"
+                aria-label="Activiteit bewerken">
+                ✎
+            </button>
+
+            <button
+                type="button"
+                class="kalender-verwijder-knop"
+                onclick="verwijderActiviteitUitKalender(${activiteitIndex})"
+                aria-label="Activiteit verwijderen">
+                ×
+            </button>
+
         </div>
+    `;
 
-        <button
-            type="button"
-            class="kalender-verwijder-knop"
-            onclick="verwijderActiviteitUitKalender(${activiteitIndex})"
-            aria-label="Activiteit verwijderen">
-            ×
-        </button>
+    if (openKalenderBewerkActiviteit === activiteitIndex) {
+        html += `
+            <div class="bewerk-paneel kalender-bewerk-paneel">
 
-    </div>
-`;
-    });
+                <label>Omschrijving</label>
+                <input
+                    type="text"
+                    id="kalender-activiteit-omschrijving-${activiteitIndex}"
+                    value="${activiteit.omschrijving}">
+
+                <label>Datum</label>
+                <input
+                    type="date"
+                    id="kalender-activiteit-datum-${activiteitIndex}"
+                    value="${activiteit.datum}">
+
+                <label>Starttijd</label>
+                <input
+                    type="time"
+                    id="kalender-activiteit-start-${activiteitIndex}"
+                    value="${activiteit.starttijd}">
+
+                <label>Eindtijd</label>
+                <input
+                    type="time"
+                    id="kalender-activiteit-einde-${activiteitIndex}"
+                    value="${activiteit.eindtijd || ""}">
+
+                <button
+                    type="button"
+                    onclick="opslaanKalenderActiviteit(${activiteitIndex})">
+                    Wijzigingen opslaan
+                </button>
+
+            </div>
+        `;
+    }
+});
 
     // Dagomzet uitsluitend van lessen
     if (dagLessen.length > 0) {
@@ -1768,7 +1864,6 @@ dagLessen.forEach(les => {
 
     overzicht.innerHTML = html;
 }
-
 
 // =========================
 // DASHBOARD MAANDSELECTIE
@@ -3019,6 +3114,34 @@ async function verwijderActiviteitUitSupabase(id) {
 
     if (error) {
         console.error("Activiteit verwijderen mislukt:", error);
+        return false;
+    }
+
+    return true;
+}
+
+async function updateActiviteitInSupabase(activiteit) {
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        return false;
+    }
+
+    const { error } = await supabaseClient
+        .from("Activiteiten")
+        .update({
+            omschrijving: activiteit.omschrijving,
+            datum: activiteit.datum,
+            starttijd: activiteit.starttijd,
+            eindtijd: activiteit.eindtijd
+        })
+        .eq("id", activiteit.id)
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.error("Activiteit bijwerken mislukt:", error);
         return false;
     }
 
