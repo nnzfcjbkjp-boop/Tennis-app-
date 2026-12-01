@@ -1815,6 +1815,7 @@ dagActiviteiten.forEach(activiteit => {
     </button>
 
 </div>
+
         </div>
     `;
 
