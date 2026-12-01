@@ -1794,13 +1794,13 @@ dagActiviteiten.forEach(activiteit => {
                 </span>
             </div>
 
-            <button
-                type="button"
-                class="kalender-bewerk-knop"
-                onclick="toggleKalenderBewerkActiviteit(${activiteitIndex})"
-                aria-label="Activiteit bewerken">
-                <span style="display:inline-block; transform:scaleX(-1);">✏️</span>
-            </button>
+           <button
+    type="button"
+    class="kalender-bewerk-knop"
+    onclick="toggleKalenderBewerkActiviteit(${activiteitIndex})"
+    aria-label="Activiteit bewerken">
+    <span class="potlood-omgekeerd">✏️</span>
+</button>
 
             <button
                 type="button"
