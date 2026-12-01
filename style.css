@@ -2468,5 +2468,104 @@ body {
         1fr;
 
     }
+}
 
+/* =================================
+   LOGIN SCHERM
+================================= */
+
+.login-scherm {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+    box-sizing: border-box;
+
+    background: #0b1230;
+    overflow-y: auto;
+}
+
+.login-kaart {
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+    padding: 28px 24px;
+
+    box-sizing: border-box;
+
+    background: #111b3b;
+    border: 1px solid #26385f;
+    border-radius: 22px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.login-kaart h1 {
+    margin: 0 0 10px;
+    font-size: 25px;
+    text-align: center;
+}
+
+.login-kaart p {
+    margin: 0 0 24px;
+    text-align: center;
+    color: #b8c5e0;
+}
+
+.login-kaart label {
+    display: block;
+    margin: 14px 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-kaart input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    box-sizing: border-box;
+
+    border-radius: 12px;
+    border: 1px solid #354970;
+
+    background: #26385f;
+    color: white;
+    font-size: 15px;
+}
+
+.login-kaart button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #a3ed36;
+    color: #10182d;
+
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-kaart button + button {
+    background: #26385f;
+    color: white;
+}
+
+.login-kaart #authMelding {
+    margin: 16px 0 0;
+    font-size: 13px;
+}
+
+/* Navigatie verbergen tijdens inloggen */
+
+body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
+    display: none !important;
 }
