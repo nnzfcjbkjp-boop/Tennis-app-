@@ -1513,6 +1513,30 @@ hr {
     flex-shrink: 0;
 }
 
+.kalender-verwijder-knop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #EF5350;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.kalender-verwijder-knop:active {
+    background: rgba(239, 83, 80, 0.15);
+}
+
 /* Vandaag geregistreerd verbergen */
 .vandaag-card {
     display: none;
