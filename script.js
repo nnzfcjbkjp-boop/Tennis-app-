@@ -1799,7 +1799,7 @@ dagActiviteiten.forEach(activiteit => {
     class="kalender-bewerk-knop"
     onclick="toggleKalenderBewerkActiviteit(${activiteitIndex})"
     aria-label="Activiteit bewerken">
-   <span class="potlood-omgekeerd">✎</span>
+   <span class="potlood-omgekeerd">✏️</span>
 </button>
 
             <button
