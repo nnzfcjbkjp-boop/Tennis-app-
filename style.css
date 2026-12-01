@@ -2427,11 +2427,3 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     transform: translateX(9px);
 }
 
-/* Minder bovenruimte bij de overige navigatieschermen */
-@media screen and (max-width: 768px) {
-    .container:has(#kalenderScherm.actief),
-    .container:has(#seizoenScherm.actief),
-    .container:has(#instellingenScherm.actief) {
-        padding-top: calc(env(safe-area-inset-top) + 0px);
-    }
-}
