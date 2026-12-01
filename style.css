@@ -1605,13 +1605,27 @@ hr {
     min-height: 44px;
     padding: 0;
     flex-shrink: 0;
-    border: none;
-    border-radius: 13px;
-    background: #26365F;
+
+    border: 1px solid rgba(168, 240, 68, .10);
+    border-radius: 14px;
+
+    background: linear-gradient(
+        145deg,
+        #293B68,
+        #22335B
+    );
+
     color: var(--lime);
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 700;
     cursor: pointer;
+
+    transition: background .2s ease, transform .15s ease;
+}
+
+.dashboard-maand-navigatie button:active {
+    transform: scale(.94);
+    background: #344875;
 }
 
 .dashboard-maand-navigatie select {
