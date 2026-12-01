@@ -2699,3 +2699,39 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     background: rgba(239, 83, 80, .18);
 }
 
+/* BACK-UP & HERSTEL */
+
+.backup-acties {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.backup-acties button {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 8px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform .15s ease;
+}
+
+#btn-backup-export {
+    border: 1px solid var(--lime);
+    background: var(--lime);
+    color: #0B1230;
+}
+
+#btn-backup-import {
+    border: 1px solid var(--blue);
+    background: rgba(66, 165, 245, .10);
+    color: var(--blue);
+}
+
+.backup-acties button:active {
+    transform: scale(.97);
+}
+
