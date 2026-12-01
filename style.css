@@ -2641,4 +2641,42 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     line-height: 1.4;
 }
 
+.instellingen-seizoen-invoer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.instellingen-seizoen-invoer label {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.instellingen-seizoen-invoer input {
+    width: 100%;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #293B68, #22335B);
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.instellingen-seizoen-invoer input:focus {
+    border-color: var(--lime);
+    outline: none;
+}
+
+.instellingen-uitleg {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
 
