@@ -2613,11 +2613,14 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
 }
 
 .potlood-omgekeerd {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+    line-height: 1;
     transform: scaleX(-1);
-    font-family: Arial, sans-serif;
-    font-size: 21px;
-    font-weight: bold;
 }
 
 .kalender-bewerk-knop svg {
