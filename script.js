@@ -2501,6 +2501,11 @@ async function registreerActiviteit() {
 const opgeslagenActiviteit =
     await voegActiviteitToeAanSupabase(activiteit);
 
+if (!opgeslagenActiviteit) {
+    toonMelding("Activiteit opslaan mislukt.");
+    return;
+}
+
 activiteiten.push(opgeslagenActiviteit);
 
 opslaanActiviteiten();
