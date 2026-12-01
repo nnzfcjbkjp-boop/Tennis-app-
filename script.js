@@ -662,23 +662,49 @@ popup.classList.add("open");
 
 }
 
-function slaSeizoenWekenOp() {
+async function slaSeizoenWekenOp() {
     const nieuwAantal = Number(
         document.getElementById("seizoenWeken").value
     );
 
-    if (!Number.isInteger(nieuwAantal) || nieuwAantal < 1) {
+    if (!Number.isInteger(nieuwAantal) || nieuwAantal < 0) {
         toonMelding("Vul een geldig aantal lesweken in");
+        document.getElementById("seizoenWeken").value = seizoenWeken;
+        return;
+    }
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        toonMelding("Je moet ingelogd zijn.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("Instellingen")
+        .upsert({
+            user_id: user.id,
+            prive_tarief: priveTarief,
+            groep_tarief: groepTarief,
+            btw_percentage: btwPercentage,
+            seizoen_weken: nieuwAantal,
+            app_naam: appNaam
+        }, {
+            onConflict: "user_id"
+        });
+
+    if (error) {
+        console.error("Seizoenweken opslaan mislukt:", error);
+        toonMelding("Opslaan van lesweken mislukt.");
         document.getElementById("seizoenWeken").value = seizoenWeken;
         return;
     }
 
     seizoenWeken = nieuwAantal;
 
-    localStorage.setItem("seizoenWeken", seizoenWeken);
-
     updateDashboard();
-    toonMelding("Aantal lesweken opgeslagen");
+    toonMelding("Aantal lesweken opgeslagen.");
 }
 
 
