@@ -3316,4 +3316,191 @@ async function laadInstellingenUitSupabase() {
     updateTariefPreview();
 }
 
+// =========================
+// BACK-UP EXPORT EN IMPORT
+// =========================
+
+document.getElementById("btn-backup-export")
+    ?.addEventListener("click", exporteerBackup);
+
+document.getElementById("btn-backup-import")
+    ?.addEventListener("click", () => {
+        document.getElementById("backup-file-input").click();
+    });
+
+document.getElementById("backup-file-input")
+    ?.addEventListener("change", importeerBackup);
+
+
+async function exporteerBackup() {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        toonMelding("Je moet ingelogd zijn.");
+        return;
+    }
+
+    const [lessenResultaat, activiteitenResultaat, instellingenResultaat] =
+        await Promise.all([
+
+            supabaseClient
+                .from("Lessen")
+                .select("*")
+                .eq("user_id", user.id),
+
+            supabaseClient
+                .from("Activiteiten")
+                .select("*")
+                .eq("user_id", user.id),
+
+            supabaseClient
+                .from("Instellingen")
+                .select("*")
+                .eq("user_id", user.id)
+                .maybeSingle()
+        ]);
+
+    if (
+        lessenResultaat.error ||
+        activiteitenResultaat.error ||
+        instellingenResultaat.error
+    ) {
+        console.error(
+            lessenResultaat.error,
+            activiteitenResultaat.error,
+            instellingenResultaat.error
+        );
+
+        toonMelding("Back-up maken mislukt.");
+        return;
+    }
+
+    const backup = {
+        versie: 1,
+        datum: new Date().toISOString(),
+        lessen: lessenResultaat.data || [],
+        activiteiten: activiteitenResultaat.data || [],
+        instellingen: instellingenResultaat.data || null
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(backup, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download =
+        `lesadministratie-backup-${vandaag()}.json`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    toonMelding("Back-up geëxporteerd.");
+}
+
+
+async function importeerBackup(event) {
+
+    const bestand = event.target.files[0];
+
+    if (!bestand) return;
+
+    try {
+
+        const inhoud = await bestand.text();
+        const backup = JSON.parse(inhoud);
+
+        if (
+            !backup ||
+            backup.versie !== 1 ||
+            !Array.isArray(backup.lessen) ||
+            !Array.isArray(backup.activiteiten)
+        ) {
+            throw new Error("Ongeldige back-up.");
+        }
+
+        const bevestiging = confirm(
+            "Weet je zeker dat je deze back-up wilt herstellen? " +
+            "Bestaande gegevens worden aangevuld of bijgewerkt."
+        );
+
+        if (!bevestiging) return;
+
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError || !user) {
+            toonMelding("Je moet ingelogd zijn.");
+            return;
+        }
+
+        const lessen = backup.lessen.map(les => ({
+            ...les,
+            user_id: user.id
+        }));
+
+        const activiteiten = backup.activiteiten.map(activiteit => ({
+            ...activiteit,
+            user_id: user.id
+        }));
+
+        if (lessen.length > 0) {
+
+            const { error } = await supabaseClient
+                .from("Lessen")
+                .upsert(lessen, { onConflict: "id" });
+
+            if (error) throw error;
+        }
+
+        if (activiteiten.length > 0) {
+
+            const { error } = await supabaseClient
+                .from("Activiteiten")
+                .upsert(activiteiten, { onConflict: "id" });
+
+            if (error) throw error;
+        }
+
+        if (backup.instellingen) {
+
+            const { error } = await supabaseClient
+                .from("Instellingen")
+                .upsert({
+                    ...backup.instellingen,
+                    user_id: user.id
+                }, {
+                    onConflict: "user_id"
+                });
+
+            if (error) throw error;
+        }
+
+        toonMelding("Back-up succesvol hersteld.");
+
+        setTimeout(() => location.reload(), 1000);
+
+    } catch (error) {
+
+        console.error("Back-up herstellen mislukt:", error);
+
+        alert(
+            "De back-up kon niet worden hersteld. " +
+            "Controleer of je een geldig back-upbestand gebruikt."
+        );
+
+    } finally {
+
+        event.target.value = "";
+    }
+}
+
 
