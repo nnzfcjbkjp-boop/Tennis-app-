@@ -1754,6 +1754,7 @@ hr {
     align-items: center;
     justify-content: space-between;
     padding: 14px 16px;
+    border-radius: 20px;
 }
 
 .dashboard-btw-stat .dashboard-financieel-label {
