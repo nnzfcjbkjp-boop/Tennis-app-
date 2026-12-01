@@ -942,45 +942,58 @@ function volgendeWeek() {
     updateDashboard();
 }
 
-function registreerLes() {
+
+async function registreerLes() {
 
     const type =
         document.getElementById("lesType").value;
 
-    // Gebruik de geselecteerde agendadatum
     document.getElementById("lesDatum").value =
         geselecteerdeKalenderDatum;
 
     if (bewerkIndex !== null) {
 
-        lessen[bewerkIndex].datum =
-            document.getElementById("lesDatum").value;
+        const les = lessen[bewerkIndex];
 
-        lessen[bewerkIndex].tijdstip =
-            document.getElementById("lesTijd").value;
+        if (!les || !les.id) {
+            toonMelding("Les niet gevonden.");
+            return;
+        }
 
-        lessen[bewerkIndex].type =
-            type;
+        const gewijzigdeLes = {
+            ...les,
+            datum: document.getElementById("lesDatum").value,
+            tijdstip: document.getElementById("lesTijd").value,
+            type: type,
+            tarief:
+                type === "prive"
+                    ? priveTarief
+                    : type === "groep"
+                    ? groepTarief
+                    : 0
+        };
 
-        lessen[bewerkIndex].tarief =
-            type === "prive"
-                ? priveTarief
-                : type === "groep"
-                ? groepTarief
-                : 0;
+        const opgeslagen =
+            await updateLesInSupabase(gewijzigdeLes);
+
+        if (!opgeslagen) {
+            toonMelding("Les wijzigen mislukt.");
+            return;
+        }
+
+        lessen[bewerkIndex] = gewijzigdeLes;
 
         bewerkIndex = null;
 
         opslaan();
-
         updateDashboard();
 
-        toonMelding("✅ Les gewijzigd");
+        toonMelding("Les gewijzigd");
 
         return;
     }
 
-    voegLesToe(type);
+    await voegLesToe(type);
 }
 
 function updateTariefPreview() {
