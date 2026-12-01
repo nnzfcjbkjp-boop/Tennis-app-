@@ -2615,7 +2615,6 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
 .potlood-omgekeerd {
     display: inline-block;
     transform: scaleX(-1);
-    color: #A8F044;
     font-family: Arial, sans-serif;
     font-size: 21px;
     font-weight: bold;
