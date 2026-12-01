@@ -2069,7 +2069,7 @@ body {
     justify-content: space-around;
     align-items: center;
     background: #19264A;
-    border-top: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(255, 255, 255, .08);
     z-index: 1000;
 }
 
@@ -2088,24 +2088,40 @@ body {
 }
 
 .nav-item span {
-    font-size: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 32px;
+    font-size: 25px;
     line-height: 1;
 }
 
+.nav-item span svg {
+    display: block;
+}
+
 .nav-item small {
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 650;
 }
 
 .nav-item.actief {
-    color: #A8F044;
+    color: var(--lime);
 }
 
+.nav-item[data-scherm="seizoen"] span,
+.nav-item[data-scherm="dashboard"] span {
+    font-size: 28px;
+}
+
+/* Ruimte voor de vaste navigatie */
 .container {
     padding-bottom: 100px;
 }
 
-/* Plusknop in het midden van de navigatie */
+/* Plusknop in het midden */
 .nav-add-button {
     flex: 0 0 58px;
     width: 58px;
@@ -2121,11 +2137,11 @@ body {
     justify-content: center;
     margin: 0 5px;
     padding: 0;
-    box-shadow: 0 4px 14px rgba(168, 240, 68, 0.25);
+    box-shadow: 0 4px 14px rgba(168, 240, 68, .25);
     z-index: 1101;
 }
 
-/* Oude positie en afmetingen uitschakelen */
+/* Oude positie en afmetingen van de plusknop uitschakelen */
 #fab {
     position: static !important;
     transform: none !important;
@@ -2134,44 +2150,6 @@ body {
     height: 58px !important;
     bottom: auto !important;
     right: auto !important;
-}
-
-/* Uniforme navigatie-iconen */
-.nav-item span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    font-size: 25px;
-    line-height: 1;
-}
-
-/* Navigatieteksten */
-.nav-item small {
-    font-size: 11px;
-    line-height: 1.2;
-    font-weight: 650;
-}
-
-/* Seizoen-icoon */
-.nav-item[data-scherm="seizoen"] span {
-    font-size: 28px;
-}
-
-.nav-item[data-scherm="dashboard"] span {
-    font-size: 28px;
-}
-
-.nav-item span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 32px;
-}
-
-.nav-item span svg {
-    display: block;
 }
 
 /* TOTALE SEIZOENSVOORTGANG */
