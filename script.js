@@ -2929,10 +2929,9 @@ function navigeerNaar(scherm) {
     doelScherm.classList.add("actief");
     doelKnop.classList.add("actief");
 
-    window.scrollTo({
-        top: 0,
-        behavior: "instant"
-    });
+    window.scrollTo(0, 0);
+document.documentElement.scrollTop = 0;
+document.body.scrollTop = 0;
 }
 
 async function testSupabase() {
