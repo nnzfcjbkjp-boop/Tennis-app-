@@ -2423,3 +2423,12 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     transform: translateX(9px);
 }
 
+@media screen and (max-width: 768px) {
+    #scherm-dashboard,
+    #scherm-kalender,
+    #scherm-seizoen,
+    #scherm-instellingen {
+        padding-top: 20px;
+    }
+}
+
