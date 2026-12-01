@@ -1985,28 +1985,54 @@ html.standalone-mode {
     zoom: 0.85;
 }
 
+/* Kalender bewerkknop */
 .kalender-bewerk-knop {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 19px;
-    height: 19px;
-    min-width: 19px;
-    min-height: 19px;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
     padding: 0;
-    box-sizing: border-box;
-    border: none;
-    border-radius: 5px;
-    background: rgba(168, 240, 68, 0.12);
+    border: 1px solid rgba(168, 240, 68, .25);
+    border-radius: 9px;
+    background: rgba(168, 240, 68, .10);
     color: var(--lime);
-    font-size: 10px;
+    font-size: 15px;
     line-height: 1;
     cursor: pointer;
+    transition: .2s ease;
+}
+
+.kalender-bewerk-knop:active {
+    background: rgba(168, 240, 68, .25);
+    transform: scale(.94);
 }
 
 .kalender-bewerk-paneel {
     margin: 8px 0 14px;
+}
+
+/* Opslaan-knop activiteit bewerken */
+.kalender-bewerk-paneel button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--lime);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.kalender-bewerk-paneel button:active {
+    background: #91D52B;
+    transform: scale(.98);
 }
 
 /* Type les exact gelijk aan datum en tijd */
