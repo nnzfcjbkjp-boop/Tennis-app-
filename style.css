@@ -1470,85 +1470,16 @@ hr {
     }
 }
 
-.kalender-activiteit-regel {
-    padding: 10px 0;
-    border-bottom: 1px solid #34446B;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.kalender-activiteit-regel .kalender-bewerk-knop {
-    margin-left: auto;
-    flex-shrink: 0;
-}
-
-.kalender-activiteit-info {
-    display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    align-items: center;
-    gap: 10px;
-}
-
-.kalender-activiteit-tijd {
-    color: var(--text-secondary);
-    font-variant-numeric: tabular-nums;
-}
-
-.kalender-activiteit-omschrijving {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.kalender-dot-activiteit {
-    background: #A78BFA;
-    flex-shrink: 0;
-}
-
-.kalender-verwijder-knop {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-    min-width: 22px;
-    min-height: 22px;
-    padding: 0;
-    box-sizing: border-box;
-    border: none;
-    border-radius: 6px;
-    background: rgba(239, 83, 80, 0.15);
-    color: #EF5350;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.kalender-les-regel,
+/* Activiteiten exact uitlijnen met de lesregels */
 .kalender-activiteit-regel {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-
-/* Activiteiten in agenda gelijk uitlijnen met lessen */
-
-.kalender-activiteit-regel {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     gap: 10px;
     width: 100%;
     box-sizing: border-box;
     padding: 9px 0;
+    border-bottom: 1px solid #34446B;
+    font-size: 13px;
 }
 
 .kalender-activiteit-info {
@@ -1562,17 +1493,20 @@ hr {
 
 .kalender-activiteit-tijd {
     color: var(--text-secondary);
-    font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 .kalender-activiteit-omschrijving {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
     min-width: 0;
-    text-align: left;
     overflow-wrap: anywhere;
+}
+
+.kalender-activiteit-regel .kalender-bewerk-knop {
+    margin-left: 0;
+    flex-shrink: 0;
 }
 
 .kalender-activiteit-regel .kalender-verwijder-knop {
