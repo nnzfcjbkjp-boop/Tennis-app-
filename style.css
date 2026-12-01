@@ -136,6 +136,19 @@ h1 {
     color: var(--text);
 }
 
+.instellingen-titel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instellingen-titel svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    color: var(--lime);
+}
+
 .omzet-dashboard-titel {
     display: flex;
     align-items: center;
