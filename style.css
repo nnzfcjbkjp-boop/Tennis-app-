@@ -2588,31 +2588,40 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
 
 /* INSTELLINGEN - SECTIE OPMAAK */
 
+
 .instellingen-sectie {
     display: flex;
     flex-direction: column;
-    padding: 8px 0 28px;
-    margin-bottom: 26px;
+    padding: 6px 0 18px;
+    margin-bottom: 16px;
     border-bottom: 1px solid rgba(255,255,255,.09);
 }
+
 
 .instellingen-sectie-kop {
     display: flex;
     align-items: center;
-    gap: 18px;
-    margin-bottom: 22px;
+    gap: 14px;
+    margin-bottom: 15px;
 }
 
+
 .instellingen-icoon {
-    width: 76px;
-    height: 76px;
-    flex: 0 0 76px;
+    width: 58px;
+    height: 52px;
+    flex: 0 0 58px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 22px;
+    border-radius: 16px;
     background: #293B68;
     color: var(--lime);
+}
+
+.instellingen-icoon svg {
+    display: block;
+    width: 27px;
+    height: 27px;
 }
 
 .instellingen-icoon svg {
@@ -2626,11 +2635,12 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     min-width: 0;
 }
 
+
 .instellingen-tekst h2 {
-    margin: 0 0 6px;
-    font-size: 21px;
+    margin: 0 0 4px;
+    font-size: 18px;
     line-height: 1.3;
-    font-weight: 800;
+    font-weight: 750;
     color: var(--text);
 }
 
@@ -2656,14 +2666,14 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
 
 .instellingen-seizoen-invoer input {
     width: 100%;
-    height: 46px;
+    height: 40px;
     box-sizing: border-box;
     padding: 0 14px;
     border: 1px solid rgba(255,255,255,.09);
-    border-radius: 14px;
+    border-radius: 12px;
     background: linear-gradient(145deg, #293B68, #22335B);
     color: var(--text);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     text-align: center;
 }
