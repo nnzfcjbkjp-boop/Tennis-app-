@@ -417,44 +417,105 @@
 
 </div>
 
-<!-- SCHERM: SEIZOENSVOORTGANG -->
+
+<!-- SCHERM: SEIZOEN -->
 <div id="scherm-seizoen" class="app-scherm">
 
-<div class="card">
-    <div class="seizoen-kop">
-        <div class="seizoen-icoon">
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2"
-                 stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <circle cx="12" cy="12" r="5"/>
-                <circle cx="12" cy="12" r="1.5"/>
-            </svg>
+    <!-- SEIZOEN TABS -->
+    <div class="seizoen-tabs">
+        <button
+            class="seizoen-tab actief"
+            onclick="wisselSeizoenTab('voortgang')">
+            Voortgang
+        </button>
+
+        <button
+            class="seizoen-tab"
+            onclick="wisselSeizoenTab('beheer')">
+            Seizoensbeheer
+        </button>
+    </div>
+
+    <!-- TAB: VOORTGANG -->
+    <div id="seizoenTabVoortgang" class="seizoen-tab-inhoud actief">
+
+        <div class="card">
+
+            <div class="seizoen-kop">
+                <div class="seizoen-icoon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="5"/>
+                        <circle cx="12" cy="12" r="1.5"/>
+                    </svg>
+                </div>
+                <h2>Seizoensvoortgang</h2>
+            </div>
+
+            <div class="seizoen-totaal-card">
+                <h3>Totale seizoenvoortgang</h3>
+
+                <div class="seizoen-totaal-cijfers">
+                    <strong id="seizoenTotaalAantal">0</strong>
+                    <span id="seizoenTotaalDoel">van 250 lessen</span>
+                </div>
+
+                <div class="seizoen-totaal-balk">
+                    <div id="seizoenTotaalBalk"></div>
+                </div>
+
+                <div class="seizoen-totaal-onder">
+                    <span id="seizoenTotaalPercentage">0% voltooid</span>
+                    <span id="seizoenTotaalResterend">250 resterend</span>
+                </div>
+            </div>
+
+            <div id="seizoensMonitor"></div>
+
         </div>
-        <h2>Seizoensvoortgang</h2>
     </div>
 
-    <div class="seizoen-totaal-card">
+    <!-- TAB: SEIZOENSBEHEER -->
+    <div id="seizoenTabBeheer" class="seizoen-tab-inhoud">
 
-    <h3>Totale seizoenvoortgang</h3>
+        <div class="card">
 
-    <div class="seizoen-totaal-cijfers">
-        <strong id="seizoenTotaalAantal">0</strong>
-        <span id="seizoenTotaalDoel">van 250 lessen</span>
-    </div>
+            <div class="seizoen-kop">
+                <div class="seizoen-icoon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="17" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                </div>
+                <h2>Huidig seizoen</h2>
+            </div>
 
-    <div class="seizoen-totaal-balk">
-        <div id="seizoenTotaalBalk"></div>
-    </div>
+            <div id="huidigSeizoenKaart"></div>
 
-    <div class="seizoen-totaal-onder">
-        <span id="seizoenTotaalPercentage">0% voltooid</span>
-        <span id="seizoenTotaalResterend">250 resterend</span>
-    </div>
+            <button
+                type="button"
+                id="nieuwSeizoenKnop"
+                class="nieuw-seizoen-knop"
+                onclick="startNieuwSeizoen()">
+                + Nieuw seizoen starten
+            </button>
 
-</div>
+        </div>
 
-<div id="seizoensMonitor"></div>
+        <div class="card">
+
+            <div class="seizoen-kop">
+                <h2>Eerdere seizoenen</h2>
+            </div>
+
+            <div id="eerdereSeizoenenLijst"></div>
+
+        </div>
+
     </div>
 
 </div> <!-- Einde scherm-seizoen -->
