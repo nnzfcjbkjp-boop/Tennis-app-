@@ -725,25 +725,29 @@ async function slaSeizoenWekenOp() {
 
 function updateSeizoensTotaal() {
 
+    if (!actiefSeizoen) {
+        console.error("Geen actief seizoen beschikbaar.");
+        return;
+    }
+
+    // Alleen privé- en groepslessen van het actieve seizoen
     const normaleLessen = lessen.filter(les =>
+        Number(les.seizoen_id) === Number(actiefSeizoen.id) &&
         ["prive", "groep"].includes(les.type)
     );
 
-    const roosterSlots = new Set();
+    // Doel op basis van het vastgelegde rooster
+    const aantalRoostermomenten =
+        Array.isArray(actiefSeizoen.rooster)
+            ? actiefSeizoen.rooster.length
+            : 0;
 
-    normaleLessen.forEach(les => {
-        if (!les.datum || !les.tijdstip) return;
+    const aantalWeken =
+        Number(actiefSeizoen.seizoen_weken) || 0;
 
-        const dag = stringNaarDatum(les.datum)
-            .toLocaleDateString("nl-NL", {
-                weekday: "long"
-            })
-            .toLowerCase();
+    const seizoenDoel =
+        aantalRoostermomenten * aantalWeken;
 
-        roosterSlots.add(`${dag}-${les.tijdstip}`);
-    });
-
-    const seizoenDoel = roosterSlots.size * seizoenWeken;
     const totaal = normaleLessen.length;
 
     const percentage = seizoenDoel > 0
