@@ -3172,23 +3172,6 @@ async function voegLesToeAanSupabase(les) {
 
     return data;
 }
-    const { data, error } = await supabaseClient
-        .from("Lessen")
-        .insert([{
-            ...les,
-            user_id: user.id
-        }])
-        .select()
-        .single();
-
-    if (error) {
-        console.error("Supabase fout:", error);
-        toonMelding("Opslaan mislukt");
-        return null;
-    }
-
-    return data;
-}
 
 async function verwijderLesUitSupabase(id) {
 
