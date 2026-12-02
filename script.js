@@ -3414,7 +3414,6 @@ async function laadInstellingenUitSupabase() {
 
     document.title = appNaam;
 
-    updateDashboard();
     updateTariefPreview();
 }
 
