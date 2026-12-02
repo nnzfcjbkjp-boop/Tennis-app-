@@ -2052,8 +2052,10 @@ let vandaagHtml = "";
     `;
 });
 
-document.getElementById("lessenLijst").innerHTML = vandaagHtml;
-
+const lessenLijst = document.getElementById("lessenLijst");
+if (lessenLijst) {
+    lessenLijst.innerHTML = vandaagHtml;
+}
     
     // Totaal alle lessen
 
