@@ -3160,47 +3160,88 @@ textarea[id^="kalender-notitie-"] {
     }
 }
 
-/* Compacte vormgeving nieuw seizoen */
+/* NIEUW SEIZOEN – MOBIELE OPTIMALISATIE */
+
+#nieuwSeizoenOverlay,
+#bevestigNieuwSeizoenOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
 
 .nieuw-seizoen-popup {
-    max-width: 380px;
-    padding: 22px;
+    width: 100%;
+    max-width: 350px;
+    max-height: 82dvh;
+    overflow-y: auto;
     box-sizing: border-box;
+    padding: 18px;
+    border-radius: 18px;
 }
 
 .nieuw-seizoen-popup h2 {
+    margin: 0 0 6px;
     font-size: 19px;
-    margin-bottom: 6px;
 }
 
 .nieuw-seizoen-popup p {
-    margin-bottom: 18px;
+    margin: 0 0 14px;
+    font-size: 13px;
     line-height: 1.4;
 }
 
 .nieuw-seizoen-popup label {
-    margin: 12px 0 6px;
+    display: block;
+    margin: 10px 0 5px;
     font-size: 12px;
 }
 
 .nieuw-seizoen-popup input {
     display: block;
     width: 100% !important;
-    height: 46px !important;
-    min-height: 46px !important;
+    max-width: 100%;
+    min-width: 0;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 0;
+    padding: 0 10px;
     box-sizing: border-box;
-    padding: 0 12px;
-    border-radius: 11px;
-    font-size: 15px;
+    border-radius: 10px;
+    font-size: 16px !important;
+    line-height: normal;
+}
+
+.nieuw-seizoen-popup input[type="date"] {
+    width: 100% !important;
+    min-width: 0;
+    max-width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 .nieuw-seizoen-acties {
-    gap: 10px;
-    margin-top: 20px;
+    display: flex;
+    gap: 9px;
+    margin-top: 16px;
 }
 
 .nieuw-seizoen-acties button {
-    min-height: 46px;
-    padding: 10px;
+    flex: 1;
+    min-width: 0;
+    min-height: 43px;
+    padding: 8px;
     font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .nieuw-seizoen-popup {
+        max-width: 340px;
+        padding: 17px;
+    }
 }
