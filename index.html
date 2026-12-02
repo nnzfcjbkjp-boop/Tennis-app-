@@ -308,6 +308,92 @@
 
 </div> <!-- Einde scherm-financien -->
 
+
+<div id="beheerContainer">
+
+    <!-- Lesregistratie -->
+    <div class="card">
+
+        <h2>🎾 Lesregistratie</h2>
+
+        <div class="instellingen-rij">
+            <input type="date" id="lesDatum" class="les-datum">
+            <input type="time" id="lesTijd" class="les-tijd">
+        </div>
+
+        <label>Type les</label>
+
+        <select id="lesType" onchange="updateTariefPreview()">
+            <option value="prive">🎾 Privéles</option>
+            <option value="groep">👥 Groepsles</option>
+            <option value="weersomstandigheden">🌧️ Weer</option>
+            <option value="vakantie">🏖️ Vakantie</option>
+            <option value="afwezig">🤒 Leerling afwezig</option>
+        </select>
+
+        <div id="tariefPreview" class="tarief-preview">€63,00</div>
+
+        <button class="registreren-button actie-toevoegen-button"
+                onclick="registreerLes()">
+            ➕ Les toevoegen
+        </button>
+
+        <hr class="actie-scheiding">
+
+        <button class="reset-button" onclick="resetVandaag()">
+            Reset vandaag
+        </button>
+
+    </div>
+
+    <!-- Lesblokregistratie -->
+    <div class="card">
+
+        <div class="dag-header" onclick="toggleLesblok()">
+            <span id="lesblokPijl">▶</span>
+            📝 Lesblokregistratie
+        </div>
+
+        <div id="lesblokInhoud" style="display:none;">
+
+            <label>Type</label>
+
+            <select id="blokType" onchange="updateBlokType()">
+                <option value="prive">🎾 Privéles</option>
+                <option value="groep">👥 Groepsles</option>
+                <option value="weersomstandigheden">🌧️ Weer</option>
+                <option value="vakantie">🏖️ Vakantie</option>
+                <option value="afwezig">🤒 Leerling afwezig</option>
+            </select>
+
+            <label>Startdatum</label>
+            <input type="date" id="blokStartDatum">
+
+            <label>Einddatum</label>
+            <input type="date" id="blokEindDatum">
+
+            <div id="tijdBlok">
+                <label>Starttijd</label>
+                <input type="time" id="blokStart">
+
+                <label>Eindtijd</label>
+                <input type="time" id="blokEinde">
+
+                <label>Interval (minuten)</label>
+                <input type="number" id="blokInterval"
+                       class="blok-interval" value="60">
+            </div>
+
+            <button class="registreren-button blok-knop actie-toevoegen-button"
+                    onclick="registreerBlok()">
+                ✅ Blok registreren
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
 <!-- SCHERM: SEIZOENSVOORTGANG -->
 <div id="scherm-seizoen" class="app-scherm">
 
