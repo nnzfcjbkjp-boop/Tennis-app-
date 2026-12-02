@@ -1725,10 +1725,15 @@ dagLessen.forEach(les => {
     const typeNaam = typeNamen[les.type] || les.type || "Registratie";
     const bedrag = Number(les.tarief) || 0;
 
+  if (les.type === "prive" || les.type === "groep") {
     dagTotaal += bedrag;
-
+}
     html += `
-        <div class="kalender-les-regel">
+     <div class="kalender-les-regel ${
+    les.type === "prive" || les.type === "groep"
+        ? "kalender-les-regel-gegeven"
+        : "kalender-les-regel-uitval"
+}">
             <div class="kalender-les-info">
                 <span class="kalender-les-tijd">${les.tijdstip || ""}</span>
                 <span>${typeNaam}</span>
@@ -1870,7 +1875,9 @@ dagActiviteiten.forEach(activiteit => {
 });
 
     // Dagomzet uitsluitend van lessen
-    if (dagLessen.length > 0) {
+   if (dagLessen.some(les =>
+    les.type === "prive" || les.type === "groep"
+)) {
         html += `
             <div class="kalender-dag-totaal">
                 <span>Dagomzet</span>
