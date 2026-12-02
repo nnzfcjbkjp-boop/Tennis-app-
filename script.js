@@ -820,16 +820,15 @@ function controleerNieuwSeizoen() {
                 <p><strong>Lesweken</strong><br>${weken}</p>
             </div>
 
-            <div class="nieuw-seizoen-acties">
-                <button onclick="terugNaarNieuwSeizoen()">
-                    Terug
-                </button>
+           <div class="nieuw-seizoen-acties">
+    <button onclick="terugNaarNieuwSeizoen()">
+        Terug
+    </button>
 
-                <button onclick="sluitBevestigingNieuwSeizoen()">
-                    Bevestigen
-                </button>
-            </div>
-
+    <button onclick="slaNieuwSeizoenOp()">
+        Bevestigen
+    </button>
+</div>
         </div>
     `;
 
@@ -851,6 +850,109 @@ function sluitBevestigingNieuwSeizoen() {
 
     toonMelding("Bevestigingsscherm gesloten. Er is nog niets opgeslagen.");
 }
+
+async function slaNieuwSeizoenOp() {
+
+    const naam = document.getElementById("nieuwSeizoenNaam").value.trim();
+    const start = document.getElementById("nieuwSeizoenStart").value;
+    const einde = document.getElementById("nieuwSeizoenEinde").value || null;
+    const weken = Number(document.getElementById("nieuwSeizoenWeken").value);
+
+    if (!naam || !start || !weken) {
+        toonMelding("Vul alle verplichte gegevens in.");
+        return;
+    }
+
+    if (!Number.isInteger(weken) || weken < 1) {
+        toonMelding("Vul een geldig aantal lesweken in.");
+        return;
+    }
+
+    if (einde && start >= einde) {
+        toonMelding("De einddatum moet na de startdatum liggen.");
+        return;
+    }
+
+    const knop = document.querySelector(
+        "#bevestigNieuwSeizoenOverlay button:last-child"
+    );
+
+    if (knop) {
+        knop.disabled = true;
+        knop.textContent = "Bezig met opslaan...";
+    }
+
+    try {
+        const { data, error } = await supabaseClient.rpc(
+            "start_nieuw_seizoen",
+            {
+                p_naam: naam,
+                p_startdatum: start,
+                p_einddatum: einde,
+                p_seizoen_weken: weken
+            }
+        );
+
+        if (error) {
+            console.error("Nieuw seizoen opslaan mislukt:", error);
+            toonMelding(error.message || "Nieuw seizoen opslaan mislukt.");
+
+            if (knop) {
+                knop.disabled = false;
+                knop.textContent = "Bevestigen";
+            }
+            return;
+        }
+
+        document.getElementById("bevestigNieuwSeizoenOverlay")?.remove();
+        document.getElementById("nieuwSeizoenOverlay")?.remove();
+
+        await laadActiefSeizoenUitSupabase();
+        await laadEerdereSeizoenen();
+
+        updateDashboard();
+
+        toonMelding("Nieuw seizoen succesvol gestart!");
+
+        console.log("Nieuw seizoen opgeslagen:", data);
+
+    } catch (error) {
+        console.error("Onverwachte fout:", error);
+        toonMelding("Er is iets misgegaan bij het starten van het seizoen.");
+
+        if (knop) {
+            knop.disabled = false;
+            knop.textContent = "Bevestigen";
+        }
+    }
+}
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        toonMelding("Je moet ingelogd zijn.");
+        return;
+    }
+
+    const nieuwSeizoen = {
+        user_id: user.id,
+        naam: naam,
+        startdatum: start,
+        einddatum: einde,
+        seizoen_weken: weken,
+        rooster: actiefSeizoen.rooster,
+        prive_tarief: actiefSeizoen.prive_tarief,
+        groep_tarief: actiefSeizoen.groep_tarief,
+        btw_percentage: actiefSeizoen.btw_percentage,
+        status: "actief"
+    };
+
+    console.log("Nieuw seizoen klaar om op te slaan:", nieuwSeizoen);
+
+    toonMelding("Opslagfunctie voorbereid. Er is nog niets gewijzigd.");
+}
+
 function wisselSeizoenTab(tab) {
 
     const voortgang = document.getElementById("seizoenTabVoortgang");
