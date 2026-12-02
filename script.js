@@ -1911,13 +1911,15 @@ function tekenKalenderDagoverzicht() {
                     <div class="kalender-activiteit-acties">
                     
                         <button
-                            type="button"
-                            class="kalender-bewerk-knop"
-                            onclick="toggleKalenderBewerkActiviteit(${index})"
-                            aria-label="Activiteit bewerken">
-                            ✏️
-                        </button>
-
+    type="button"
+    class="kalender-bewerk-knop"
+    onclick="toggleKalenderBewerken(${index})"
+    aria-label="Les bewerken">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+    </svg>
+</button>
                         <button
                             type="button"
                             class="kalender-verwijder-knop"
