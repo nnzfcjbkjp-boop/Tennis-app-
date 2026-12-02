@@ -3505,4 +3505,10 @@ async function importeerBackup(event) {
     }
 }
 
+#scherm-financien > .card:first-child .dashboard-financieel {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
 
