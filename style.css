@@ -1570,6 +1570,18 @@ hr {
     font-size: 13px;
 }
 
+/* Privé- en groepslessen */
+.kalender-les-regel-gegeven {
+    border-left: 3px solid #A5ED38;
+    padding-left: 10px;
+}
+
+/* Weer, vakantie en afwezigheid */
+.kalender-les-regel-uitval {
+    border-left: 3px solid #E34D54;
+    padding-left: 10px;
+}
+
 .kalender-les-info {
     display: grid;
     grid-template-columns: 68px minmax(0, 1fr);
