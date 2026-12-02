@@ -2841,3 +2841,28 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
 }
 
 
+/* FINANCIËN – COMPACT OMZETDASHBOARD */
+
+@media screen and (max-width: 600px) {
+    .omzet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .omzet-stat {
+        padding: 13px 12px;
+        min-width: 0;
+    }
+
+    .omzet-label {
+        font-size: 12px;
+        margin-bottom: 7px;
+    }
+
+    .omzet-waarde {
+        font-size: clamp(17px, 4.5vw, 23px);
+        overflow-wrap: anywhere;
+    }
+}
+
+
