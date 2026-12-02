@@ -197,13 +197,23 @@
     <!-- ALLE LESSEN -->
     <div class="card alle-lessen-card">
 
-        <div class="kalender-kop">
-            <h2 id="alleLessenTitel">📚 Alle lessen (0)</h2>
-
-            <button type="button" id="alleLessenToggle"
-                    class="kalender-toggle"
-                    onclick="toggleAlleLessen()">▼</button>
+  <div class="kalender-kop">
+    <div class="kalender-titel">
+        <div class="kalender-icoon">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 3h11l4 4v14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+                <path d="M16 3v5h4M7 12h10M7 16h10"/>
+            </svg>
         </div>
+        <h2 id="alleLessenTitel">Alle registraties (0)</h2>
+    </div>
+
+    <button type="button" id="alleLessenToggle"
+            class="kalender-toggle"
+            onclick="toggleAlleLessen()">▼</button>
+</div>
 
         <div id="alleLessenInhoud" style="display:none;">
             <div id="alleLessenLijst"></div>
