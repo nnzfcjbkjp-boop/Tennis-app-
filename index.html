@@ -83,366 +83,85 @@
     
     <div class="container">
         
+
 <div id="scherm-dashboard" class="app-scherm actief">
 
-<div class="card">
+    <!-- DASHBOARD -->
+    <div class="card">
 
-   
-<div class="dashboard-header">
-
-    <div class="dashboard-title">
-        <span id="appNaamTitel">Mijn lesadministratie</span>
-        <button
-            type="button"
-            class="app-naam-bewerk"
-            onclick="bewerkAppNaam()"
-            aria-label="Naam bewerken"
-            title="Naam bewerken"
-        >✎</button>
-    </div>
-
-    <div id="datum" class="dashboard-date"></div>
-
-</div>
-
-
-<div class="dashboard-maand">
-
-    <div class="dashboard-maand-kop">
-       
-<h2 class="maandoverzicht-titel">
-    <svg viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="18" height="16" rx="2"/>
-        <path d="M16 3v4M8 3v4M3 10h18"/>
-    </svg>
-    Maandoverzicht
-</h2>
-
-        <div class="dashboard-maand-navigatie">
-            <button type="button"
-                onclick="veranderDashboardMaand(-1)">‹</button>
-
-            <select id="dashboardMaandKeuze"
-                onchange="kiesDashboardMaand()">
-            </select>
-
-            <button type="button"
-                onclick="veranderDashboardMaand(1)">›</button>
-        </div>
-    </div>
-
-    <!-- AANTALLEN -->
-    <div class="dashboard-stats-grid">
-
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-getal" id="priveAantal">0</div>
-            <div class="dashboard-stat-label">Privélessen vandaag</div>
+        <div class="dashboard-header">
+            <div class="dashboard-title">
+                <span id="appNaamTitel">Mijn lesadministratie</span>
+                <button type="button" class="app-naam-bewerk"
+                    onclick="bewerkAppNaam()"
+                    aria-label="Naam bewerken"
+                    title="Naam bewerken">✎</button>
+            </div>
+            <div id="datum" class="dashboard-date"></div>
         </div>
 
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-getal" id="groepAantal">0</div>
-            <div class="dashboard-stat-label">Groepslessen vandaag</div>
-        </div>
+        <div class="dashboard-maand">
 
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-getal" id="dashboardLessen">0</div>
-            <div class="dashboard-stat-label">Lessen deze maand</div>
-        </div>
+            <div class="dashboard-maand-kop">
+                <h2 class="maandoverzicht-titel">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18"/>
+                    </svg>
+                    Maandoverzicht
+                </h2>
 
-    </div>
-
-    <!-- FINANCIEEL OVERZICHT -->
-    <div class="dashboard-financieel">
-
-        <div class="dashboard-financieel-kop dashboard-financieel-header">
-
-    <span>Financieel deze maand</span>
-
-    <button
-        type="button"
-        id="toggleFinancieelBlur"
-        class="financieel-blur-knop"
-        onclick="toggleFinancieelBlur()"
-        aria-label="Bedragen verbergen">
-        ◉
-    </button>
-
-</div>
-        <div class="dashboard-financieel-grid">
-
-            <div class="dashboard-financieel-stat">
-                <div class="dashboard-financieel-label">
-                    Omzet inclusief btw
+                <div class="dashboard-maand-navigatie">
+                    <button type="button" onclick="veranderDashboardMaand(-1)">‹</button>
+                    <select id="dashboardMaandKeuze"
+                            onchange="kiesDashboardMaand()"></select>
+                    <button type="button" onclick="veranderDashboardMaand(1)">›</button>
                 </div>
-                <div class="dashboard-financieel-bedrag"
-                    id="dashboardOmzetIncl">€ 0,00</div>
             </div>
 
-            <div class="dashboard-financieel-stat">
-                <div class="dashboard-financieel-label">
-                    Omzet exclusief btw
+            <div class="dashboard-stats-grid">
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-getal" id="priveAantal">0</div>
+                    <div class="dashboard-stat-label">Privélessen vandaag</div>
                 </div>
-                <div class="dashboard-financieel-bedrag"
-                    id="dashboardOmzetExcl">€ 0,00</div>
-            </div>
 
-            <div class="dashboard-financieel-stat dashboard-btw-stat">
-                <div class="dashboard-financieel-label">
-                    Af te dragen btw
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-getal" id="groepAantal">0</div>
+                    <div class="dashboard-stat-label">Groepslessen vandaag</div>
                 </div>
-                <div class="dashboard-financieel-bedrag"
-                    id="dashboardBtw">€ 0,00</div>
+
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-getal" id="dashboardLessen">0</div>
+                    <div class="dashboard-stat-label">Lessen deze maand</div>
+                </div>
             </div>
 
         </div>
     </div>
 
-</div>
-
-</div> <!-- Einde dashboardkaart -->
-
-        <!-- Omzetverdeling -->
-
-<div class="card">
-
-  <h2 class="omzet-dashboard-titel">
-    <svg viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 3v18h18"/>
-        <path d="m7 14 4-4 4 4 6-7"/>
-    </svg>
-    Omzetdashboard
-</h2>
-
-    <div class="omzet-grid">
-
-        <div class="omzet-stat">
-            <div class="omzet-label">
-                Omzet vandaag
-            </div>
-
-            <div
-                id="kaartIncl"
-                class="omzet-waarde">
-                € 0,00
-            </div>
-        </div>
-
-        <div class="omzet-stat">
-            <div class="omzet-label">
-                Totale omzet
-            </div>
-
-            <div
-                id="kaartTotaalOmzet"
-                class="omzet-waarde">
-                € 0,00
-            </div>
-        </div>
-
-        <div class="omzet-stat">
-            <div class="omzet-label">
-                BTW totaal
-            </div>
-
-            <div
-                id="kaartTotaalBTW"
-                class="omzet-waarde">
-                € 0,00
-            </div>
-        </div>
-
-        <div class="omzet-stat">
-            <div class="omzet-label">
-                Totaal Lessen
-            </div>
-
-            <div
-                id="kaartTotaalLessen"
-                class="omzet-waarde">
-                0
-            </div>
-        </div>
-
-    </div>
-
-</div> <!-- Einde omzetkaart -->
-</div> <!-- Einde scherm-dashboard -->
-
-<div id="beheerContainer">
-            
-       
-      <!-- Lesregistratie -->
-
-<div class="card">
-
-    <h2>🎾 Lesregistratie</h2>
-
-   <div class="instellingen-rij">
-
-    <input
-        type="date"
-        id="lesDatum"
-        class="les-datum">
-
-    <input
-        type="time"
-        id="lesTijd"
-        class="les-tijd">
-
-</div>
-
-    <label>Type les</label>
-
-    <select
-        id="lesType"
-        onchange="updateTariefPreview()">
-
-        <option value="prive">
-            🎾 Privéles
-        </option>
-
-        <option value="groep">
-            👥 Groepsles
-        </option>
-
-        <option value="weersomstandigheden">
-            🌧️ Weer
-        </option>
-
-        <option value="vakantie">
-            🏖️ Vakantie
-        </option>
-
-        <option value="afwezig">
-            🤒 Leerling afwezig
-        </option>
-
-    </select>
-
-    <div
-        id="tariefPreview"
-        class="tarief-preview">
-
-        €63,00
-
-    </div>
-
-    <button
-    class="registreren-button actie-toevoegen-button"
-    onclick="registreerLes()">
-
-    ➕ Les toevoegen
-
-</button>
-    
-    <hr class="actie-scheiding">
-
-    <button
-        class="reset-button"
-        onclick="resetVandaag()">
-
-        Reset vandaag
-
-    </button>
-
-</div>
-        
-    <!-- Lesblokregistratie -->
-        
-<div class="card">
-
-    <div
-        class="dag-header"
-        onclick="toggleLesblok()">
-
-        <span id="lesblokPijl">▶</span>
-
-        📝 Lesblokregistratie
-
-    </div>
-
-    <div
-        id="lesblokInhoud"
-        style="display:none;">
-
-    <label>Type</label>
-
-    <select
-        id="blokType"
-        onchange="updateBlokType()">
-
-        <option value="prive">🎾 Privéles</option>
-        <option value="groep">👥 Groepsles</option>
-        <option value="weersomstandigheden">🌧️ Weer</option>
-        <option value="vakantie">🏖️ Vakantie</option>
-        <option value="afwezig">🤒 Leerling afwezig</option>
-
-    </select>
-
-    <label>Startdatum</label>
-    <input type="date" id="blokStartDatum">
-
-    <label>Einddatum</label>
-    <input type="date" id="blokEindDatum">
-
-    <div id="tijdBlok">
-
-        <label>Starttijd</label>
-        <input type="time" id="blokStart">
-
-        <label>Eindtijd</label>
-        <input type="time" id="blokEinde">
-
-        <label>Interval (minuten)</label>
-        <input
-    type="number"
-    id="blokInterval"
-    class="blok-interval"
-    value="60">
-
-    </div>
-
-  <button
-    class="registreren-button blok-knop actie-toevoegen-button"
-    onclick="registreerBlok()">
-
-    ✅ Blok registreren
-
-</button>
-        
-   </div>
-    
-</div>
-            
-</div>
-
-<!-- SCHERM: KALENDER -->
-<div id="scherm-kalender" class="app-scherm">
-
+    <!-- KALENDER -->
     <div class="card kalender-card">
 
-<div class="kalender-kop">
-    <div class="kalender-titel">
-        <div class="kalender-icoon">
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2"
-                 stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="16" rx="2"/>
-                <path d="M16 3v4M8 3v4M3 10h18"/>
-                <path d="m9 15 2 2 4-4"/>
-            </svg>
-        </div>
-        <h2>Kalender</h2>
-    </div>
+        <div class="kalender-kop">
+            <div class="kalender-titel">
+                <div class="kalender-icoon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18"/>
+                        <path d="m9 15 2 2 4-4"/>
+                    </svg>
+                </div>
+                <h2>Kalender</h2>
+            </div>
 
-    <button type="button" id="kalenderToggle"
-            class="kalender-toggle"
-            onclick="toggleKalender()">▲</button>
-</div>
+            <button type="button" id="kalenderToggle"
+                    class="kalender-toggle"
+                    onclick="toggleKalender()">▲</button>
+        </div>
 
         <div id="kalenderInhoud">
             <div class="kalender-navigatie">
@@ -474,40 +193,120 @@
             <div id="kalenderDagoverzicht" class="kalender-dagoverzicht"></div>
         </div>
     </div>
-    
-    <!-- SCHERM: ALLE LESSEN -->
 
+    <!-- ALLE LESSEN -->
     <div class="card alle-lessen-card">
 
-    <div class="kalender-kop">
-        <h2 id="alleLessenTitel">
-            📚 Alle lessen (0)
+        <div class="kalender-kop">
+            <h2 id="alleLessenTitel">📚 Alle lessen (0)</h2>
+
+            <button type="button" id="alleLessenToggle"
+                    class="kalender-toggle"
+                    onclick="toggleAlleLessen()">▼</button>
+        </div>
+
+        <div id="alleLessenInhoud" style="display:none;">
+            <div id="alleLessenLijst"></div>
+
+            <button class="alles-reset-button"
+                    onclick="resetAlleLessen()">
+                🗑️ Wis alle lessen
+            </button>
+        </div>
+    </div>
+
+</div> <!-- Einde scherm-dashboard -->
+
+
+<!-- SCHERM: FINANCIËN -->
+<div id="scherm-financien" class="app-scherm">
+
+    <!-- FINANCIEEL DEZE MAAND -->
+    <div class="card">
+        <div class="dashboard-financieel">
+
+            <div class="dashboard-financieel-kop dashboard-financieel-header">
+                <span>Financieel deze maand</span>
+
+                <button
+                    type="button"
+                    id="toggleFinancieelBlur"
+                    class="financieel-blur-knop"
+                    onclick="toggleFinancieelBlur()"
+                    aria-label="Bedragen verbergen">
+                    ◉
+                </button>
+            </div>
+
+            <div class="dashboard-financieel-grid">
+
+                <div class="dashboard-financieel-stat">
+                    <div class="dashboard-financieel-label">
+                        Omzet inclusief btw
+                    </div>
+                    <div class="dashboard-financieel-bedrag"
+                         id="dashboardOmzetIncl">€ 0,00</div>
+                </div>
+
+                <div class="dashboard-financieel-stat">
+                    <div class="dashboard-financieel-label">
+                        Omzet exclusief btw
+                    </div>
+                    <div class="dashboard-financieel-bedrag"
+                         id="dashboardOmzetExcl">€ 0,00</div>
+                </div>
+
+                <div class="dashboard-financieel-stat dashboard-btw-stat">
+                    <div class="dashboard-financieel-label">
+                        Af te dragen btw
+                    </div>
+                    <div class="dashboard-financieel-bedrag"
+                         id="dashboardBtw">€ 0,00</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- OMZETDASHBOARD -->
+    <div class="card">
+
+        <h2 class="omzet-dashboard-titel">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/>
+                <path d="m7 14 4-4 4 4 6-7"/>
+            </svg>
+            Omzetdashboard
         </h2>
 
-        <button
-            type="button"
-            id="alleLessenToggle"
-            class="kalender-toggle"
-            onclick="toggleAlleLessen()">
-            ▼
-        </button>
+        <div class="omzet-grid">
+
+            <div class="omzet-stat">
+                <div class="omzet-label">Omzet vandaag</div>
+                <div id="kaartIncl" class="omzet-waarde">€ 0,00</div>
+            </div>
+
+            <div class="omzet-stat">
+                <div class="omzet-label">Totale omzet</div>
+                <div id="kaartTotaalOmzet" class="omzet-waarde">€ 0,00</div>
+            </div>
+
+            <div class="omzet-stat">
+                <div class="omzet-label">BTW totaal</div>
+                <div id="kaartTotaalBTW" class="omzet-waarde">€ 0,00</div>
+            </div>
+
+            <div class="omzet-stat">
+                <div class="omzet-label">Totaal lessen</div>
+                <div id="kaartTotaalLessen" class="omzet-waarde">0</div>
+            </div>
+
+        </div>
     </div>
 
-    <div id="alleLessenInhoud" style="display:none;">
-
-        <div id="alleLessenLijst"></div>
-
-        <button
-            class="alles-reset-button"
-            onclick="resetAlleLessen()">
-            🗑️ Wis alle lessen
-        </button>
-
-    </div>
-
-    </div>
-
-</div> <!-- Einde scherm-kalender -->
+</div> <!-- Einde scherm-financien -->
 
 <!-- SCHERM: SEIZOENSVOORTGANG -->
 <div id="scherm-seizoen" class="app-scherm">
@@ -782,41 +581,40 @@
         <small>Dashboard</small>
     </button>
 
-    <button class="nav-item"
-            data-scherm="kalender"
-            onclick="navigeerNaar('kalender')">
-        <span>
-    <svg viewBox="0 0 32 32" width="28" height="28"
-         fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round"
-         stroke-linejoin="round">
-        <rect x="4" y="7" width="24" height="21" rx="3"/>
-        <path d="M10 4v6M22 4v6M4 13h24"/>
-        <path d="M10 18h.01M16 18h.01M22 18h.01M10 23h.01M16 23h.01"/>
-    </svg>
-</span>
-        <small>Kalender</small>
-    </button>
+   <button class="nav-item"
+        data-scherm="seizoen"
+        onclick="navigeerNaar('seizoen')">
+    <span>
+        <svg viewBox="0 0 48 48" width="26" height="26">
+            <path d="M8 36V27H15V36M21 36V18H28V36M34 36V8H41V36"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+    </span>
+    <small>Seizoen</small>
+</button>
     
     <button id="fab" class="nav-add-button" onclick="toggleMenu()">
         +
     </button>
 
-    <button class="nav-item"
-            data-scherm="seizoen"
-            onclick="navigeerNaar('seizoen')">
-       <span>
-    <svg viewBox="0 0 48 48" width="26" height="26">
-        <path d="M8 36V27H15V36M21 36V18H28V36M34 36V8H41V36"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"/>
-    </svg>
-</span>
-        <small>Seizoen</small>
-    </button>
+   <button class="nav-item"
+        data-scherm="financien"
+        onclick="navigeerNaar('financien')">
+    <span>
+        <svg viewBox="0 0 32 32" width="28" height="28"
+             fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round"
+             stroke-linejoin="round">
+            <rect x="3" y="6" width="26" height="20" rx="3"/>
+            <path d="M3 12h26M9 19h5"/>
+        </svg>
+    </span>
+    <small>Financiën</small>
+</button>
 
     <button class="nav-item"
             data-scherm="instellingen"
