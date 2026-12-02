@@ -1739,22 +1739,29 @@ dagLessen.forEach(les => {
                 <span>${typeNaam}</span>
             </div>
 
-            <span class="kalender-les-bedrag">
-                ${bedrag > 0 ? euroFormatter.format(bedrag) : "—"}
-            </span>
+         <span class="kalender-les-bedrag">
+    ${bedrag > 0 ? euroFormatter.format(bedrag) : "—"}
+</span>
 
-<button
-    type="button"
-    class="kalender-bewerk-knop"
-    onclick="toggleKalenderBewerken(${lesIndex})">
-    ✏️
-</button>
+<div class="kalender-activiteit-acties">
 
-            <button type="button"
-                class="kalender-verwijder-knop"
-                onclick="verwijderLesUitKalender(${lesIndex})">
-                ×
-            </button>
+    <button
+        type="button"
+        class="kalender-bewerk-knop"
+        onclick="toggleKalenderBewerken(${lesIndex})"
+        aria-label="Les bewerken">
+        ✏️
+    </button>
+
+    <button
+        type="button"
+        class="kalender-verwijder-knop"
+        onclick="verwijderLesUitKalender(${lesIndex})"
+        aria-label="Les verwijderen">
+        ×
+    </button>
+
+</div>
         </div>
     `;
 
