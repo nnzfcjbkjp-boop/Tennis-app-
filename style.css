@@ -2882,5 +2882,17 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     margin-bottom: 14px;
 }
 
+/* FINANCIËN – AFSTAND TUSSEN TITEL EN MAANDCIJFERS */
+
+#scherm-financien .seizoen-kop {
+    margin-bottom: 0 !important;
+}
+
+#scherm-financien .dashboard-financieel {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+}
+
 
 
