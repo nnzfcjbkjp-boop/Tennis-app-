@@ -723,6 +723,58 @@ async function slaSeizoenWekenOp() {
     toonMelding("Aantal lesweken opgeslagen.");
 }
 
+function startNieuwSeizoen() {
+
+    const overlay = document.createElement("div");
+    overlay.id = "nieuwSeizoenOverlay";
+
+    overlay.innerHTML = `
+        <div class="nieuw-seizoen-popup">
+
+            <h2>Nieuw seizoen starten</h2>
+            <p>Vul de gegevens van het nieuwe seizoen in.</p>
+
+            <label>Naam seizoen</label>
+            <input
+                type="text"
+                id="nieuwSeizoenNaam"
+                placeholder="Bijvoorbeeld Zomerseizoen 2027"
+            >
+
+            <label>Startdatum</label>
+            <input type="date" id="nieuwSeizoenStart">
+
+            <label>Einddatum</label>
+            <input type="date" id="nieuwSeizoenEinde">
+
+            <label>Aantal lesweken</label>
+            <input
+                type="number"
+                id="nieuwSeizoenWeken"
+                min="1"
+                value="16"
+            >
+
+            <div class="nieuw-seizoen-acties">
+                <button onclick="sluitNieuwSeizoenPopup()">
+                    Annuleren
+                </button>
+
+                <button onclick="bevestigNieuwSeizoen()">
+                    Verder
+                </button>
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+}
+
+function sluitNieuwSeizoenPopup() {
+    document.getElementById("nieuwSeizoenOverlay")?.remove();
+}
+
 function wisselSeizoenTab(tab) {
 
     const voortgang = document.getElementById("seizoenTabVoortgang");
