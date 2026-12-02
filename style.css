@@ -2909,10 +2909,5 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     border-top: none !important;
 }
 
-/* Kalenderactieknoppen naar rechts */
-.kalender-les-regel .kalender-bewerk-knop,
-.kalender-les-regel .kalender-verwijder-knop {
-    transform: translateX(30px);
-}
 
 
