@@ -3826,6 +3826,7 @@ async function logUit() {
 // Instellingen laden uit Supabase
 // =========================
 
+
 async function laadInstellingenUitSupabase() {
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
@@ -3847,24 +3848,24 @@ async function laadInstellingenUitSupabase() {
     }
 
     if (!data) {
-    const { error: insertError } = await supabaseClient
-        .from("Instellingen")
-        .insert({
-            user_id: user.id,
-            prive_tarief: 0,
-            groep_tarief: 0,
-            btw_percentage: 0,
-            seizoen_weken: 0,
-            app_naam: "Mijn lesadministratie"
-        });
+        const { error: insertError } = await supabaseClient
+            .from("Instellingen")
+            .insert({
+                user_id: user.id,
+                prive_tarief: 0,
+                groep_tarief: 0,
+                btw_percentage: 0,
+                seizoen_weken: 0,
+                app_naam: "Mijn lesadministratie"
+            });
 
-    if (insertError) {
-        console.error("Standaardinstellingen aanmaken mislukt:", insertError);
-        return;
+        if (insertError) {
+            console.error("Standaardinstellingen aanmaken mislukt:", insertError);
+            return;
+        }
+
+        return await laadInstellingenUitSupabase();
     }
-
-    return await laadInstellingenUitSupabase();
-}
 
     priveTarief = Number(data.prive_tarief);
     groepTarief = Number(data.groep_tarief);
@@ -3882,6 +3883,7 @@ async function laadInstellingenUitSupabase() {
 
     updateTariefPreview();
 }
+
 
 // =========================
 // BACK-UP EXPORT EN IMPORT
@@ -3972,7 +3974,6 @@ async function exporteerBackup() {
 
     toonMelding("Back-up geëxporteerd.");
 }
-
 
 async function importeerBackup(event) {
 
