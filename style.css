@@ -2921,4 +2921,33 @@ textarea[id^="kalender-notitie-"] {
     font-size: 16px !important;
 }
 
+.kalender-notitie-knop {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 5px !important;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B8C2D8;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.kalender-notitie-knop svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kalender-notitie-knop.heeft-notitie {
+    color: #B78AFF;
+    opacity: 1;
+}
 
