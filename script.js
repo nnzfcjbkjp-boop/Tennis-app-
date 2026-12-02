@@ -35,6 +35,7 @@ let appNaam =
     localStorage.getItem("appNaam") || "Mijn lesadministratie 📋";
 let seizoenWeken =
     Number(localStorage.getItem("seizoenWeken")) || 40;
+let actiefSeizoen = null;
 let lessen =
     JSON.parse(localStorage.getItem("lessen")) || [];
     
@@ -131,6 +132,7 @@ window.onload = async function () {
 await laadLessenUitSupabase();
 await laadActiviteitenUitSupabase();
 await laadInstellingenUitSupabase();
+await laadActiefSeizoenUitSupabase();
 
 updateDashboard();
 };
@@ -3063,6 +3065,37 @@ async function uploadBestaandeLessen() {
 
     console.log("Resultaat:", data);
     console.log("Error:", error);
+}
+
+async function laadActiefSeizoenUitSupabase() {
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet gevonden:", userError);
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("Seizoenen")
+        .select("*")
+        .eq("user_id", user.id)
+        .eq("status", "actief")
+        .maybeSingle();
+
+    if (error) {
+        console.error("Actief seizoen ophalen mislukt:", error);
+        return;
+    }
+
+    actiefSeizoen = data;
+
+    if (!actiefSeizoen) {
+        console.error("Geen actief seizoen gevonden.");
+        return;
+    }
+
+    console.log("Actief seizoen geladen:", actiefSeizoen);
 }
 
 async function laadLessenUitSupabase() {
