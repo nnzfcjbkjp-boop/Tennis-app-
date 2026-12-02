@@ -1809,7 +1809,7 @@ function tekenKalenderDagoverzicht() {
                     
                     <button
                       type="button"
-                            class="kalender-notitie-knop"
+                           class="kalender-notitie-knop ${les.notitie && les.notitie.trim() !== "" ? "heeft-notitie" : ""}"
                       onclick="toggleKalenderNotitie(${index})"
                    aria-label="Lesnotitie bekijken of bewerken">
                             📝
