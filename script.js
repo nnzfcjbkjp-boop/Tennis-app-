@@ -3408,10 +3408,6 @@ async function laadActiefSeizoenUitSupabase() {
 
 updateTariefPreview();
 
-toonHuidigSeizoen();
-
-console.log("Actief seizoen geladen:", actiefSeizoen);
-}
 
 function toonHuidigSeizoen() {
 
@@ -3425,6 +3421,54 @@ function toonHuidigSeizoen() {
         `;
         return;
     }
+
+    const startDatum = new Date(actiefSeizoen.startdatum)
+        .toLocaleDateString("nl-NL");
+
+    const eindDatum = new Date(actiefSeizoen.einddatum)
+        .toLocaleDateString("nl-NL");
+
+    const aantalWeken = Number(actiefSeizoen.seizoen_weken) || 0;
+    const aantalMomenten = Array.isArray(actiefSeizoen.rooster)
+        ? actiefSeizoen.rooster.length
+        : 0;
+
+    container.innerHTML = `
+        <div class="huidig-seizoen-info">
+
+            <div class="huidig-seizoen-status">
+                <span class="seizoen-status-punt"></span>
+                Actief seizoen
+            </div>
+
+            <h3>${actiefSeizoen.naam}</h3>
+
+            <p class="huidig-seizoen-periode">
+                ${startDatum} – ${eindDatum}
+            </p>
+
+            <div class="seizoen-details">
+
+                <div class="seizoen-detail-item">
+                    <strong>${aantalWeken}</strong>
+                    <span>Lesweken</span>
+                </div>
+
+                <div class="seizoen-detail-item">
+                    <strong>${aantalMomenten}</strong>
+                    <span>Roostermomenten</span>
+                </div>
+
+                <div class="seizoen-detail-item">
+                    <strong>${aantalWeken * aantalMomenten}</strong>
+                    <span>Doellessen</span>
+                </div>
+
+            </div>
+        </div>
+    `;
+}
+
 
     const startDatum = new Date(actiefSeizoen.startdatum)
         .toLocaleDateString("nl-NL");
