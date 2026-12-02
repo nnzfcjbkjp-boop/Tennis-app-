@@ -3159,3 +3159,48 @@ textarea[id^="kalender-notitie-"] {
         min-height: 46px;
     }
 }
+
+/* Compacte vormgeving nieuw seizoen */
+
+.nieuw-seizoen-popup {
+    max-width: 380px;
+    padding: 22px;
+    box-sizing: border-box;
+}
+
+.nieuw-seizoen-popup h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.nieuw-seizoen-popup p {
+    margin-bottom: 18px;
+    line-height: 1.4;
+}
+
+.nieuw-seizoen-popup label {
+    margin: 12px 0 6px;
+    font-size: 12px;
+}
+
+.nieuw-seizoen-popup input {
+    display: block;
+    width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border-radius: 11px;
+    font-size: 15px;
+}
+
+.nieuw-seizoen-acties {
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.nieuw-seizoen-acties button {
+    min-height: 46px;
+    padding: 10px;
+    font-size: 13px;
+}
