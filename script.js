@@ -927,32 +927,6 @@ async function slaNieuwSeizoenOp() {
     }
 }
 
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
-
-    if (userError || !user) {
-        toonMelding("Je moet ingelogd zijn.");
-        return;
-    }
-
-    const nieuwSeizoen = {
-        user_id: user.id,
-        naam: naam,
-        startdatum: start,
-        einddatum: einde,
-        seizoen_weken: weken,
-        rooster: actiefSeizoen.rooster,
-        prive_tarief: actiefSeizoen.prive_tarief,
-        groep_tarief: actiefSeizoen.groep_tarief,
-        btw_percentage: actiefSeizoen.btw_percentage,
-        status: "actief"
-    };
-
-    console.log("Nieuw seizoen klaar om op te slaan:", nieuwSeizoen);
-
-    toonMelding("Opslagfunctie voorbereid. Er is nog niets gewijzigd.");
-}
-
 function wisselSeizoenTab(tab) {
 
     const voortgang = document.getElementById("seizoenTabVoortgang");
