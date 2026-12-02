@@ -1629,15 +1629,18 @@ hr {
     }
 }
 
-/* Activiteiten exact uitlijnen met de lesregels */
-.kalender-activiteit-regel {
+/* Activiteiten exact uitlijnen met de lesregels */.kalender-activiteit-regel {
     display: flex;
     align-items: center;
     gap: 10px;
     width: 100%;
     box-sizing: border-box;
-    padding: 9px 0;
-    border-bottom: 1px solid #34446B;
+    padding: 9px 10px;
+    margin: 4px 0;
+    border: 1px solid rgba(168, 130, 255, 0.25);
+    border-left: 4px solid #A982FF;
+    border-radius: 7px;
+    background: rgba(130, 85, 200, 0.16);
     font-size: 13px;
 }
 
