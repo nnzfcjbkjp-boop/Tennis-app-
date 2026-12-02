@@ -782,29 +782,75 @@ function controleerNieuwSeizoen() {
     const weken = Number(document.getElementById("nieuwSeizoenWeken").value);
 
     if (!naam || !start || !weken) {
-    toonMelding("Vul de naam, startdatum en lesweken in.");
-    return;
-}
-   if (einde && start >= einde) {
-    toonMelding("De einddatum moet na de startdatum liggen.");
-    return;
-}
+        toonMelding("Vul de naam, startdatum en lesweken in.");
+        return;
+    }
+
+    if (einde && start >= einde) {
+        toonMelding("De einddatum moet na de startdatum liggen.");
+        return;
+    }
 
     if (!Number.isInteger(weken) || weken < 1) {
         toonMelding("Vul een geldig aantal lesweken in.");
         return;
     }
 
-    toonMelding("Gegevens zijn geldig.");
+    const startWeergave = new Date(start + "T12:00:00")
+        .toLocaleDateString("nl-NL");
 
-    console.log("Nieuw seizoen gecontroleerd:", {
-        naam,
-        start,
-        einde,
-        weken
-    });
+    const eindeWeergave = einde
+        ? new Date(einde + "T12:00:00").toLocaleDateString("nl-NL")
+        : "Nog niet bepaald";
+
+    const bevestiging = document.createElement("div");
+    bevestiging.id = "bevestigNieuwSeizoenOverlay";
+
+    bevestiging.innerHTML = `
+        <div class="nieuw-seizoen-popup">
+
+            <h2>Controleer je nieuwe seizoen</h2>
+
+            <p>Controleer onderstaande gegevens voordat je verdergaat.</p>
+
+            <div class="nieuw-seizoen-overzicht">
+                <p><strong>Naam</strong><br>${naam}</p>
+                <p><strong>Startdatum</strong><br>${startWeergave}</p>
+                <p><strong>Einddatum</strong><br>${eindeWeergave}</p>
+                <p><strong>Lesweken</strong><br>${weken}</p>
+            </div>
+
+            <div class="nieuw-seizoen-acties">
+                <button onclick="terugNaarNieuwSeizoen()">
+                    Terug
+                </button>
+
+                <button onclick="sluitBevestigingNieuwSeizoen()">
+                    Bevestigen
+                </button>
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(bevestiging);
+
+    document.getElementById("nieuwSeizoenOverlay").style.display = "none";
 }
 
+function terugNaarNieuwSeizoen() {
+    document.getElementById("bevestigNieuwSeizoenOverlay")?.remove();
+
+    document.getElementById("nieuwSeizoenOverlay").style.display = "flex";
+}
+
+function sluitBevestigingNieuwSeizoen() {
+    document.getElementById("bevestigNieuwSeizoenOverlay")?.remove();
+
+    document.getElementById("nieuwSeizoenOverlay")?.remove();
+
+    toonMelding("Bevestigingsscherm gesloten. Er is nog niets opgeslagen.");
+}
 function wisselSeizoenTab(tab) {
 
     const voortgang = document.getElementById("seizoenTabVoortgang");
