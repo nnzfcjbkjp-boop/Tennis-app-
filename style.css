@@ -3039,3 +3039,85 @@ textarea[id^="kalender-notitie-"] {
 .nieuw-seizoen-knop:active {
     background: rgba(168, 240, 68, 0.12);
 }
+
+/* ================================
+   NIEUW SEIZOEN POPUP
+================================ */
+
+#nieuwSeizoenOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 10, 30, 0.8);
+}
+
+.nieuw-seizoen-popup {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    border-radius: 18px;
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.nieuw-seizoen-popup h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.nieuw-seizoen-popup p {
+    margin: 0 0 22px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.nieuw-seizoen-popup label {
+    display: block;
+    margin: 14px 0 7px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nieuw-seizoen-popup input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+}
+
+.nieuw-seizoen-popup input:focus {
+    border-color: var(--lime);
+}
+
+.nieuw-seizoen-acties {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.nieuw-seizoen-acties button {
+    flex: 1;
+    padding: 13px 10px;
+    border: 1px solid var(--lime);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--lime);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nieuw-seizoen-acties button:last-child {
+    background: var(--lime);
+    color: #0B1230;
+}
