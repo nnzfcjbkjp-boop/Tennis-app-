@@ -3044,7 +3044,8 @@ textarea[id^="kalender-notitie-"] {
    NIEUW SEIZOEN POPUP
 ================================ */
 
-#nieuwSeizoenOverlay {
+#nieuwSeizoenOverlay,
+#bevestigNieuwSeizoenOverlay {
     position: fixed;
     inset: 0;
     z-index: 9999;
@@ -3053,6 +3054,10 @@ textarea[id^="kalender-notitie-"] {
     justify-content: center;
     padding: 20px;
     background: rgba(5, 10, 30, 0.8);
+}
+
+#bevestigNieuwSeizoenOverlay {
+    display: flex;
 }
 
 .nieuw-seizoen-popup {
@@ -3120,4 +3125,37 @@ textarea[id^="kalender-notitie-"] {
 .nieuw-seizoen-acties button:last-child {
     background: var(--lime);
     color: #0B1230;
+}
+
+/* NIEUW SEIZOEN – BEVESTIGINGSPopup */
+
+#nieuwSeizoenOverlay,
+#bevestigNieuwSeizoenOverlay {
+    box-sizing: border-box;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+#bevestigNieuwSeizoenOverlay .nieuw-seizoen-popup {
+    width: 100%;
+    max-width: 420px;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 480px) {
+    #nieuwSeizoenOverlay,
+    #bevestigNieuwSeizoenOverlay {
+        padding: 16px;
+    }
+
+    .nieuw-seizoen-popup {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .nieuw-seizoen-acties button {
+        min-height: 46px;
+    }
 }
