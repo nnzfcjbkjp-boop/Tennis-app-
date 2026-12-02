@@ -1298,7 +1298,7 @@ function resetVandaag() {
 async function resetAlleLessen() {
 
     const bevestiging = confirm(
-        "Weet je zeker dat je ALLE lessen wilt verwijderen?"
+        "Weet je zeker dat je ALLE registraties wilt verwijderen?"
     );
 
     if (!bevestiging) {
@@ -1320,7 +1320,7 @@ async function resetAlleLessen() {
         .eq("user_id", user.id);
 
     if (error) {
-        console.error("Alle lessen verwijderen mislukt:", error);
+        console.error("Alle registraties verwijderen mislukt:", error);
         toonMelding("Verwijderen van lessen mislukt.");
         return;
     }
@@ -1330,7 +1330,7 @@ async function resetAlleLessen() {
     opslaan();
     updateDashboard();
 
-    toonMelding("Alle lessen zijn verwijderd.");
+    toonMelding("Alle registraties zijn verwijderd.");
 }
 
 // =========================
@@ -2247,10 +2247,10 @@ document.getElementById("kaartTotaalLessen").innerText =
 echteLessen;
 
     document.getElementById("alleLessenTitel").innerText =
-    `📚 Alle lessen (${lessen.length})`;
+    `Alle registraties (${lessen.length})`;
 
 
-// Alle lessen gegroepeerd
+// Alle registraties gegroepeerd
 
 let alleLessenHtml = "";
 
