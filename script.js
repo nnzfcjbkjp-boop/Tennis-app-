@@ -2780,6 +2780,8 @@ updateSeizoensTotaal();
 
 tekenKalender();
     
+}
+    
 // =========================
 // Helpers
 // =========================
