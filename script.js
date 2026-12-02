@@ -2402,7 +2402,7 @@ document.getElementById("alleLessenToggle").textContent =
     alleLessenOpen ? "▲" : "▼";
 
     
-// Seizoensmonitor
+// Seizoensmonitor op basis van het actieve seizoensrooster
 
 const weekdagen = {
     maandag: {},
@@ -2414,99 +2414,35 @@ const weekdagen = {
     zondag: {}
 };
 
-lessen.forEach(les => {
+const dagNamen = {
+    monday: "maandag",
+    tuesday: "dinsdag",
+    wednesday: "woensdag",
+    thursday: "donderdag",
+    friday: "vrijdag",
+    saturday: "zaterdag",
+    sunday: "zondag"
+};
 
-  
-if (!["prive", "groep"].includes(les.type)) {
-    return;
-}
+const aantalWeken =
+    Number(actiefSeizoen?.seizoen_weken) || 0;
 
+// 1. Alle vaste roostermomenten alvast toevoegen
+const rooster = Array.isArray(actiefSeizoen?.rooster)
+    ? actiefSeizoen.rooster
+    : [];
 
-  const dag =
-    new Date(les.datum)
-        .toLocaleDateString(
-            "nl-NL",
-            {
-                weekday: "long"
-            }
-        )
-        .toLowerCase();
+rooster.forEach(moment => {
 
-const tijd =
-    les.tijdstip;
+    const dag = dagNamen[moment.dag];
+    const tijd = moment.tijdstip;
 
-if (!weekdagen[dag]) {
-    return;
-}
-
-if (!weekdagen[dag][tijd]) {
+    if (!dag || !tijd) return;
 
     weekdagen[dag][tijd] = 0;
-}
-
-weekdagen[dag][tijd]++;
-
 });
 
-let seizoenHtml = "";
-
-Object.entries(weekdagen)
-    .forEach(([dag, tijden]) => {
-
-        if (Object.keys(tijden).length === 0) {
-
-            return;
-        }
-
-       seizoenHtml += `
-
-    <div
-        class="dag-header"
-        onclick="toggleSeizoensDag('${dag}')">
-
-        ${openSeizoensDagen[dag] ? "▼" : "▶"}
-
-        ${dag.charAt(0).toUpperCase() + dag.slice(1)}
-
-        (${Object.keys(tijden).length})
-
-    </div>
-
-`;
-
-if (!openSeizoensDagen[dag]) {
-
-    return;
-}
-        Object.entries(tijden)
-            .sort()
-            .forEach(([tijd, aantal]) => {
-
-                seizoenHtml += `
-                    <div class="regel">
-
-                        <span>${tijd}</span>
-
-<div class="voortgang">
-
-    <div
-        class="voortgang-balk"
-      style="width: ${Math.min(100, (aantal / seizoenWeken) * 100)}%">
-    </div>
-
-</div>
-
-<strong>
-    ${aantal}/${seizoenWeken}
-</strong>
-
-                    </div>
-                `;
-            });
-
-    });
-
-document.getElementById("seizoensMonitor").innerHTML = seizoenHtml;
+// 2. Geregistreerde lessen per roostermoment tell
 updateSeizoensTotaal();
 
 tekenKalender();
@@ -3072,6 +3008,7 @@ async function uploadBestaandeLessen() {
 }
 
 async function laadActiefSeizoenUitSupabase() {
+
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
 
@@ -3092,25 +3029,27 @@ async function laadActiefSeizoenUitSupabase() {
         return;
     }
 
-    actiefSeizoen = data;
-
-priveTarief = Number(actiefSeizoen.prive_tarief);
-groepTarief = Number(actiefSeizoen.groep_tarief);
-btwPercentage = Number(actiefSeizoen.btw_percentage);
-seizoenWeken = Number(actiefSeizoen.seizoen_weken);
-
-document.getElementById("priveTarief").value = priveTarief;
-document.getElementById("groepTarief").value = groepTarief;
-document.getElementById("btwPercentage").value = btwPercentage;
-document.getElementById("seizoenWeken").value = seizoenWeken;
-
-updateTariefPreview();
-
-    if (!actiefSeizoen) {
+    if (!data) {
+        actiefSeizoen = null;
         console.error("Geen actief seizoen gevonden.");
         return;
     }
 
+    actiefSeizoen = data;
+
+    priveTarief = Number(data.prive_tarief);
+    groepTarief = Number(data.groep_tarief);
+    btwPercentage = Number(data.btw_percentage);
+    seizoenWeken = Number(data.seizoen_weken);
+
+    document.getElementById("priveTarief").value = priveTarief;
+    document.getElementById("groepTarief").value = groepTarief;
+    document.getElementById("btwPercentage").value = btwPercentage;
+    document.getElementById("seizoenWeken").value = seizoenWeken;
+
+    updateTariefPreview();
+
+    console.log("Actief seizoen geladen:", actiefSeizoen);
     console.log("Actief seizoen geladen:", actiefSeizoen);
 }
 
