@@ -2912,5 +2912,10 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     border-top: none !important;
 }
 
+/* Voorkom automatisch inzoomen bij lesnotities op iPhone */
+textarea[id^="kalender-notitie-"] {
+    font-size: 16px;
+}
+
 
 
