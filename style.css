@@ -2917,5 +2917,8 @@ textarea[id^="kalender-notitie-"] {
     font-size: 16px;
 }
 
+textarea[id^="kalender-notitie-"] {
+    font-size: 16px !important;
+}
 
 
