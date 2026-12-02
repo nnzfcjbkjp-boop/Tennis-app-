@@ -756,15 +756,14 @@ function startNieuwSeizoen() {
             >
 
             <div class="nieuw-seizoen-acties">
-                <button onclick="sluitNieuwSeizoenPopup()">
-                    Annuleren
-                </button>
+    <button onclick="sluitNieuwSeizoenPopup()">
+        Annuleren
+    </button>
 
-                <button onclick="bevestigNieuwSeizoen()">
-                    Verder
-                </button>
+    <button onclick="controleerNieuwSeizoen()">
+        Verder
+    </button>
             </div>
-
         </div>
     `;
 
@@ -773,6 +772,38 @@ function startNieuwSeizoen() {
 
 function sluitNieuwSeizoenPopup() {
     document.getElementById("nieuwSeizoenOverlay")?.remove();
+}
+
+function controleerNieuwSeizoen() {
+
+    const naam = document.getElementById("nieuwSeizoenNaam").value.trim();
+    const start = document.getElementById("nieuwSeizoenStart").value;
+    const einde = document.getElementById("nieuwSeizoenEinde").value;
+    const weken = Number(document.getElementById("nieuwSeizoenWeken").value);
+
+    if (!naam || !start || !einde || !weken) {
+        toonMelding("Vul alle gegevens in.");
+        return;
+    }
+
+    if (start >= einde) {
+        toonMelding("De einddatum moet na de startdatum liggen.");
+        return;
+    }
+
+    if (!Number.isInteger(weken) || weken < 1) {
+        toonMelding("Vul een geldig aantal lesweken in.");
+        return;
+    }
+
+    toonMelding("Gegevens zijn geldig.");
+
+    console.log("Nieuw seizoen gecontroleerd:", {
+        naam,
+        start,
+        einde,
+        weken
+    });
 }
 
 function wisselSeizoenTab(tab) {
