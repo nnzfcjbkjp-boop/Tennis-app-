@@ -89,6 +89,7 @@ let openBewerkLes = null;
 
 let openKalenderBewerkLes = null;
 let openKalenderBewerkActiviteit = null;
+let openKalenderNotitie = null;
 
 // =========================
 // Opstarten
@@ -1566,6 +1567,13 @@ function toggleKalenderBewerken(index) {
     tekenKalenderDagoverzicht();
 }
 
+function toggleKalenderNotitie(index) {
+    openKalenderNotitie =
+        openKalenderNotitie === index ? null : index;
+
+    tekenKalenderDagoverzicht();
+}
+
 function toggleKalenderBewerkActiviteit(index) {
     openKalenderBewerkActiviteit =
         openKalenderBewerkActiviteit === index ? null : index;
@@ -1631,6 +1639,40 @@ function updateKalenderEditTarief(index) {
     } else {
         tariefVeld.value = 0;
     }
+}
+
+async function opslaanKalenderNotitie(index) {
+    const les = lessen[index];
+
+    if (!les || !les.id) {
+        toonMelding("Les niet gevonden.");
+        return;
+    }
+
+    const notitie = document.getElementById(
+        `kalender-notitie-${index}`
+    ).value.trim();
+
+    const gewijzigdeLes = {
+        ...les,
+        notitie: notitie
+    };
+
+    const opgeslagen = await updateLesInSupabase(gewijzigdeLes);
+
+    if (!opgeslagen) {
+        toonMelding("Notitie opslaan mislukt.");
+        return;
+    }
+
+    lessen[index].notitie = notitie;
+
+    opslaan();
+    openKalenderNotitie = null;
+
+    updateDashboard();
+
+    toonMelding("Notitie opgeslagen.");
 }
 
 async function opslaanKalenderLes(index) {
@@ -1764,6 +1806,14 @@ function tekenKalenderDagoverzicht() {
                     </span>
 
                     <div class="kalender-activiteit-acties">
+                    
+                    <button
+                      type="button"
+                            class="kalender-notitie-knop"
+                      onclick="toggleKalenderNotitie(${index})"
+                   aria-label="Lesnotitie bekijken of bewerken">
+                            📝
+                             </button>
                         <button
                             type="button"
                             class="kalender-bewerk-knop"
@@ -1813,6 +1863,28 @@ function tekenKalenderDagoverzicht() {
                 `;
             }
 
+            if (openKalenderNotitie === index) {
+                html += `
+                    <div class="bewerk-paneel kalender-bewerk-paneel">
+
+                        <label>Lesnotitie</label>
+
+                        <textarea
+                            id="kalender-notitie-${index}"
+                            rows="3"
+                            placeholder="Wat hebben jullie getraind of waarom ging de les niet door?">${gegevens.notitie || ""}</textarea>
+
+                        <button
+                            type="button"
+                            class="opslaan-button"
+                            onclick="opslaanKalenderNotitie(${index})">
+                            💾 Notitie opslaan
+                        </button>
+
+                    </div>
+                `;
+            }
+
         } else {
 
             const activiteit = gegevens;
@@ -1834,6 +1906,7 @@ function tekenKalenderDagoverzicht() {
                     </div>
 
                     <div class="kalender-activiteit-acties">
+                    
                         <button
                             type="button"
                             class="kalender-bewerk-knop"
@@ -3075,7 +3148,8 @@ async function updateLesInSupabase(les) {
             datum: les.datum,
             tijdstip: les.tijdstip,
             type: les.type,
-            tarief: les.tarief
+            tarief: les.tarief,
+            notitie: les.notitie || ""
         })
         .eq("id", les.id)
         .eq("user_id", user.id);
