@@ -722,6 +722,37 @@ async function slaSeizoenWekenOp() {
     toonMelding("Aantal lesweken opgeslagen.");
 }
 
+function wisselSeizoenTab(tab) {
+
+    const voortgang = document.getElementById("seizoenTabVoortgang");
+    const beheer = document.getElementById("seizoenTabBeheer");
+    const knoppen = document.querySelectorAll(".seizoen-tab");
+
+    if (!voortgang || !beheer) {
+        console.error("Seizoenstabbladen niet gevonden.");
+        return;
+    }
+
+    // Eerst alle tabbladen en knoppen uitschakelen
+    voortgang.classList.remove("actief");
+    beheer.classList.remove("actief");
+
+    knoppen.forEach(knop => {
+        knop.classList.remove("actief");
+    });
+
+    // Het gekozen tabblad activeren
+    if (tab === "voortgang") {
+        voortgang.classList.add("actief");
+        knoppen[0].classList.add("actief");
+    }
+
+    if (tab === "beheer") {
+        beheer.classList.add("actief");
+        knoppen[1].classList.add("actief");
+    }
+
+}
 
 function updateSeizoensTotaal() {
 
