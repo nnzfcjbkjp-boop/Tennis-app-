@@ -744,7 +744,7 @@ function startNieuwSeizoen() {
             <label>Startdatum</label>
             <input type="date" id="nieuwSeizoenStart">
 
-            <label>Einddatum</label>
+           <label>Einddatum (optioneel)</label>
             <input type="date" id="nieuwSeizoenEinde">
 
             <label>Aantal lesweken</label>
@@ -781,15 +781,14 @@ function controleerNieuwSeizoen() {
     const einde = document.getElementById("nieuwSeizoenEinde").value;
     const weken = Number(document.getElementById("nieuwSeizoenWeken").value);
 
-    if (!naam || !start || !einde || !weken) {
-        toonMelding("Vul alle gegevens in.");
-        return;
-    }
-
-    if (start >= einde) {
-        toonMelding("De einddatum moet na de startdatum liggen.");
-        return;
-    }
+    if (!naam || !start || !weken) {
+    toonMelding("Vul de naam, startdatum en lesweken in.");
+    return;
+}
+   if (einde && start >= einde) {
+    toonMelding("De einddatum moet na de startdatum liggen.");
+    return;
+}
 
     if (!Number.isInteger(weken) || weken < 1) {
         toonMelding("Vul een geldig aantal lesweken in.");
