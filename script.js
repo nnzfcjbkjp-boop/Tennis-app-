@@ -133,6 +133,7 @@ await laadLessenUitSupabase();
 await laadActiviteitenUitSupabase();
 await laadInstellingenUitSupabase();
 await laadActiefSeizoenUitSupabase();
+await laadEerdereSeizoenen();
 
 updateDashboard();
 };
@@ -3078,10 +3079,119 @@ async function laadActiefSeizoenUitSupabase() {
     document.getElementById("btwPercentage").value = btwPercentage;
     document.getElementById("seizoenWeken").value = seizoenWeken;
 
-    updateTariefPreview();
+updateTariefPreview();
 
-    console.log("Actief seizoen geladen:", actiefSeizoen);
-    console.log("Actief seizoen geladen:", actiefSeizoen);
+toonHuidigSeizoen();
+
+console.log("Actief seizoen geladen:", actiefSeizoen);
+}
+
+function toonHuidigSeizoen() {
+
+    const container = document.getElementById("huidigSeizoenKaart");
+
+    if (!container) return;
+
+    if (!actiefSeizoen) {
+        container.innerHTML = `
+            <p>Er is momenteel geen actief seizoen.</p>
+        `;
+        return;
+    }
+
+    const startDatum = new Date(actiefSeizoen.startdatum)
+        .toLocaleDateString("nl-NL");
+
+    const eindDatum = new Date(actiefSeizoen.einddatum)
+        .toLocaleDateString("nl-NL");
+
+    const aantalWeken = Number(actiefSeizoen.seizoen_weken) || 0;
+    const aantalMomenten = Array.isArray(actiefSeizoen.rooster)
+        ? actiefSeizoen.rooster.length
+        : 0;
+
+    container.innerHTML = `
+        <div class="huidig-seizoen-info">
+            <h3>${actiefSeizoen.naam}</h3>
+
+            <p>${startDatum} – ${eindDatum}</p>
+
+            <div class="seizoen-details">
+                <div>
+                    <strong>${aantalWeken}</strong>
+                    <span>Lesweken</span>
+                </div>
+
+                <div>
+                    <strong>${aantalMomenten}</strong>
+                    <span>Roostermomenten</span>
+                </div>
+
+                <div>
+                    <strong>${aantalWeken * aantalMomenten}</strong>
+                    <span>Doellessen</span>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+async function laadEerdereSeizoenen() {
+
+    const container = document.getElementById("eerdereSeizoenenLijst");
+
+    if (!container) return;
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        container.innerHTML = "<p>Je bent niet ingelogd.</p>";
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("Seizoenen")
+        .select("*")
+        .eq("user_id", user.id)
+        .neq("status", "actief")
+        .order("startdatum", { ascending: false });
+
+    if (error) {
+        console.error("Eerdere seizoenen ophalen mislukt:", error);
+        container.innerHTML = "<p>Seizoenen konden niet worden geladen.</p>";
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        container.innerHTML = "<p>Er zijn nog geen eerdere seizoenen.</p>";
+        return;
+    }
+
+    container.innerHTML = data.map(seizoen => {
+
+        const start = new Date(seizoen.startdatum)
+            .toLocaleDateString("nl-NL");
+
+        const einde = new Date(seizoen.einddatum)
+            .toLocaleDateString("nl-NL");
+
+        const doel =
+            (Number(seizoen.seizoen_weken) || 0) *
+            (Array.isArray(seizoen.rooster) ? seizoen.rooster.length : 0);
+
+        return `
+            <div class="eerder-seizoen-item">
+                <div>
+                    <h3>${seizoen.naam}</h3>
+                    <p>${start} – ${einde}</p>
+                    <span>${doel} geplande lessen</span>
+                </div>
+                <span class="seizoen-status">${seizoen.status}</span>
+            </div>
+        `;
+
+    }).join("");
 }
 
 async function laadLessenUitSupabase() {
