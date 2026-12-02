@@ -2978,3 +2978,64 @@ textarea[id^="kalender-notitie-"] {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+/* ================================
+   SEIZOENSTABS
+================================ */
+
+.seizoen-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    margin-bottom: 16px;
+    background: var(--card);
+    border-radius: 12px;
+}
+
+.seizoen-tab {
+    flex: 1;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.seizoen-tab.actief {
+    background: var(--lime);
+    color: #0B1230;
+}
+
+.seizoen-tab-inhoud {
+    display: none;
+}
+
+.seizoen-tab-inhoud.actief {
+    display: block;
+}
+
+/* ================================
+   NIEUW SEIZOEN KNOP
+================================ */
+
+.nieuw-seizoen-knop {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    border: 1px solid var(--lime);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--lime);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.nieuw-seizoen-knop:active {
+    background: rgba(168, 240, 68, 0.12);
+}
