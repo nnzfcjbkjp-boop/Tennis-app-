@@ -1678,16 +1678,15 @@ function tekenKalenderDagoverzicht() {
     });
 
     const dagLessen = lessen
-        .filter(les => les.datum === geselecteerdeKalenderDatum)
-        .sort((a, b) =>
-            String(a.tijdstip || "").localeCompare(String(b.tijdstip || ""))
-        );
+        .map((les, index) => ({ ...les, origineelIndex: index }))
+        .filter(les => les.datum === geselecteerdeKalenderDatum);
 
     const dagActiviteiten = activiteiten
-        .filter(activiteit => activiteit.datum === geselecteerdeKalenderDatum)
-        .sort((a, b) =>
-            String(a.starttijd || "").localeCompare(String(b.starttijd || ""))
-        );
+        .map((activiteit, index) => ({
+            ...activiteit,
+            origineelIndex: index
+        }))
+        .filter(activiteit => activiteit.datum === geselecteerdeKalenderDatum);
 
     const typeNamen = {
         prive: "Privéles",
@@ -1717,174 +1716,184 @@ function tekenKalenderDagoverzicht() {
         return;
     }
 
-    // Lessen weergeven
     let dagTotaal = 0;
 
-dagLessen.forEach(les => {
-    const lesIndex = lessen.indexOf(les);
-    const typeNaam = typeNamen[les.type] || les.type || "Registratie";
-    const bedrag = Number(les.tarief) || 0;
+    const dagItems = [
+        ...dagLessen.map(les => ({
+            soort: "les",
+            tijd: les.tijdstip || "",
+            data: les,
+            index: les.origineelIndex
+        })),
+        ...dagActiviteiten.map(activiteit => ({
+            soort: "activiteit",
+            tijd: activiteit.starttijd || "",
+            data: activiteit,
+            index: activiteit.origineelIndex
+        }))
+    ].sort((a, b) => a.tijd.localeCompare(b.tijd));
 
-  if (les.type === "prive" || les.type === "groep") {
-    dagTotaal += bedrag;
-}
-    html += `
-     <div class="kalender-les-regel ${
-    les.type === "prive" || les.type === "groep"
-        ? "kalender-les-regel-gegeven"
-        : "kalender-les-regel-uitval"
-}">
-            <div class="kalender-les-info">
-                <span class="kalender-les-tijd">${les.tijdstip || ""}</span>
-                <span>${typeNaam}</span>
-            </div>
+    dagItems.forEach(item => {
 
-         <span class="kalender-les-bedrag">
-    ${bedrag > 0 ? euroFormatter.format(bedrag) : "—"}
-</span>
+        const index = item.index;
+        const gegevens = item.data;
 
-<div class="kalender-activiteit-acties">
+        if (item.soort === "les") {
 
-    <button
-        type="button"
-        class="kalender-bewerk-knop"
-        onclick="toggleKalenderBewerken(${lesIndex})"
-        aria-label="Les bewerken">
-        ✏️
-    </button>
+            const les = gegevens;
+            const typeNaam = typeNamen[les.type] || les.type || "Registratie";
+            const bedrag = Number(les.tarief) || 0;
 
-    <button
-        type="button"
-        class="kalender-verwijder-knop"
-        onclick="verwijderLesUitKalender(${lesIndex})"
-        aria-label="Les verwijderen">
-        ×
-    </button>
+            if (les.type === "prive" || les.type === "groep") {
+                dagTotaal += bedrag;
+            }
 
-</div>
-        </div>
-    `;
+            html += `
+                <div class="kalender-les-regel ${
+                    les.type === "prive" || les.type === "groep"
+                        ? "kalender-les-regel-gegeven"
+                        : "kalender-les-regel-uitval"
+                }">
+                    <div class="kalender-les-info">
+                        <span class="kalender-les-tijd">${les.tijdstip || ""}</span>
+                        <span>${typeNaam}</span>
+                    </div>
 
-    if (openKalenderBewerkLes === lesIndex) {
-        html += `
-            <div class="bewerk-paneel kalender-bewerk-paneel">
+                    <span class="kalender-les-bedrag">
+                        ${bedrag > 0 ? euroFormatter.format(bedrag) : "—"}
+                    </span>
 
-                <label>Type registratie</label>
-                <select id="kalender-edit-type-${lesIndex}"
-                    onchange="updateKalenderEditTarief(${lesIndex})">
+                    <div class="kalender-activiteit-acties">
+                        <button
+                            type="button"
+                            class="kalender-bewerk-knop"
+                            onclick="toggleKalenderBewerken(${index})"
+                            aria-label="Les bewerken">
+                            ✏️
+                        </button>
 
-                    <option value="prive" ${les.type === "prive" ? "selected" : ""}>🎾 Privéles</option>
-                    <option value="groep" ${les.type === "groep" ? "selected" : ""}>👥 Groepsles</option>
-                    <option value="weersomstandigheden" ${les.type === "weersomstandigheden" ? "selected" : ""}>🌧️ Weer</option>
-                    <option value="vakantie" ${les.type === "vakantie" ? "selected" : ""}>🏖️ Vakantie</option>
-                    <option value="afwezig" ${les.type === "afwezig" ? "selected" : ""}>🙃 Leerling afwezig</option>
-                    <option value="trainer_afwezig" ${les.type === "trainer_afwezig" ? "selected" : ""}>🚫 Trainer afwezig</option>
+                        <button
+                            type="button"
+                            class="kalender-verwijder-knop"
+                            onclick="verwijderLesUitKalender(${index})"
+                            aria-label="Les verwijderen">
+                            ×
+                        </button>
+                    </div>
+                </div>
+            `;
 
-                </select>
+            if (openKalenderBewerkLes === index) {
+                html += `
+                    <div class="bewerk-paneel kalender-bewerk-paneel">
+                        <label>Type registratie</label>
+                        <select id="kalender-edit-type-${index}"
+                            onchange="updateKalenderEditTarief(${index})">
 
-                <label>Tarief (€)</label>
-                <input type="number"
-                    id="kalender-edit-tarief-${lesIndex}"
-                    min="0"
-                    step="0.01"
-                    value="${bedrag}">
+                            <option value="prive" ${les.type === "prive" ? "selected" : ""}>🎾 Privéles</option>
+                            <option value="groep" ${les.type === "groep" ? "selected" : ""}>👥 Groepsles</option>
+                            <option value="weersomstandigheden" ${les.type === "weersomstandigheden" ? "selected" : ""}>🌧️ Weer</option>
+                            <option value="vakantie" ${les.type === "vakantie" ? "selected" : ""}>🏖️ Vakantie</option>
+                            <option value="afwezig" ${les.type === "afwezig" ? "selected" : ""}>🙃 Leerling afwezig</option>
+                            <option value="trainer_afwezig" ${les.type === "trainer_afwezig" ? "selected" : ""}>🚫 Trainer afwezig</option>
+                        </select>
 
-                <button class="opslaan-button"
-                    onclick="opslaanKalenderLes(${lesIndex})">
-                    💾 Wijzigingen opslaan
-                </button>
+                        <label>Tarief (€)</label>
+                        <input type="number"
+                            id="kalender-edit-tarief-${index}"
+                            min="0"
+                            step="0.01"
+                            value="${bedrag}">
 
-            </div>
-        `;
-    }
-});
+                        <button class="opslaan-button"
+                            onclick="opslaanKalenderLes(${index})">
+                            💾 Wijzigingen opslaan
+                        </button>
+                    </div>
+                `;
+            }
 
-    // Activiteiten weergeven
-dagActiviteiten.forEach(activiteit => {
-    const activiteitIndex = activiteiten.indexOf(activiteit);
-    const tijdTekst = activiteit.eindtijd
-        ? `${activiteit.starttijd} - ${activiteit.eindtijd}`
-        : activiteit.starttijd;
+        } else {
 
-    html += `
-        <div class="kalender-activiteit-regel">
+            const activiteit = gegevens;
 
-            <div class="kalender-activiteit-info">
-                <span class="kalender-activiteit-tijd">
-                    ${tijdTekst || ""}
-                </span>
+            const tijdTekst = activiteit.eindtijd
+                ? `${activiteit.starttijd} - ${activiteit.eindtijd}`
+                : activiteit.starttijd;
 
-                <span class="kalender-activiteit-omschrijving">
-                    ${activiteit.omschrijving}
-                </span>
-            </div>
+            html += `
+                <div class="kalender-activiteit-regel">
+                    <div class="kalender-activiteit-info">
+                        <span class="kalender-activiteit-tijd">
+                            ${tijdTekst || ""}
+                        </span>
 
-  <div class="kalender-activiteit-acties">
+                        <span class="kalender-activiteit-omschrijving">
+                            ${activiteit.omschrijving}
+                        </span>
+                    </div>
 
-    <button
-        type="button"
-        class="kalender-bewerk-knop"
-        onclick="toggleKalenderBewerkActiviteit(${activiteitIndex})"
-        aria-label="Activiteit bewerken">
-        ✏️
-    </button>
+                    <div class="kalender-activiteit-acties">
+                        <button
+                            type="button"
+                            class="kalender-bewerk-knop"
+                            onclick="toggleKalenderBewerkActiviteit(${index})"
+                            aria-label="Activiteit bewerken">
+                            ✏️
+                        </button>
 
-    <button
-        type="button"
-        class="kalender-verwijder-knop"
-        onclick="verwijderActiviteitUitKalender(${activiteitIndex})"
-        aria-label="Activiteit verwijderen">
-        ×
-    </button>
+                        <button
+                            type="button"
+                            class="kalender-verwijder-knop"
+                            onclick="verwijderActiviteitUitKalender(${index})"
+                            aria-label="Activiteit verwijderen">
+                            ×
+                        </button>
+                    </div>
+                </div>
+            `;
 
-</div>
+            if (openKalenderBewerkActiviteit === index) {
+                html += `
+                    <div class="bewerk-paneel kalender-bewerk-paneel">
+                        <label>Omschrijving</label>
+                        <input
+                            type="text"
+                            id="kalender-activiteit-omschrijving-${index}"
+                            value="${activiteit.omschrijving}">
 
-        </div>
-    `;
+                        <label>Datum</label>
+                        <input
+                            type="date"
+                            id="kalender-activiteit-datum-${index}"
+                            value="${activiteit.datum}">
 
-    if (openKalenderBewerkActiviteit === activiteitIndex) {
-        html += `
-            <div class="bewerk-paneel kalender-bewerk-paneel">
+                        <label>Starttijd</label>
+                        <input
+                            type="time"
+                            id="kalender-activiteit-start-${index}"
+                            value="${activiteit.starttijd}">
 
-                <label>Omschrijving</label>
-                <input
-                    type="text"
-                    id="kalender-activiteit-omschrijving-${activiteitIndex}"
-                    value="${activiteit.omschrijving}">
+                        <label>Eindtijd</label>
+                        <input
+                            type="time"
+                            id="kalender-activiteit-einde-${index}"
+                            value="${activiteit.eindtijd || ""}">
 
-                <label>Datum</label>
-                <input
-                    type="date"
-                    id="kalender-activiteit-datum-${activiteitIndex}"
-                    value="${activiteit.datum}">
+                        <button
+                            type="button"
+                            onclick="opslaanKalenderActiviteit(${index})">
+                            Wijzigingen opslaan
+                        </button>
+                    </div>
+                `;
+            }
+        }
+    });
 
-                <label>Starttijd</label>
-                <input
-                    type="time"
-                    id="kalender-activiteit-start-${activiteitIndex}"
-                    value="${activiteit.starttijd}">
-
-                <label>Eindtijd</label>
-                <input
-                    type="time"
-                    id="kalender-activiteit-einde-${activiteitIndex}"
-                    value="${activiteit.eindtijd || ""}">
-
-                <button
-                    type="button"
-                    onclick="opslaanKalenderActiviteit(${activiteitIndex})">
-                    Wijzigingen opslaan
-                </button>
-
-            </div>
-        `;
-    }
-});
-
-    // Dagomzet uitsluitend van lessen
-   if (dagLessen.some(les =>
-    les.type === "prive" || les.type === "groep"
-)) {
+    if (dagLessen.some(les =>
+        les.type === "prive" || les.type === "groep"
+    )) {
         html += `
             <div class="kalender-dag-totaal">
                 <span>Dagomzet</span>
