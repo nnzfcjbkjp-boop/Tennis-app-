@@ -2866,12 +2866,20 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
 }
 
 
-/* FINANCIËN – ONNODIGE RUIMTE VERWIJDEREN */
+/* FINANCIËN – KAARTEN NETJES UITLIJNEN */
 
-#scherm-financien .dashboard-financieel {
+#scherm-financien > .card {
     margin-top: 0;
-    padding-top: 0;
-    border-top: none;
+}
+
+#scherm-financien > .card:first-child .dashboard-financieel {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+#scherm-financien .dashboard-financieel-header {
+    margin-bottom: 14px;
 }
 
 
