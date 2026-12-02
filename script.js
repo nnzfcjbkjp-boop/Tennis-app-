@@ -3218,6 +3218,32 @@ document.documentElement.scrollTop = 0;
 document.body.scrollTop = 0;
 }
 
+function openAdministratiebeheer() {
+
+    // Alle schermen verbergen
+    document.querySelectorAll(".app-scherm").forEach(element => {
+        element.classList.remove("actief");
+    });
+
+    // Nieuwe pagina tonen
+    document.getElementById("scherm-administratiebeheer")
+        .classList.add("actief");
+
+    // Instellingen actief houden in de onderste navigatie
+    document.querySelectorAll(".nav-item").forEach(element => {
+        element.classList.remove("actief");
+    });
+
+    document.querySelector(
+        '.nav-item[data-scherm="instellingen"]'
+    ).classList.add("actief");
+
+    // Bovenaan de pagina beginnen
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+}
+
 async function testSupabase() {
 
  const { data, error } =
