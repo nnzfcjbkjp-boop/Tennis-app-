@@ -2678,12 +2678,107 @@ rooster.forEach(moment => {
     weekdagen[dag][tijd] = 0;
 });
 
-// 2. Geregistreerde lessen per roostermoment tell
+// 2. Geregistreerde lessen per roostermoment tellen
+
+const dagNummers = [
+    "zondag",
+    "maandag",
+    "dinsdag",
+    "woensdag",
+    "donderdag",
+    "vrijdag",
+    "zaterdag"
+];
+
+// Alleen lessen uit het actieve seizoen meetellen
+const seizoenLessen = lessen.filter(les =>
+    Number(les.seizoen_id) === Number(actiefSeizoen?.id) &&
+    ["prive", "groep"].includes(les.type)
+);
+
+// Lessen per dag en tijdstip tellen
+seizoenLessen.forEach(les => {
+
+    if (!les.datum || !les.tijdstip) return;
+
+    const datum = new Date(les.datum + "T12:00:00");
+    const dag = dagNummers[datum.getDay()];
+    const tijd = les.tijdstip;
+
+    if (!weekdagen[dag]) return;
+
+    // Alleen momenten uit het vaste rooster tonen
+    if (Object.prototype.hasOwnProperty.call(weekdagen[dag], tijd)) {
+        weekdagen[dag][tijd]++;
+    }
+});
+
+// 3. Seizoensmonitor opbouwen
+let seizoenHtml = "";
+
+Object.entries(weekdagen).forEach(([dag, tijden]) => {
+
+    const aantalMomenten = Object.keys(tijden).length;
+
+    // Dagen zonder roostermoment overslaan
+    if (aantalMomenten === 0) return;
+
+    const totaalDag = Object.values(tijden)
+        .reduce((totaal, aantal) => totaal + aantal, 0);
+
+    seizoenHtml += `
+        <div
+            class="dag-header"
+            onclick="toggleSeizoensDag('${dag}')">
+
+            ${openSeizoensDagen[dag] ? "▼" : "▶"}
+
+            ${dag.charAt(0).toUpperCase() + dag.slice(1)}
+
+            (${totaalDag})
+        </div>
+    `;
+
+    if (!openSeizoensDagen[dag]) return;
+
+    Object.entries(tijden)
+        .sort(([tijdA], [tijdB]) => tijdA.localeCompare(tijdB))
+        .forEach(([tijd, aantal]) => {
+
+            const percentage = aantalWeken > 0
+                ? Math.min(100, (aantal / aantalWeken) * 100)
+                : 0;
+
+            seizoenHtml += `
+                <div class="regel">
+
+                    <span>${tijd}</span>
+
+                    <div class="voortgang">
+                        <div
+                            class="voortgang-balk"
+                            style="width: ${percentage}%">
+                        </div>
+                    </div>
+
+                    <strong>${aantal}/${aantalWeken}</strong>
+
+                </div>
+            `;
+        });
+});
+
+// Resultaat in de bestaande HTML plaatsen
+const monitor = document.getElementById("seizoensMonitor");
+
+if (monitor) {
+    monitor.innerHTML = seizoenHtml ||
+        "<p>Er zijn nog geen roostermomenten ingesteld.</p>";
+}
+
 updateSeizoensTotaal();
 
 tekenKalender();
-}
-
     
 // =========================
 // Helpers
