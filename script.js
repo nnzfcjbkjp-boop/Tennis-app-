@@ -135,6 +135,13 @@ await laadActiefSeizoenUitSupabase();
 await laadEerdereSeizoenen();
 
 updateDashboard();
+
+// Resetknop koppelen
+const resetKnop = document.getElementById("beheerResetKnop");
+
+if (resetKnop) {
+    resetKnop.addEventListener("click", resetAdministratie);
+}
 };
 
 // =========================
@@ -3408,6 +3415,45 @@ async function laadAdministratieOverzicht() {
 
     document.getElementById("beheerAantalActiviteiten").textContent =
         aantalActiviteiten;
+}
+
+async function resetAdministratie() {
+
+    const bevestiging = confirm(
+        "Weet je zeker dat je de volledige administratie wilt verwijderen? " +
+        "Dit verwijdert alle lessen, activiteiten, seizoenen en instellingen."
+    );
+
+    if (!bevestiging) return;
+
+    const extraBevestiging = prompt(
+        "Typ RESET om definitief door te gaan."
+    );
+
+    if (extraBevestiging !== "RESET") {
+        toonMelding("Reset geannuleerd.");
+        return;
+    }
+
+    const knop = document.getElementById("beheerResetKnop");
+    knop.disabled = true;
+
+    const { data, error } = await supabaseClient.rpc(
+        "reset_mijn_administratie"
+    );
+
+    if (error) {
+        console.error("Administratie resetten mislukt:", error);
+        toonMelding("Reset mislukt. Je gegevens zijn niet bewust verwijderd.");
+        knop.disabled = false;
+        return;
+    }
+
+    console.log("Administratie gereset:", data);
+
+    alert("Je administratie is succesvol gereset.");
+
+    window.location.reload();
 }
 
 async function testSupabase() {
