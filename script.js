@@ -4488,26 +4488,8 @@ async function logIn() {
     location.reload();
 }
 
-async function wachtwoordVergeten() {
-    const email = document.getElementById("loginEmail").value.trim();
-
-    if (!email) {
-        toonMelding("Vul eerst je e-mailadres in.");
-        return;
-    }
-
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-        redirectTo: "https://mijnlesadministratie.nl/reset-wachtwoord.html"
-    });
-
-    if (error) {
-        console.error("Wachtwoordherstel fout:", error);
-        toonMelding("Versturen mislukt. Controleer je e-mailadres.");
-        return;
-    }
-
-    toonMelding("Je ontvangt een e-mail met instructies om je wachtwoord te herstellen.");
-}
+melding.textContent =
+    "Als dit e-mailadres bij een account hoort, ontvang je een e-mail met instructies.";
 
 async function logUit() {
     const bevestigen = confirm(
