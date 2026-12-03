@@ -2910,25 +2910,61 @@ const dagNamen = {
 const aantalWeken =
     Number(actiefSeizoen?.seizoen_weken) || 0;
 
-// Het opgeslagen rooster bepaalt de vaste momenten
+
+// Het opgeslagen rooster blijft leidend voor de seizoensadministratie
 const opgeslagenRooster = Array.isArray(actiefSeizoen?.rooster)
     ? actiefSeizoen.rooster
     : [];
-
-opgeslagenRooster.forEach(moment => {
-
-    const dag = dagNamen[moment.dag] || moment.dag;
-
-    if (!weekdagen[dag] || !moment.tijdstip) return;
-
-    weekdagen[dag][moment.tijdstip] = 0;
-});
 
 // Alleen lessen uit het actieve seizoen
 const seizoenLessen = lessen.filter(les =>
     Number(les.seizoen_id) === Number(actiefSeizoen?.id) &&
     ["prive", "groep"].includes(les.type)
 );
+
+// Bepalen welke vaste momenten daadwerkelijk nog bestaan
+const actueleVasteMomenten = new Set();
+
+seizoenLessen.forEach(les => {
+
+    if (
+        les.vast_moment !== true ||
+        !les.datum ||
+        !les.tijdstip
+    ) return;
+
+    const datum = new Date(les.datum + "T12:00:00");
+
+    if (Number.isNaN(datum.getTime())) return;
+
+    const dagen = [
+        "zondag",
+        "maandag",
+        "dinsdag",
+        "woensdag",
+        "donderdag",
+        "vrijdag",
+        "zaterdag"
+    ];
+
+    const dag = dagen[datum.getDay()];
+
+    actueleVasteMomenten.add(`${dag}|${les.tijdstip}`);
+});
+
+// Alleen bestaande vaste momenten zichtbaar maken
+opgeslagenRooster.forEach(moment => {
+
+    const dag = dagNamen[moment.dag] || moment.dag;
+
+    if (!weekdagen[dag] || !moment.tijdstip) return;
+
+    const sleutel = `${dag}|${moment.tijdstip}`;
+
+    if (!actueleVasteMomenten.has(sleutel)) return;
+
+    weekdagen[dag][moment.tijdstip] = 0;
+});
 
 // Lessen bij het juiste roostermoment tellen
 seizoenLessen.forEach(les => {
