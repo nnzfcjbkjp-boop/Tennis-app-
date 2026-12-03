@@ -2525,6 +2525,39 @@ document.getElementById("dashboardLessen").innerText =
 document.getElementById("dashboardOmzetIncl").innerText =
     euro(maandOmzetIncl);
 
+// Seizoensdashboard
+
+const seizoenLessen = actiefSeizoen
+    ? lessen.filter(les =>
+        Number(les.seizoen_id) === Number(actiefSeizoen.id) &&
+        ["prive", "groep"].includes(les.type)
+    )
+    : [];
+
+const seizoenOmzetIncl = seizoenLessen.reduce(
+    (totaal, les) => totaal + (Number(les.tarief) || 0),
+    0
+);
+
+const seizoenBtwPercentage =
+    Number(actiefSeizoen?.btw_percentage) || 0;
+
+const seizoenOmzetExcl = seizoenBtwPercentage >= 0
+    ? seizoenOmzetIncl / (1 + seizoenBtwPercentage / 100)
+    : seizoenOmzetIncl;
+
+const seizoenBtw =
+    seizoenOmzetIncl - seizoenOmzetExcl;
+
+document.getElementById("seizoenOmzet").innerText =
+    euro(seizoenOmzetIncl);
+
+document.getElementById("seizoenBTW").innerText =
+    euro(seizoenBtw);
+
+document.getElementById("seizoenLessen").innerText =
+    seizoenLessen.length;
+
 document.getElementById("dashboardBtw").innerText =
     euro(maandBtw);
 
