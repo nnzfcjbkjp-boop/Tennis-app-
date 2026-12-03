@@ -3291,3 +3291,96 @@ textarea[id^="kalender-notitie-"] {
 #scherm-administratiebeheer .card {
     margin-bottom: 16px;
 }
+
+
+/* =================================
+   SEIZOENSBEHEER - HUIDIG SEIZOEN
+================================= */
+
+.huidig-seizoen-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.huidig-seizoen-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(168, 240, 68, 0.10);
+    color: var(--lime);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.seizoen-status-punt {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lime);
+}
+
+.huidig-seizoen-info h3 {
+    margin: 4px 0 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.huidig-seizoen-periode {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.seizoen-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.seizoen-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 13px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.seizoen-detail-item strong {
+    font-size: 22px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.seizoen-detail-item span {
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 380px) {
+    .seizoen-details {
+        gap: 6px;
+    }
+
+    .seizoen-detail-item {
+        padding: 11px 7px;
+    }
+
+    .seizoen-detail-item strong {
+        font-size: 19px;
+    }
+
+    .seizoen-detail-item span {
+        font-size: 10px;
+    }
+}
+
