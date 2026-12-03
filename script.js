@@ -3883,99 +3883,92 @@ async function laadEerdereSeizoenen() {
     const afgeslotenSeizoenen =
         (data || []).filter(s => s.status === "afgesloten");
 
-    function maakSeizoenKaart(seizoen) {
+function maakSeizoenKaart(seizoen) {
 
-        const datumWeergeven = datum => {
-            if (!datum) return "Onbekend";
+    const datumWeergeven = datum => {
+        if (!datum) return "Onbekend";
 
-            return new Date(datum + "T12:00:00")
-                .toLocaleDateString("nl-NL", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric"
-                });
-        };
+        return new Date(datum + "T12:00:00")
+            .toLocaleDateString("nl-NL", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+    };
 
-        const start = datumWeergeven(seizoen.startdatum);
-        const einde = datumWeergeven(seizoen.einddatum);
+    const start = datumWeergeven(seizoen.startdatum);
+    const einde = datumWeergeven(seizoen.einddatum);
 
-        const weken = Number(seizoen.seizoen_weken) || 0;
+    const weken = Number(seizoen.seizoen_weken) || 0;
 
-        const momenten = Array.isArray(seizoen.rooster)
-            ? seizoen.rooster.length
-            : 0;
+    const momenten = Array.isArray(seizoen.rooster)
+        ? seizoen.rooster.length
+        : 0;
 
-        const doel = weken * momenten;
+    const doel = weken * momenten;
 
-        const status = seizoen.status === "gepland"
-            ? "Gepland"
-            : "Afgesloten";
+    const status = seizoen.status === "gepland"
+        ? "Gepland"
+        : "Afgesloten";
 
-        return `
-            <div class="eerder-seizoen-item">
+    return `
+        <div class="eerder-seizoen-item">
 
-                <div class="eerder-seizoen-kop">
+            <div class="eerder-seizoen-kop">
 
-                    <div class="eerder-seizoen-icoon">
-                        <svg viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <rect x="3" y="7" width="18" height="14" rx="2"/>
-                            <path d="M7 3v8M17 3v8M3 12h18"/>
-                        </svg>
-                    </div>
-
-                    <div class="eerder-seizoen-naamblok">
-                        <h3>${seizoen.naam}</h3>
-                        <p>${start} – ${einde}</p>
-                    </div>
-
-                    <span class="eerder-seizoen-status">
-                        ${status}
-                    </span>
-
+                <div class="eerder-seizoen-icoon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="7" width="18" height="14" rx="2"/>
+                        <path d="M7 3v8M17 3v8M3 12h18"/>
+                    </svg>
                 </div>
 
-                <div class="eerder-seizoen-statistieken">
-
-                    <div class="eerder-seizoen-stat">
-                        <strong>${weken}</strong>
-                        <span>Lesweken</span>
-                    </div>
-
-                                    <div class="eerder-seizoen-statistieken">
-
-                    <div class="eerder-seizoen-stat">
-                        <strong>${weken}</strong>
-                        <span>Lesweken</span>
-                    </div>
-
-                    <div class="eerder-seizoen-stat">
-                        <strong>${momenten}</strong>
-                        <span>Roostermomenten</span>
-                    </div>
-
-                    <div class="eerder-seizoen-stat">
-                        <strong>${doel}</strong>
-                        <span>Doellessen</span>
-                    </div>
-
+                <div class="eerder-seizoen-naamblok">
+                    <h3>${seizoen.naam}</h3>
+                    <p>${start} – ${einde}</p>
                 </div>
 
-                ${seizoen.status === "gepland" ? `
-                    <button
-                        type="button"
-                        class="annuleer-seizoen-knop"
-                        onclick="annuleerGeplandSeizoen(${seizoen.id})">
-                        Seizoen annuleren
-                    </button>
-                ` : ""}
+                <span class="eerder-seizoen-status">
+                    ${status}
+                </span>
 
             </div>
-        `;
-    }
+
+            <div class="eerder-seizoen-statistieken">
+
+                <div class="eerder-seizoen-stat">
+                    <strong>${weken}</strong>
+                    <span>Lesweken</span>
+                </div>
+
+                <div class="eerder-seizoen-stat">
+                    <strong>${momenten}</strong>
+                    <span>Roostermomenten</span>
+                </div>
+
+                <div class="eerder-seizoen-stat">
+                    <strong>${doel}</strong>
+                    <span>Doellessen</span>
+                </div>
+
+            </div>
+
+            ${seizoen.status === "gepland" ? `
+                <button
+                    type="button"
+                    class="annuleer-seizoen-knop"
+                    onclick="annuleerGeplandSeizoen(${seizoen.id})">
+                    Seizoen annuleren
+                </button>
+            ` : ""}
+
+        </div>
+    `;
+}
 
     geplandeContainer.innerHTML = geplandeSeizoenen.length
         ? `<div class="eerdere-seizoenen-lijst">
