@@ -1028,15 +1028,35 @@ function updateSeizoensTotaal() {
         saturday: "zaterdag"
     };
 
-    // Het opgeslagen rooster blijft leidend
-    const vasteMomenten = new Set(
-        (Array.isArray(actiefSeizoen.rooster)
-            ? actiefSeizoen.rooster
-            : []
-        ).map(moment =>
-            `${dagNamen[moment.dag] || moment.dag}|${moment.tijdstip}`
-        )
-    );
+    // Alleen vaste lesmomenten die nog zichtbaar zijn
+const vasteMomenten = new Set();
+
+seizoenLessen.forEach(les => {
+
+    if (
+        les.vast_moment !== true ||
+        !les.datum ||
+        !les.tijdstip
+    ) return;
+
+    const datum = new Date(les.datum + "T12:00:00");
+
+    if (Number.isNaN(datum.getTime())) return;
+
+    const dagen = [
+        "zondag",
+        "maandag",
+        "dinsdag",
+        "woensdag",
+        "donderdag",
+        "vrijdag",
+        "zaterdag"
+    ];
+
+    const dag = dagen[datum.getDay()];
+
+    vasteMomenten.add(`${dag}|${les.tijdstip}`);
+});
 
     const aantalRoostermomenten = vasteMomenten.size;
 
