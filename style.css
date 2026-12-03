@@ -3926,4 +3926,163 @@ textarea[id^="kalender-notitie-"] {
 }
 
 
+/* =========================================
+   FINANCIËN – NIEUWE VORMGEVING
+========================================= */
+
+#scherm-financien > .card {
+    margin-bottom: 16px;
+}
+
+#scherm-financien .finance-header-card {
+    padding: 20px;
+    background:
+        linear-gradient(145deg, #1d2b50, #19264A);
+}
+
+#scherm-financien .finance-subtitle {
+    margin: 10px 0 16px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#scherm-financien .finance-section {
+    padding: 19px;
+}
+
+#scherm-financien .finance-section-heading {
+    margin-bottom: 16px;
+}
+
+#scherm-financien .finance-section-heading h2 {
+    margin: 3px 0 0;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#scherm-financien .finance-eyebrow {
+    color: var(--lime);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+#scherm-financien .finance-description {
+    margin: 9px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#scherm-financien .dashboard-financieel-grid,
+#scherm-financien .omzet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#scherm-financien .dashboard-financieel-stat,
+#scherm-financien .omzet-stat {
+    min-width: 0;
+    min-height: 88px;
+    padding: 14px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 19px;
+    background: linear-gradient(145deg, #293B68, #22335B);
+    box-shadow: 0 4px 12px rgba(0,0,0,.10);
+}
+
+#scherm-financien .dashboard-financieel-label,
+#scherm-financien .omzet-label {
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+#scherm-financien .dashboard-financieel-bedrag,
+#scherm-financien .omzet-waarde {
+    color: var(--lime);
+    font-size: clamp(18px, 4.5vw, 25px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+#scherm-financien .dashboard-btw-stat {
+    grid-column: 1 / -1;
+    min-height: 72px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#scherm-financien .finance-season-selector {
+    margin-bottom: 14px;
+}
+
+#scherm-financien .finance-season-selector label {
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#scherm-financien .finance-season-selector select {
+    width: 100%;
+    height: 46px;
+    border-radius: 13px;
+    background: #24335F;
+    color: white;
+}
+
+#scherm-financien .finance-season-grid .omzet-stat:last-child {
+    grid-column: 1 / -1;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#scherm-financien .finance-season-grid .omzet-stat:last-child .omzet-label {
+    margin: 0;
+}
+
+#scherm-financien .finance-season-grid .omzet-stat:last-child .omzet-waarde {
+    font-size: 23px;
+}
+
+#scherm-financien .finance-highlight-stat {
+    border-color: rgba(168,240,68,.22) !important;
+    background: linear-gradient(145deg, #30436c, #24365d) !important;
+}
+
+@media screen and (max-width: 600px) {
+    #scherm-financien .finance-section {
+        padding: 16px;
+    }
+
+    #scherm-financien .dashboard-financieel-grid,
+    #scherm-financien .omzet-grid {
+        gap: 9px;
+    }
+
+    #scherm-financien .dashboard-financieel-stat,
+    #scherm-financien .omzet-stat {
+        padding: 13px 11px;
+        min-height: 82px;
+    }
+
+    #scherm-financien .dashboard-financieel-bedrag,
+    #scherm-financien .omzet-waarde {
+        font-size: clamp(17px, 4.5vw, 23px);
+    }
+}
+
+
+
 
