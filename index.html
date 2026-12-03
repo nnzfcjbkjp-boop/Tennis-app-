@@ -753,32 +753,81 @@
 
 </div> <!-- Einde scherm-instellingen -->
 
- <!-- SCHERM: ADMINISTRATIEBEHEER -->
+
+<!-- SCHERM: ADMINISTRATIEBEHEER -->
 <div id="scherm-administratiebeheer" class="app-scherm">
 
-    <div class="beheer-pagina-header">
+    <div class="beheer-overzicht-header">
+        <h1>Administratiebeheer</h1>
+        <p>OVERZICHT ADMINISTRATIE</p>
+    </div>
 
-        <button
-            type="button"
-            class="beheer-terug-knop"
-            onclick="navigeerNaar('instellingen')">
-            ‹
-        </button>
+    <!-- TOTAALOVERZICHT -->
+    <div class="beheer-stat-grid">
 
-        <div>
-            <h1>Administratiebeheer</h1>
-            <p>Beheer je administratie en seizoenen</p>
+        <div class="beheer-stat-kaart">
+            <strong id="beheerTotaalLessen">—</strong>
+            <span>Totaal lessen</span>
+        </div>
+
+        <div class="beheer-stat-kaart">
+            <strong id="beheerTotaalSeizoenen">—</strong>
+            <span>Seizoenen</span>
         </div>
 
     </div>
 
-    <div class="card">
-        <h2>Seizoenen</h2>
-        <p>Hier komt het beheer van je seizoenen.</p>
+    <!-- OPGESLAGEN GEGEVENS -->
+    <div class="card beheer-opgeslagen-card">
+
+        <h2>Opgeslagen gegevens</h2>
+
+        <p class="beheer-uitleg">
+            Overzicht van je lessen, seizoenen en activiteiten.
+        </p>
+
+        <div class="beheer-gegevens-lijst">
+
+            <div>
+                <span>Lessen</span>
+                <strong id="beheerAantalLessen">—</strong>
+            </div>
+
+            <div>
+                <span>Seizoenen</span>
+                <strong id="beheerAantalSeizoenen">—</strong>
+            </div>
+
+            <div>
+                <span>Activiteiten</span>
+                <strong id="beheerAantalActiviteiten">—</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NIEUWE ADMINISTRATIE -->
+    <div class="card beheer-reset-card">
+
+        <h2>Nieuwe administratie starten</h2>
+
+        <p>
+            Begin opnieuw met een lege administratie,
+            met behoud van je account.
+        </p>
+
+        <button
+            type="button"
+            class="beheer-reset-knop"
+            id="beheerResetKnop">
+            Administratie opnieuw starten
+        </button>
+
     </div>
 
 </div>
-        
+    
 <!-- ONDERSTE NAVIGATIE -->
 <nav class="bottom-nav">
 
