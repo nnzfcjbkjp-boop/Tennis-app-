@@ -129,7 +129,18 @@ window.onload = async function () {
 
     updateTariefPreview();
     updateBlokType();
+    
+// Controleren of een gepland seizoen geactiveerd moet worden
+const { data: overgangData, error: overgangError } =
+    await supabaseClient.rpc("activeer_gepland_seizoen");
 
+if (overgangError) {
+    console.error("Seizoensovergang mislukt:", overgangError);
+    toonMelding("Seizoenscontrole mislukt. Vernieuw de app.");
+    return;
+}
+
+console.log("Seizoenscontrole:", overgangData);
 await laadLessenUitSupabase();
 await laadActiviteitenUitSupabase();
 await laadInstellingenUitSupabase();
