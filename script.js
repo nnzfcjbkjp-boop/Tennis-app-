@@ -4489,7 +4489,7 @@ async function logIn() {
 }
 
 async function wachtwoordVergeten() {
-    const email = $("loginEmail")?.value?.trim();
+    const email = document.getElementById("loginEmail").value.trim();
 
     if (!email) {
         toonMelding("Vul eerst je e-mailadres in.");
