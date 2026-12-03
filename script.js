@@ -3407,6 +3407,7 @@ async function laadActiefSeizoenUitSupabase() {
     document.getElementById("seizoenWeken").value = seizoenWeken;
 
 updateTariefPreview();
+toonHuidigSeizoen();
 }
 
 function toonHuidigSeizoen() {
