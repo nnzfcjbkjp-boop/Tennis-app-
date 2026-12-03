@@ -4436,31 +4436,6 @@ async function registreerAccount() {
         "Account aangemaakt! Controleer je e-mail om je account te bevestigen.";
 }
 
-async function logIn() {
-    const email = document.getElementById("loginEmail").value.trim();
-    const wachtwoord = document.getElementById("loginWachtwoord").value;
-    const melding = document.getElementById("authMelding");
-
-    if (!email || !wachtwoord) {
-        melding.textContent = "Vul je e-mailadres en wachtwoord in.";
-        return;
-    }
-
-    melding.textContent = "Bezig met inloggen...";
-
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: wachtwoord
-    });
-
-    if (error) {
-        melding.textContent = error.message;
-        return;
-    }
-
-    melding.textContent = "Inloggen gelukt. Even laden...";
-    location.reload();
-}
 
 async function logIn() {
     const email = document.getElementById("loginEmail").value.trim();
@@ -4474,7 +4449,7 @@ async function logIn() {
 
     melding.textContent = "Bezig met inloggen...";
 
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
+    const { error } = await supabaseClient.auth.signInWithPassword({
         email: email,
         password: wachtwoord
     });
@@ -4488,25 +4463,29 @@ async function logIn() {
     location.reload();
 }
 
-melding.textContent =
-    "Als dit e-mailadres bij een account hoort, ontvang je een e-mail met instructies.";
+async function wachtwoordVergeten() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const melding = document.getElementById("authMelding");
 
-async function logUit() {
-    const bevestigen = confirm(
-        "Weet je zeker dat je wilt uitloggen?"
-    );
-
-    if (!bevestigen) return;
-
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-        console.error("Uitloggen mislukt:", error);
-        alert("Uitloggen is niet gelukt. Probeer het opnieuw.");
+    if (!email) {
+        melding.textContent = "Vul eerst je e-mailadres in.";
         return;
     }
 
-    location.reload();
+    melding.textContent = "Herstellink wordt verstuurd...";
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://mijnlesadministratie.nl/reset-wachtwoord.html"
+    });
+
+    if (error) {
+        console.error("Wachtwoordherstel fout:", error);
+        melding.textContent = "Versturen mislukt. Probeer het opnieuw.";
+        return;
+    }
+
+    melding.textContent =
+        "Er is een e-mail verstuurd. Controleer ook je spamfolder.";
 }
 
 async function logUit() {
