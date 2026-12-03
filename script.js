@@ -4151,142 +4151,79 @@ async function voegLesToeAanSupabase(les) {
         return null;
     }
 
-    if (!actiefSeizoen?.id) {
-        console.error("Geen actief seizoen beschikbaar.");
-        toonMelding("Geen actief seizoen gevonden.");
+    if (!les.datum) {
+        toonMelding("Geen geldige lesdatum.");
+        return null;
+    }
+
+    // Actieve en geplande seizoenen ophalen
+    const { data: seizoenen, error: seizoenError } =
+        await supabaseClient
+            .from("Seizoenen")
+            .select("id, startdatum, einddatum, status, btw_percentage")
+            .eq("user_id", user.id)
+            .in("status", ["actief", "gepland"]);
+
+    if (seizoenError) {
+        console.error("Seizoenen ophalen mislukt:", seizoenError);
+        toonMelding("Seizoen controleren mislukt.");
+        return null;
+    }
+
+    // Seizoen zoeken dat bij de lesdatum hoort
+    const passendeSeizoenen = (seizoenen || [])
+        .filter(seizoen =>
+            seizoen.startdatum <= les.datum &&
+            (!seizoen.einddatum || seizoen.einddatum >= les.datum)
+        )
+        .sort((a, b) =>
+            b.startdatum.localeCompare(a.startdatum)
+        );
+
+    // Bij overlappende periodes krijgt het seizoen met
+    // de meest recente startdatum voorrang.
+    const gekozenSeizoen =
+        passendeSeizoenen[0] || actiefSeizoen;
+
+    if (!gekozenSeizoen?.id) {
+        console.error("Geen passend seizoen gevonden voor:", les.datum);
+        toonMelding("Geen passend seizoen gevonden voor deze datum.");
         return null;
     }
 
     const { data, error } = await supabaseClient
         .from("Lessen")
         .insert([{
-    ...les,
-    user_id: user.id,
-    seizoen_id: actiefSeizoen.id,
-    btw_percentage: actiefSeizoen.btw_percentage
-}])
+            ...les,
+            user_id: user.id,
+            seizoen_id: gekozenSeizoen.id,
+            btw_percentage: gekozenSeizoen.btw_percentage
+        }])
         .select()
         .single();
 
-   if (error) {
-    console.error("Supabase fout:", error);
-    toonMelding("Opslaan mislukt");
-    return null;
-}
-
-// Rooster bijwerken als dit een vast lesmoment is
-if (
-    les.vast_moment === true &&
-    ["prive", "groep"].includes(les.type)
-) {
-    const roosterOpgeslagen =
-        await slaRoosterSeizoenOp(actiefSeizoen.id);
-
-    if (!roosterOpgeslagen) {
-        toonMelding(
-            "Les opgeslagen, maar het rooster bijwerken is mislukt."
-        );
-    }
-}
-
-return data;
-}
-
-async function verwijderLesUitSupabase(id) {
-
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
-
-    if (userError || !user) {
-        console.error("Gebruiker niet ingelogd:", userError);
-        return false;
-    }
-
-    // Eerst ophalen bij welk seizoen deze les hoort
-    const { data: les, error: ophalenError } =
-        await supabaseClient
-            .from("Lessen")
-            .select("seizoen_id")
-            .eq("id", id)
-            .eq("user_id", user.id)
-            .maybeSingle();
-
-    if (ophalenError || !les) {
-        console.error("Les ophalen voor verwijderen mislukt:", ophalenError);
-        return false;
-    }
-
-    // Les verwijderen
-    const { error } = await supabaseClient
-        .from("Lessen")
-        .delete()
-        .eq("id", id)
-        .eq("user_id", user.id);
-
     if (error) {
-        console.error("Les verwijderen mislukt:", error);
-        return false;
+        console.error("Supabase fout:", error);
+        toonMelding("Opslaan mislukt");
+        return null;
     }
 
-    // Rooster van het betreffende seizoen opnieuw opbouwen
-    if (les.seizoen_id) {
-
+    // Rooster bijwerken van het seizoen waaraan de les gekoppeld is
+    if (
+        les.vast_moment === true &&
+        ["prive", "groep"].includes(les.type)
+    ) {
         const roosterOpgeslagen =
-            await slaRoosterSeizoenOp(les.seizoen_id);
+            await slaRoosterSeizoenOp(gekozenSeizoen.id);
 
         if (!roosterOpgeslagen) {
-            console.error(
-                "Les verwijderd, maar rooster bijwerken is mislukt."
+            toonMelding(
+                "Les opgeslagen, maar het rooster bijwerken is mislukt."
             );
         }
     }
 
-    return true;
-}
-
-async function updateLesInSupabase(les) {
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
-
-    if (userError || !user) {
-        console.error("Gebruiker niet ingelogd:", userError);
-        return false;
-    }
-
-    const { error } = await supabaseClient
-        .from("Lessen")
-        .update({
-    datum: les.datum,
-    tijdstip: les.tijdstip,
-    type: les.type,
-    tarief: les.tarief,
-    notitie: les.notitie || "",
-    ...(les.vast_moment !== undefined
-        ? { vast_moment: les.vast_moment }
-        : {})
-})
-        .eq("id", les.id)
-        .eq("user_id", user.id);
-
-    if (error) {
-        console.error("Les bijwerken mislukt:", error);
-        return false;
-    }
-
-    // Rooster opnieuw opbouwen voor het seizoen van deze les
-if (les.seizoen_id) {
-
-    const roosterOpgeslagen =
-        await slaRoosterSeizoenOp(les.seizoen_id);
-
-    if (!roosterOpgeslagen) {
-        console.error(
-            "Les bijgewerkt, maar het seizoensrooster kon niet worden bijgewerkt."
-        );
-    }
-}
-
-    return true;
+    return data;
 }
 
 async function laadActiviteitenUitSupabase() {
