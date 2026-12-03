@@ -702,15 +702,44 @@ popup.classList.add("open");
 }
 
 async function slaSeizoenWekenOp() {
-    const nieuwAantal = Number(
-        document.getElementById("seizoenWeken").value
-    );
 
-    if (!Number.isInteger(nieuwAantal) || nieuwAantal < 0) {
-        toonMelding("Vul een geldig aantal lesweken in");
-        document.getElementById("seizoenWeken").value = seizoenWeken;
+    const invoer = document.getElementById("seizoenWeken");
+    const nieuwAantal = Number(invoer.value);
+
+    if (!Number.isInteger(nieuwAantal) || nieuwAantal < 1) {
+        toonMelding("Vul een geldig aantal lesweken in.");
+        invoer.value = actiefSeizoen?.seizoen_weken || seizoenWeken;
         return;
     }
+
+    if (!actiefSeizoen) {
+        toonMelding("Er is geen actief seizoen om aan te passen.");
+        invoer.value = seizoenWeken;
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("Seizoenen")
+        .update({
+            seizoen_weken: nieuwAantal
+        })
+        .eq("id", actiefSeizoen.id);
+
+    if (error) {
+        console.error("Seizoenweken opslaan mislukt:", error);
+        toonMelding("Opslaan van lesweken mislukt.");
+        invoer.value = actiefSeizoen.seizoen_weken;
+        return;
+    }
+
+    actiefSeizoen.seizoen_weken = nieuwAantal;
+    seizoenWeken = nieuwAantal;
+
+    toonHuidigSeizoen();
+    updateDashboard();
+
+    toonMelding("Aantal lesweken opgeslagen.");
+}
 
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
