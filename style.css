@@ -4083,6 +4083,40 @@ textarea[id^="kalender-notitie-"] {
     }
 }
 
+/* FINANCIËN – KOP EN BEDRAGEN VERBERGEN */
+
+#scherm-financien .finance-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#scherm-financien .finance-header-top .seizoen-kop {
+    margin: 0 !important;
+}
+
+#scherm-financien .financieel-blur-knop {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    margin-left: auto;
+    border: 1px solid rgba(168, 240, 68, .35);
+    border-radius: 12px;
+    background: #26365F;
+    color: var(--lime);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#scherm-financien.bedragen-verbergen
+.dashboard-financieel-bedrag,
+#scherm-financien.bedragen-verbergen
+.omzet-waarde {
+    filter: blur(8px);
+    user-select: none;
+}
+
 
 
 
