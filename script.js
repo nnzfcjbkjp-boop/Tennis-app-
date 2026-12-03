@@ -3377,12 +3377,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // Financiële bedragen verbergen of tonen
 
-function toggleFinancieelBlur() {
+function pasFinancieelBlurToe() {
 
-    const financieel = document.querySelector(".dashboard-financieel");
+    const financieel = document.getElementById("scherm-financien");
     const knop = document.getElementById("toggleFinancieelBlur");
 
-    const verborgen = financieel.classList.toggle("bedragen-verbergen");
+    if (!financieel || !knop) return;
+
+    const verborgen =
+        localStorage.getItem("financieelBedragenVerborgen") === "true";
+
+    financieel.classList.toggle("bedragen-verbergen", verborgen);
 
     knop.textContent = verborgen ? "◎" : "◉";
 
@@ -3392,6 +3397,32 @@ function toggleFinancieelBlur() {
     );
 }
 
+
+function toggleFinancieelBlur() {
+
+    const financieel = document.getElementById("scherm-financien");
+    const knop = document.getElementById("toggleFinancieelBlur");
+
+    if (!financieel || !knop) return;
+
+    const verborgen = financieel.classList.toggle("bedragen-verbergen");
+
+    localStorage.setItem(
+        "financieelBedragenVerborgen",
+        verborgen ? "true" : "false"
+    );
+
+    knop.textContent = verborgen ? "◎" : "◉";
+
+    knop.setAttribute(
+        "aria-label",
+        verborgen ? "Bedragen tonen" : "Bedragen verbergen"
+    );
+}
+
+
+// Laatste voorkeur direct herstellen bij het laden
+pasFinancieelBlurToe();
 
 function bewerkAppNaam() {
     // Voorkom dat er meerdere vensters tegelijk verschijnen
