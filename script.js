@@ -4,7 +4,7 @@ const isBeginschermApp =
 
 if (isBeginschermApp) {
     document.documentElement.classList.add('standalone-mode');
-}
+} 
 
 const SUPABASE_URL =
 "https://oneuwiyyzhwuckgcviia.supabase.co";
