@@ -4900,11 +4900,12 @@ async function annuleerGeplandSeizoen(seizoenId) {
         console.error("Seizoen annuleren mislukt:", error);
 
         if (error.message.includes("gekoppelde lessen")) {
-            toonMelding("Annuleren niet mogelijk: er zijn lessen gekoppeld.");
-        } else {
-            toonMelding("Seizoen annuleren mislukt.");
-        }
-
+    toonMelding(
+        "Dit seizoen kan niet worden geannuleerd omdat er nog lessen aan gekoppeld zijn."
+    );
+} else {
+    toonMelding("Seizoen annuleren mislukt.");
+}
         return;
     }
 
