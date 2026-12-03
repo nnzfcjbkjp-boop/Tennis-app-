@@ -1704,7 +1704,6 @@ async function slaInstellingenOp() {
         prive_tarief: priveTarief,
         groep_tarief: groepTarief,
         btw_percentage: btwPercentage,
-        seizoen_weken: seizoenWeken,
         app_naam: appNaam
     }, {
         onConflict: "user_id"
