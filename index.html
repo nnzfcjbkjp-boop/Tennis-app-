@@ -269,80 +269,105 @@
 
 </div> <!-- Einde scherm-dashboard -->
 
+
 <!-- SCHERM: FINANCIËN -->
 <div id="scherm-financien" class="app-scherm">
 
-    <!-- FINANCIEEL DEZE MAAND -->
-    
-    <div class="card">
+    <!-- PAGINAKOP -->
+    <div class="card finance-header-card">
         <div class="seizoen-kop">
-    <div class="seizoen-icoon">
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="6" width="18" height="14" rx="2"/>
-            <path d="M3 11h18"/>
-            <path d="M7 16h4"/>
-        </svg>
+            <div class="seizoen-icoon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="6" width="18" height="14" rx="2"/>
+                    <path d="M3 11h18"/>
+                    <path d="M7 16h4"/>
+                </svg>
+            </div>
+            <h2>Financiën</h2>
+        </div>
+
+        <p class="finance-subtitle">
+            Inzicht in je omzet, btw en financiële prestaties.
+        </p>
+
+        <button
+            type="button"
+            id="toggleFinancieelBlur"
+            class="financieel-blur-knop"
+            onclick="toggleFinancieelBlur()"
+            aria-label="Bedragen verbergen">
+            ◉
+        </button>
     </div>
-    <h2>Financiën</h2>
-</div>
 
-        <div class="dashboard-financieel">
 
-            <div class="dashboard-financieel-kop dashboard-financieel-header">
-                <span>Financieel deze maand</span>
+    <!-- DEZE MAAND -->
+    <div class="card finance-section">
 
-                <button
-                    type="button"
-                    id="toggleFinancieelBlur"
-                    class="financieel-blur-knop"
-                    onclick="toggleFinancieelBlur()"
-                    aria-label="Bedragen verbergen">
-                    ◉
-                </button>
+        <div class="finance-section-heading">
+            <div>
+                <span class="finance-eyebrow">MAANDELIJKS OVERZICHT</span>
+                <h2>Financieel deze maand</h2>
+            </div>
+        </div>
+
+        <div class="dashboard-financieel-grid">
+
+            <div class="dashboard-financieel-stat finance-main-stat">
+                <div class="dashboard-financieel-label">
+                    Omzet inclusief btw
+                </div>
+                <div class="dashboard-financieel-bedrag"
+                     id="dashboardOmzetIncl">€ 0,00</div>
             </div>
 
-            <div class="dashboard-financieel-grid">
-
-                <div class="dashboard-financieel-stat">
-                    <div class="dashboard-financieel-label">
-                        Omzet inclusief btw
-                    </div>
-                    <div class="dashboard-financieel-bedrag"
-                         id="dashboardOmzetIncl">€ 0,00</div>
+            <div class="dashboard-financieel-stat">
+                <div class="dashboard-financieel-label">
+                    Omzet exclusief btw
                 </div>
-
-                <div class="dashboard-financieel-stat">
-                    <div class="dashboard-financieel-label">
-                        Omzet exclusief btw
-                    </div>
-                    <div class="dashboard-financieel-bedrag"
-                         id="dashboardOmzetExcl">€ 0,00</div>
-                </div>
-
-                <div class="dashboard-financieel-stat dashboard-btw-stat">
-                    <div class="dashboard-financieel-label">
-                        Af te dragen btw
-                    </div>
-                    <div class="dashboard-financieel-bedrag"
-                         id="dashboardBtw">€ 0,00</div>
-                </div>
-
+                <div class="dashboard-financieel-bedrag"
+                     id="dashboardOmzetExcl">€ 0,00</div>
             </div>
+
+            <div class="dashboard-financieel-stat dashboard-btw-stat">
+                <div class="dashboard-financieel-label">
+                    Af te dragen btw
+                </div>
+                <div class="dashboard-financieel-bedrag"
+                     id="dashboardBtw">€ 0,00</div>
+            </div>
+
         </div>
     </div>
 
-        <!-- SEIZOENSDASHBOARD -->
-    <div class="card">
 
-        <h2 class="omzet-dashboard-titel">
-            Seizoensdashboard
-        </h2>
+    <!-- SEIZOENSOVERZICHT -->
+    <div class="card finance-section">
 
-        <div class="omzet-grid">
+        <div class="finance-section-heading">
+            <div>
+                <span class="finance-eyebrow">SEIZOEN</span>
+                <h2>Seizoensoverzicht</h2>
+                <p class="finance-description">
+                    De financiële resultaten van een gekozen seizoen.
+                </p>
+            </div>
+        </div>
 
-            <div class="omzet-stat">
+        <div class="finance-season-selector">
+            <label for="financieelSeizoenKeuze">
+                Geselecteerd seizoen
+            </label>
+            <select id="financieelSeizoenKeuze">
+                <option value="actief">Huidig seizoen</option>
+            </select>
+        </div>
+
+        <div class="omzet-grid finance-season-grid">
+
+            <div class="omzet-stat finance-highlight-stat">
                 <div class="omzet-label">Omzet dit seizoen</div>
                 <div id="seizoenOmzet" class="omzet-waarde">€ 0,00</div>
             </div>
@@ -360,18 +385,19 @@
         </div>
     </div>
 
-    <!-- OMZETDASHBOARD -->
-    <div class="card">
 
-        <h2 class="omzet-dashboard-titel">
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18"/>
-                <path d="m7 14 4-4 4 4 6-7"/>
-            </svg>
-            Omzetdashboard
-        </h2>
+    <!-- TOTAALOVERZICHT -->
+    <div class="card finance-section">
+
+        <div class="finance-section-heading">
+            <div>
+                <span class="finance-eyebrow">ALLE SEIZOENEN</span>
+                <h2>Totaaloverzicht</h2>
+                <p class="finance-description">
+                    De totale financiële resultaten van je administratie.
+                </p>
+            </div>
+        </div>
 
         <div class="omzet-grid">
 
@@ -380,7 +406,7 @@
                 <div id="kaartIncl" class="omzet-waarde">€ 0,00</div>
             </div>
 
-            <div class="omzet-stat">
+            <div class="omzet-stat finance-highlight-stat">
                 <div class="omzet-label">Totale omzet</div>
                 <div id="kaartTotaalOmzet" class="omzet-waarde">€ 0,00</div>
             </div>
@@ -398,7 +424,9 @@
         </div>
     </div>
 
-</div> <!-- Einde scherm-financien -->
+</div>
+<!-- Einde scherm-financien -->
+
 
 
 <div id="beheerContainer">
