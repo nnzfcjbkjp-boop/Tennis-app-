@@ -3613,9 +3613,11 @@ function toonHuidigSeizoen() {
     const startDatum = new Date(actiefSeizoen.startdatum)
         .toLocaleDateString("nl-NL");
 
-    const eindDatum = new Date(actiefSeizoen.einddatum)
-        .toLocaleDateString("nl-NL");
-
+    const eindDatum = actiefSeizoen.einddatum
+    ? new Date(actiefSeizoen.einddatum + "T12:00:00")
+        .toLocaleDateString("nl-NL")
+    : "Geen einddatum";
+    
     const aantalWeken = Number(actiefSeizoen.seizoen_weken) || 0;
     const aantalMomenten = Array.isArray(actiefSeizoen.rooster)
         ? actiefSeizoen.rooster.length
