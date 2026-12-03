@@ -134,6 +134,13 @@ await laadInstellingenUitSupabase();
 await laadActiefSeizoenUitSupabase();
 await laadEerdereSeizoenen();
 
+// Controleren of er een actief seizoen bestaat
+const onboarding = document.getElementById("seizoenOnboarding");
+
+if (onboarding) {
+    onboarding.style.display = actiefSeizoen ? "none" : "block";
+}
+
 updateDashboard();
 
 // Resetknop koppelen
@@ -924,11 +931,18 @@ async function slaNieuwSeizoenOp() {
         document.getElementById("nieuwSeizoenOverlay")?.remove();
 
         await laadActiefSeizoenUitSupabase();
-        await laadEerdereSeizoenen();
+await laadEerdereSeizoenen();
 
-        updateDashboard();
+// Welkomstmelding verbergen na het aanmaken van een seizoen
+const onboarding = document.getElementById("seizoenOnboarding");
 
-        toonMelding("Nieuw seizoen succesvol gestart!");
+if (onboarding) {
+    onboarding.style.display = "none";
+}
+
+updateDashboard();
+
+toonMelding("Nieuw seizoen succesvol gestart!");
 
         console.log("Nieuw seizoen opgeslagen:", data);
 
