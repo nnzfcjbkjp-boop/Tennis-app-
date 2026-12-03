@@ -2467,14 +2467,6 @@ function updateDashboard() {
 
     });
 
-    const omzetExcl =
-        omzetIncl /
-        (1 + btwPercentage / 100);
-
-    const btw =
-        omzetIncl - omzetExcl;
-
-
 let vandaagHtml = "";
 
 [...lessenVandaag]
