@@ -2536,7 +2536,7 @@ if (lessenLijst) {
 
     });
 
-   // Btw totaal berekenen met het btw-percentage per seizoen
+  // Totale btw berekenen op basis van het percentage per les
 
 let totaalBTW = 0;
 
@@ -2546,13 +2546,9 @@ lessen.forEach(les => {
 
     const tarief = Number(les.tarief) || 0;
 
-    const seizoen = alleSeizoenen.find(
-        s => Number(s.id) === Number(les.seizoen_id)
+    const percentage = Number(
+        les.btw_percentage ?? btwPercentage
     );
-
-    const percentage = seizoen
-        ? Number(seizoen.btw_percentage) || 0
-        : btwPercentage;
 
     const omzetExcl = tarief / (1 + percentage / 100);
 
@@ -2560,7 +2556,6 @@ lessen.forEach(les => {
 });
 
 const totaalOmzetExcl = totaalOmzet - totaalBTW;
-
     // Dashboard cijfers
 
     document.getElementById("priveAantal").innerText =
@@ -4113,10 +4108,11 @@ async function voegLesToeAanSupabase(les) {
     const { data, error } = await supabaseClient
         .from("Lessen")
         .insert([{
-            ...les,
-            user_id: user.id,
-            seizoen_id: actiefSeizoen.id
-        }])
+    ...les,
+    user_id: user.id,
+    seizoen_id: actiefSeizoen.id,
+    btw_percentage: actiefSeizoen.btw_percentage
+}])
         .select()
         .single();
 
