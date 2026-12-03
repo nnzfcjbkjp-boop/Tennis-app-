@@ -996,33 +996,25 @@ function updateSeizoensTotaal() {
         ["prive", "groep"].includes(les.type)
     );
 
-    // Alleen vaste lesmomenten bepalen het seizoendoel
-    const dagNummers = [
-        "zondag",
-        "maandag",
-        "dinsdag",
-        "woensdag",
-        "donderdag",
-        "vrijdag",
-        "zaterdag"
-    ];
+    const dagNamen = {
+        sunday: "zondag",
+        monday: "maandag",
+        tuesday: "dinsdag",
+        wednesday: "woensdag",
+        thursday: "donderdag",
+        friday: "vrijdag",
+        saturday: "zaterdag"
+    };
 
-    const vasteMomenten = new Set();
-
-    seizoenLessen.forEach(les => {
-
-       if (
-    !les.datum ||
-    !les.tijdstip
-) {
-    return;
-}
-
-        const datum = new Date(les.datum + "T12:00:00");
-        const dag = dagNummers[datum.getDay()];
-
-        vasteMomenten.add(`${dag}|${les.tijdstip}`);
-    });
+    // Het opgeslagen rooster blijft leidend
+    const vasteMomenten = new Set(
+        (Array.isArray(actiefSeizoen.rooster)
+            ? actiefSeizoen.rooster
+            : []
+        ).map(moment =>
+            `${dagNamen[moment.dag] || moment.dag}|${moment.tijdstip}`
+        )
+    );
 
     const aantalRoostermomenten = vasteMomenten.size;
 
@@ -1032,19 +1024,27 @@ function updateSeizoensTotaal() {
     const seizoenDoel =
         aantalRoostermomenten * aantalWeken;
 
-    // Alle normale lessen tellen mee in de voortgang
     const totaal = seizoenLessen.filter(les => {
 
-    if (!les.datum || !les.tijdstip) {
-        return false;
-    }
+        if (!les.datum || !les.tijdstip) return false;
 
-    const datum = new Date(les.datum + "T12:00:00");
-    const dag = dagNummers[datum.getDay()];
+        const datum = new Date(les.datum + "T12:00:00");
 
-    return vasteMomenten.has(`${dag}|${les.tijdstip}`);
+        const dagen = [
+            "zondag",
+            "maandag",
+            "dinsdag",
+            "woensdag",
+            "donderdag",
+            "vrijdag",
+            "zaterdag"
+        ];
 
-}).length;
+        const dag = dagen[datum.getDay()];
+
+        return vasteMomenten.has(`${dag}|${les.tijdstip}`);
+
+    }).length;
 
     const percentage = seizoenDoel > 0
         ? Math.round((totaal / seizoenDoel) * 100)
@@ -2733,7 +2733,8 @@ document.getElementById("alleLessenToggle").textContent =
     alleLessenOpen ? "▲" : "▼";
 
     
-// Seizoensmonitor op basis van het actieve seizoensrooster
+
+// Seizoensmonitor op basis van het opgeslagen seizoensrooster
 
 const weekdagen = {
     maandag: {},
@@ -2746,29 +2747,31 @@ const weekdagen = {
 };
 
 const dagNamen = {
+    sunday: "zondag",
     monday: "maandag",
     tuesday: "dinsdag",
     wednesday: "woensdag",
     thursday: "donderdag",
     friday: "vrijdag",
-    saturday: "zaterdag",
-    sunday: "zondag"
+    saturday: "zaterdag"
 };
 
 const aantalWeken =
     Number(actiefSeizoen?.seizoen_weken) || 0;
 
-// 1. Alleen vaste lesmomenten bepalen het rooster
+// Het opgeslagen rooster bepaalt de vaste momenten
+const opgeslagenRooster = Array.isArray(actiefSeizoen?.rooster)
+    ? actiefSeizoen.rooster
+    : [];
 
-const dagNummers = [
-    "zondag",
-    "maandag",
-    "dinsdag",
-    "woensdag",
-    "donderdag",
-    "vrijdag",
-    "zaterdag"
-];
+opgeslagenRooster.forEach(moment => {
+
+    const dag = dagNamen[moment.dag] || moment.dag;
+
+    if (!weekdagen[dag] || !moment.tijdstip) return;
+
+    weekdagen[dag][moment.tijdstip] = 0;
+});
 
 // Alleen lessen uit het actieve seizoen
 const seizoenLessen = lessen.filter(les =>
@@ -2776,56 +2779,44 @@ const seizoenLessen = lessen.filter(les =>
     ["prive", "groep"].includes(les.type)
 );
 
-// Unieke vaste momenten verzamelen
-seizoenLessen.forEach(les => {
-
-    if (
-    !les.datum ||
-    !les.tijdstip
-) {
-    return;
-}
-
-    const datum = new Date(les.datum + "T12:00:00");
-    const dag = dagNummers[datum.getDay()];
-    const tijd = les.tijdstip;
-
-    if (!weekdagen[dag]) return;
-
-    weekdagen[dag][tijd] = 0;
-});
-
-// 2. Alle geregistreerde lessen bij het juiste vaste moment tellen
-
+// Lessen bij het juiste roostermoment tellen
 seizoenLessen.forEach(les => {
 
     if (!les.datum || !les.tijdstip) return;
 
     const datum = new Date(les.datum + "T12:00:00");
-    const dag = dagNummers[datum.getDay()];
-    const tijd = les.tijdstip;
+
+    const dagen = [
+        "zondag",
+        "maandag",
+        "dinsdag",
+        "woensdag",
+        "donderdag",
+        "vrijdag",
+        "zaterdag"
+    ];
+
+    const dag = dagen[datum.getDay()];
 
     if (!weekdagen[dag]) return;
 
-    // Alleen tellen als dit een bestaand vast roostermoment is
     if (
         Object.prototype.hasOwnProperty.call(
             weekdagen[dag],
-            tijd
+            les.tijdstip
         )
     ) {
-        weekdagen[dag][tijd]++;
+        weekdagen[dag][les.tijdstip]++;
     }
 });
 
-// 3. Seizoensmonitor opbouwen
+// Seizoensmonitor opbouwen
 let seizoenHtml = "";
 
 Object.entries(weekdagen).forEach(([dag, tijden]) => {
 
     const aantalMomenten = Object.keys(tijden).length;
 
-    // Dagen zonder roostermoment overslaan
     if (aantalMomenten === 0) return;
 
     const totaalDag = Object.values(tijden)
@@ -2873,7 +2864,6 @@ Object.entries(weekdagen).forEach(([dag, tijden]) => {
         });
 });
 
-// Resultaat in de bestaande HTML plaatsen
 const monitor = document.getElementById("seizoensMonitor");
 
 if (monitor) {
@@ -3836,6 +3826,7 @@ async function laadEerdereSeizoenen() {
     `;
 }
 
+
 async function slaRoosterSeizoenOp(seizoenId) {
 
     if (!seizoenId) {
@@ -3851,18 +3842,21 @@ async function slaRoosterSeizoenOp(seizoenId) {
         return false;
     }
 
-    // Alle lessen van dit specifieke seizoen ophalen
-    const { data: seizoenLessen, error: lessenError } =
+    // Bestaand rooster ophalen en behouden
+    const { data: seizoen, error: seizoenError } =
         await supabaseClient
-            .from("Lessen")
-            .select("datum, tijdstip, type, vast_moment")
+            .from("Seizoenen")
+            .select("rooster")
+            .eq("id", seizoenId)
             .eq("user_id", user.id)
-            .eq("seizoen_id", seizoenId);
+            .single();
 
-    if (lessenError) {
-        console.error("Lessen ophalen voor rooster mislukt:", lessenError);
+    if (seizoenError) {
+        console.error("Bestaand rooster ophalen mislukt:", seizoenError);
         return false;
     }
+
+    const vasteMomenten = new Map();
 
     const dagNamen = [
         "sunday",
@@ -3874,7 +3868,34 @@ async function slaRoosterSeizoenOp(seizoenId) {
         "saturday"
     ];
 
-    const vasteMomenten = new Map();
+    // Bestaande roostermomenten behouden
+    const bestaandRooster = Array.isArray(seizoen.rooster)
+        ? seizoen.rooster
+        : [];
+
+    bestaandRooster.forEach(moment => {
+        if (!moment.dag || !moment.tijdstip) return;
+
+        const sleutel = `${moment.dag}|${moment.tijdstip}`;
+
+        vasteMomenten.set(sleutel, {
+            dag: moment.dag,
+            tijdstip: moment.tijdstip
+        });
+    });
+
+    // Nieuwe vaste lesmomenten ophalen
+    const { data: seizoenLessen, error: lessenError } =
+        await supabaseClient
+            .from("Lessen")
+            .select("datum, tijdstip, type, vast_moment")
+            .eq("user_id", user.id)
+            .eq("seizoen_id", seizoenId);
+
+    if (lessenError) {
+        console.error("Lessen ophalen voor rooster mislukt:", lessenError);
+        return false;
+    }
 
     seizoenLessen.forEach(les => {
 
@@ -3900,6 +3921,7 @@ async function slaRoosterSeizoenOp(seizoenId) {
         });
     });
 
+    // Gecombineerde rooster opslaan
     const rooster = [...vasteMomenten.values()].sort((a, b) => {
 
         const dagVolgorde = dagNamen.indexOf(a.dag) -
@@ -3910,7 +3932,6 @@ async function slaRoosterSeizoenOp(seizoenId) {
             : a.tijdstip.localeCompare(b.tijdstip);
     });
 
-    // Het rooster opslaan bij het juiste seizoen
     const { error: updateError } = await supabaseClient
         .from("Seizoenen")
         .update({
@@ -3924,7 +3945,6 @@ async function slaRoosterSeizoenOp(seizoenId) {
         return false;
     }
 
-    // Actief seizoen direct bijwerken in het geheugen
     if (
         actiefSeizoen &&
         Number(actiefSeizoen.id) === Number(seizoenId)
