@@ -2023,48 +2023,13 @@ async function opslaanKalenderNotitie(index) {
 }
 
 async function opslaanKalenderLes(index) {
-    alert("Nieuwe functie wordt uitgevoerd");
+    alert("TEST 1: functie gestart");
+
+    alert("TEST 2: code gaat verder");
 
     const les = lessen[index];
 
-    if (!les || !les.id) {
-        alert("Les niet gevonden");
-        return;
-    }
-
-    const typeVeld = document.getElementById(
-        `kalender-edit-type-${index}`
-    );
-
-    const tariefVeld = document.getElementById(
-        `kalender-edit-tarief-${index}`
-    );
-
-    if (!typeVeld || !tariefVeld) {
-        alert("Invoervelden niet gevonden");
-        return;
-    }
-
-    const gewijzigdeLes = {
-        ...les,
-        type: typeVeld.value,
-        tarief: Number(tariefVeld.value)
-    };
-
-    const opgeslagen = await updateLesInSupabase(gewijzigdeLes);
-
-    if (!opgeslagen) {
-        alert("Opslaan in Supabase mislukt. Controleer de console.");
-        return;
-    }
-
-    lessen[index] = gewijzigdeLes;
-    openKalenderBewerkLes = null;
-
-    opslaan();
-    updateDashboard();
-
-    alert("Les succesvol bijgewerkt!");
+    alert("TEST 3: les opgehaald");
 }
 
 function tekenKalenderDagoverzicht() {
