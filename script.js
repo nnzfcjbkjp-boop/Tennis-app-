@@ -158,11 +158,16 @@ async function voegLesToe(type) {
             ? groepTarief
             : 0;
 
+    const vastMoment =
+        ["prive", "groep"].includes(type) &&
+        document.getElementById("vastMoment").checked;
+
     const nieuweLes = {
         datum: document.getElementById("lesDatum").value,
         tijdstip: document.getElementById("lesTijd").value,
         type: type,
-        tarief: tarief
+        tarief: tarief,
+        vast_moment: vastMoment
     };
 
     const opgeslagenLes = await voegLesToeAanSupabase(nieuweLes);
@@ -192,8 +197,6 @@ async function voegLesToe(type) {
 // =========================
 // Les verwijderen
 // =========================
-
-
 async function verwijderLes(index) {
 
     const lessenVandaag =
@@ -1230,17 +1233,20 @@ async function registreerLes() {
         }
 
         const gewijzigdeLes = {
-            ...les,
-            datum: document.getElementById("lesDatum").value,
-            tijdstip: document.getElementById("lesTijd").value,
-            type: type,
-            tarief:
-                type === "prive"
-                    ? priveTarief
-                    : type === "groep"
-                    ? groepTarief
-                    : 0
-        };
+    ...les,
+    datum: document.getElementById("lesDatum").value,
+    tijdstip: document.getElementById("lesTijd").value,
+    type: type,
+    tarief:
+        type === "prive"
+            ? priveTarief
+            : type === "groep"
+            ? groepTarief
+            : 0,
+    vast_moment:
+        ["prive", "groep"].includes(type) &&
+        document.getElementById("vastMoment").checked
+};
 
         const opgeslagen =
             await updateLesInSupabase(gewijzigdeLes);
