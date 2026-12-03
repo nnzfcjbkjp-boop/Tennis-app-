@@ -4462,6 +4462,71 @@ async function logIn() {
     location.reload();
 }
 
+async function logIn() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const wachtwoord = document.getElementById("loginWachtwoord").value;
+    const melding = document.getElementById("authMelding");
+
+    if (!email || !wachtwoord) {
+        melding.textContent = "Vul je e-mailadres en wachtwoord in.";
+        return;
+    }
+
+    melding.textContent = "Bezig met inloggen...";
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: wachtwoord
+    });
+
+    if (error) {
+        melding.textContent = error.message;
+        return;
+    }
+
+    melding.textContent = "Inloggen gelukt. Even laden...";
+    location.reload();
+}
+
+async function wachtwoordVergeten() {
+    const email = $("loginEmail")?.value?.trim();
+
+    if (!email) {
+        toonMelding("Vul eerst je e-mailadres in.");
+        return;
+    }
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://mijnlesadministratie.nl/reset-wachtwoord.html"
+    });
+
+    if (error) {
+        console.error("Wachtwoordherstel fout:", error);
+        toonMelding("Versturen mislukt. Controleer je e-mailadres.");
+        return;
+    }
+
+    toonMelding("Je ontvangt een e-mail met instructies om je wachtwoord te herstellen.");
+}
+
+async function logUit() {
+    const bevestigen = confirm(
+        "Weet je zeker dat je wilt uitloggen?"
+    );
+
+    if (!bevestigen) return;
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        console.error("Uitloggen mislukt:", error);
+        alert("Uitloggen is niet gelukt. Probeer het opnieuw.");
+        return;
+    }
+
+    location.reload();
+}
+
 async function logUit() {
     const bevestigen = confirm(
         "Weet je zeker dat je wilt uitloggen?"
