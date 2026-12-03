@@ -3470,44 +3470,6 @@ function toonHuidigSeizoen() {
     `;
 }
 
-
-    const startDatum = new Date(actiefSeizoen.startdatum)
-        .toLocaleDateString("nl-NL");
-
-    const eindDatum = new Date(actiefSeizoen.einddatum)
-        .toLocaleDateString("nl-NL");
-
-    const aantalWeken = Number(actiefSeizoen.seizoen_weken) || 0;
-    const aantalMomenten = Array.isArray(actiefSeizoen.rooster)
-        ? actiefSeizoen.rooster.length
-        : 0;
-
-    container.innerHTML = `
-        <div class="huidig-seizoen-info">
-            <h3>${actiefSeizoen.naam}</h3>
-
-            <p>${startDatum} – ${eindDatum}</p>
-
-            <div class="seizoen-details">
-                <div>
-                    <strong>${aantalWeken}</strong>
-                    <span>Lesweken</span>
-                </div>
-
-                <div>
-                    <strong>${aantalMomenten}</strong>
-                    <span>Roostermomenten</span>
-                </div>
-
-                <div>
-                    <strong>${aantalWeken * aantalMomenten}</strong>
-                    <span>Doellessen</span>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
 async function laadEerdereSeizoenen() {
 
     const container = document.getElementById("eerdereSeizoenenLijst");
