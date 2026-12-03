@@ -2223,7 +2223,6 @@ function tekenKalenderDagoverzicht() {
                             step="0.01"
                             value="${bedrag}">
 
-                        <button type="button"
     <button type="button"
     class="opslaan-button"
     onclick="opslaanKalenderLes(${index})">
