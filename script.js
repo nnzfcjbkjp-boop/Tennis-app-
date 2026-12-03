@@ -2023,47 +2023,11 @@ async function opslaanKalenderNotitie(index) {
 }
 
 async function opslaanKalenderLes(index) {
+    alert("Functie gestart. Index: " + index);
+
     const les = lessen[index];
 
-    if (!les || !les.id) {
-        toonMelding("Les niet gevonden.");
-        return;
-    }
-
-    const type = document.getElementById(
-        `kalender-edit-type-${index}`
-    ).value;
-
-    const tarief = Number(document.getElementById(
-        `kalender-edit-tarief-${index}`
-    ).value);
-
-    if (!Number.isFinite(tarief) || tarief < 0) {
-        toonMelding("Controleer het tarief");
-        return;
-    }
-
-    const gewijzigdeLes = {
-        ...les,
-        type,
-        tarief
-    };
-
-    const opgeslagen = await updateLesInSupabase(gewijzigdeLes);
-
-    if (!opgeslagen) {
-        toonMelding("Les wijzigen mislukt.");
-        return;
-    }
-
-    lessen[index] = gewijzigdeLes;
-
-    openKalenderBewerkLes = null;
-
-    opslaan();
-    updateDashboard();
-
-    toonMelding("Registratie bijgewerkt.");
+    alert(les ? "Les gevonden: " + les.id : "Geen les gevonden");
 }
 
 function tekenKalenderDagoverzicht() {
@@ -2223,8 +2187,9 @@ function tekenKalenderDagoverzicht() {
                             value="${bedrag}">
 
                         <button type="button"
+    <button type="button"
     class="opslaan-button"
-    onclick="alert(typeof opslaanKalenderLes)">
+    onclick="opslaanKalenderLes(${index})">
     💾 Wijzigingen opslaan
 </button>
                     </div>
