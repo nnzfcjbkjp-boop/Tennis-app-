@@ -4067,6 +4067,7 @@ document.getElementById("backup-file-input")
     ?.addEventListener("change", importeerBackup);
 
 
+
 async function exporteerBackup() {
 
     const { data: { user }, error: userError } =
@@ -4077,35 +4078,47 @@ async function exporteerBackup() {
         return;
     }
 
-    const [lessenResultaat, activiteitenResultaat, instellingenResultaat] =
-        await Promise.all([
+    const [
+        lessenResultaat,
+        activiteitenResultaat,
+        instellingenResultaat,
+        seizoenenResultaat
+    ] = await Promise.all([
 
-            supabaseClient
-                .from("Lessen")
-                .select("*")
-                .eq("user_id", user.id),
+        supabaseClient
+            .from("Lessen")
+            .select("*")
+            .eq("user_id", user.id),
 
-            supabaseClient
-                .from("Activiteiten")
-                .select("*")
-                .eq("user_id", user.id),
+        supabaseClient
+            .from("Activiteiten")
+            .select("*")
+            .eq("user_id", user.id),
 
-            supabaseClient
-                .from("Instellingen")
-                .select("*")
-                .eq("user_id", user.id)
-                .maybeSingle()
-        ]);
+        supabaseClient
+            .from("Instellingen")
+            .select("*")
+            .eq("user_id", user.id)
+            .maybeSingle(),
+
+        supabaseClient
+            .from("Seizoenen")
+            .select("*")
+            .eq("user_id", user.id)
+
+    ]);
 
     if (
         lessenResultaat.error ||
         activiteitenResultaat.error ||
-        instellingenResultaat.error
+        instellingenResultaat.error ||
+        seizoenenResultaat.error
     ) {
         console.error(
             lessenResultaat.error,
             activiteitenResultaat.error,
-            instellingenResultaat.error
+            instellingenResultaat.error,
+            seizoenenResultaat.error
         );
 
         toonMelding("Back-up maken mislukt.");
@@ -4113,11 +4126,12 @@ async function exporteerBackup() {
     }
 
     const backup = {
-        versie: 1,
+        versie: 2,
         datum: new Date().toISOString(),
         lessen: lessenResultaat.data || [],
         activiteiten: activiteitenResultaat.data || [],
-        instellingen: instellingenResultaat.data || null
+        instellingen: instellingenResultaat.data || null,
+        seizoenen: seizoenenResultaat.data || []
     };
 
     const blob = new Blob(
