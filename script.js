@@ -18,7 +18,7 @@ window.supabase.createClient(
  SUPABASE_KEY
 );
 
-// =========================
+// ========================= 
 // Instellingen
 // =========================
 
