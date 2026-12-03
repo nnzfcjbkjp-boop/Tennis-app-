@@ -3340,6 +3340,74 @@ function openAdministratiebeheer() {
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
+
+    laadAdministratieOverzicht();
+}
+
+
+async function laadAdministratieOverzicht() {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        return;
+    }
+
+    const [lessenResultaat, seizoenenResultaat, activiteitenResultaat] =
+        await Promise.all([
+
+            supabaseClient
+                .from("Lessen")
+                .select("*", { count: "exact", head: true })
+                .eq("user_id", user.id),
+
+            supabaseClient
+                .from("Seizoenen")
+                .select("*", { count: "exact", head: true })
+                .eq("user_id", user.id),
+
+            supabaseClient
+                .from("Activiteiten")
+                .select("*", { count: "exact", head: true })
+                .eq("user_id", user.id)
+
+        ]);
+
+    if (
+        lessenResultaat.error ||
+        seizoenenResultaat.error ||
+        activiteitenResultaat.error
+    ) {
+        console.error(
+            "Administratieoverzicht laden mislukt:",
+            lessenResultaat.error,
+            seizoenenResultaat.error,
+            activiteitenResultaat.error
+        );
+
+        return;
+    }
+
+    const aantalLessen = lessenResultaat.count ?? 0;
+    const aantalSeizoenen = seizoenenResultaat.count ?? 0;
+    const aantalActiviteiten = activiteitenResultaat.count ?? 0;
+
+    document.getElementById("beheerTotaalLessen").textContent =
+        aantalLessen;
+
+    document.getElementById("beheerTotaalSeizoenen").textContent =
+        aantalSeizoenen;
+
+    document.getElementById("beheerAantalLessen").textContent =
+        aantalLessen;
+
+    document.getElementById("beheerAantalSeizoenen").textContent =
+        aantalSeizoenen;
+
+    document.getElementById("beheerAantalActiviteiten").textContent =
+        aantalActiviteiten;
 }
 
 async function testSupabase() {
