@@ -2022,21 +2022,50 @@ async function opslaanKalenderNotitie(index) {
     toonMelding("Notitie opgeslagen.");
 }
 
+
 async function opslaanKalenderLes(index) {
     const les = lessen[index];
 
-    alert("1. Start databasecontrole");
-
-    try {
-        const resultaat = await updateLesInSupabase(les);
-
-        alert("2. Databasefunctie afgerond: " + resultaat);
-
-    } catch (error) {
-        alert("Fout: " + error.message);
-        console.error(error);
+    if (!les || !les.id) {
+        toonMelding("Les niet gevonden.");
+        return;
     }
+
+    const type = document.getElementById(
+        `kalender-edit-type-${index}`
+    ).value;
+
+    const tarief = Number(document.getElementById(
+        `kalender-edit-tarief-${index}`
+    ).value);
+
+    if (!Number.isFinite(tarief) || tarief < 0) {
+        toonMelding("Controleer het tarief.");
+        return;
+    }
+
+    const gewijzigdeLes = {
+        ...les,
+        type,
+        tarief
+    };
+
+    const opgeslagen = await updateLesInSupabase(gewijzigdeLes);
+
+    if (!opgeslagen) {
+        toonMelding("Les wijzigen mislukt.");
+        return;
+    }
+
+    lessen[index] = gewijzigdeLes;
+    openKalenderBewerkLes = null;
+
+    opslaan();
+    updateDashboard();
+
+    toonMelding("Registratie bijgewerkt.");
 }
+
 
 function tekenKalenderDagoverzicht() {
     const overzicht = document.getElementById("kalenderDagoverzicht");
@@ -4222,6 +4251,40 @@ async function voegLesToeAanSupabase(les) {
 
     return data;
 }
+
+
+async function updateLesInSupabase(les) {
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user || !les?.id) {
+        console.error("Les bijwerken: gebruiker of les ontbreekt.", userError);
+        return false;
+    }
+
+    const wijzigingen = {
+        datum: les.datum,
+        tijdstip: les.tijdstip,
+        type: les.type,
+        tarief: les.tarief,
+        notitie: les.notitie || "",
+        vast_moment: les.vast_moment
+    };
+
+    const { error } = await supabaseClient
+        .from("Lessen")
+        .update(wijzigingen)
+        .eq("id", les.id)
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.error("Les bijwerken mislukt:", error);
+        return false;
+    }
+
+    return true;
+}
+
 
 async function laadActiviteitenUitSupabase() {
 
