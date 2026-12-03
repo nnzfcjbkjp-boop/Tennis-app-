@@ -3734,4 +3734,69 @@ textarea[id^="kalender-notitie-"] {
 }
 
 
+/* TERUGKNOP ADMINISTRATIEBEHEER */
+
+.beheer-pagina-kop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.beheer-terug-knop {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    background: rgba(255,255,255,.05);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.beheer-terug-knop svg {
+    width: 19px;
+    height: 19px;
+}
+
+.beheer-pagina-kop .instellingen-icoon {
+    flex: 0 0 52px;
+    width: 52px;
+}
+
+
+/* OPEN ADMINISTRATIEBEHEER */
+
+.beheer-open-knop {
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 13px;
+    background: rgba(255,255,255,.045);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 650;
+    text-align: left;
+    cursor: pointer;
+}
+
+.beheer-open-knop:active {
+    background: rgba(255,255,255,.09);
+}
+
+.beheer-open-pijl {
+    color: var(--lime);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+
+
 
