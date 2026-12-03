@@ -2025,19 +2025,17 @@ async function opslaanKalenderNotitie(index) {
 async function opslaanKalenderLes(index) {
     const les = lessen[index];
 
-    const typeVeld = document.getElementById(
-        `kalender-edit-type-${index}`
-    );
+    alert("1. Start databasecontrole");
 
-    const tariefVeld = document.getElementById(
-        `kalender-edit-tarief-${index}`
-    );
+    try {
+        const resultaat = await updateLesInSupabase(les);
 
-    alert("Les: " + les.id);
+        alert("2. Databasefunctie afgerond: " + resultaat);
 
-    alert("Typeveld gevonden: " + !!typeVeld);
-
-    alert("Tariefveld gevonden: " + !!tariefVeld);
+    } catch (error) {
+        alert("Fout: " + error.message);
+        console.error(error);
+    }
 }
 
 function tekenKalenderDagoverzicht() {
