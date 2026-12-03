@@ -3685,3 +3685,53 @@ textarea[id^="kalender-notitie-"] {
 }
 
 
+/* ADMINISTRATIEBEHEER - PAGINAKOP */
+
+.beheer-pagina-kop {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding: 6px 0 18px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.beheer-pagina-kop .instellingen-icoon {
+    width: 58px;
+    height: 52px;
+    flex: 0 0 58px;
+}
+
+.beheer-pagina-kop .instellingen-tekst h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.beheer-pagina-kop .instellingen-tekst p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#scherm-administratiebeheer {
+    padding-bottom: 90px;
+}
+
+#scherm-administratiebeheer .card {
+    margin-bottom: 16px;
+}
+
+#scherm-administratiebeheer .beheer-opgeslagen-card,
+#scherm-administratiebeheer .beheer-reset-card {
+    border-radius: 18px;
+}
+
+#scherm-administratiebeheer .beheer-reset-knop {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 13px;
+}
+
+
+
