@@ -776,8 +776,12 @@ function startNieuwSeizoen() {
             <input type="date" id="nieuwSeizoenStart">
 
           <label>Einddatum</label>
-            <input type="date" id="nieuwSeizoenEinde">
+<input type="date" id="nieuwSeizoenEinde">
 
+<div class="info-seizoen">
+    Let op: het seizoen wordt niet automatisch afgesloten op de einddatum.
+    Het blijft actief totdat een nieuw seizoen ingaat.
+</div>
             <label>Aantal lesweken</label>
             <input
                 type="number"
