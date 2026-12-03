@@ -3384,3 +3384,190 @@ textarea[id^="kalender-notitie-"] {
     }
 }
 
+
+/* =====================================
+   EERDERE SEIZOENEN
+===================================== */
+
+.eerdere-seizoenen-lijst {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.eerder-seizoen-item {
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 19px;
+    background: linear-gradient(
+        145deg,
+        rgba(36, 51, 95, .85),
+        rgba(28, 42, 77, .85)
+    );
+}
+
+.eerder-seizoen-kop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.eerder-seizoen-icoon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: rgba(168, 240, 68, .10);
+    color: var(--lime);
+}
+
+.eerder-seizoen-icoon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.eerder-seizoen-naamblok {
+    flex: 1;
+    min-width: 0;
+}
+
+.eerder-seizoen-naamblok h3 {
+    margin: 0 0 5px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.eerder-seizoen-naamblok p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.eerder-seizoen-status {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border: 1px solid rgba(168, 240, 68, .15);
+    border-radius: 999px;
+    background: rgba(168, 240, 68, .08);
+    color: var(--lime);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.eerder-seizoen-statistieken {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.eerder-seizoen-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 11px;
+    border-radius: 13px;
+    background: rgba(11, 18, 48, .30);
+}
+
+.eerder-seizoen-stat strong {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.eerder-seizoen-stat span {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* Lege weergave */
+
+.eerdere-seizoenen-leeg {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+    padding: 17px;
+    border: 1px dashed rgba(255, 255, 255, .13);
+    border-radius: 17px;
+    background: rgba(11, 18, 48, .20);
+}
+
+.eerdere-seizoenen-leeg-icoon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: rgba(168, 240, 68, .09);
+    color: var(--lime);
+}
+
+.eerdere-seizoenen-leeg-icoon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.eerdere-seizoenen-leeg strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.eerdere-seizoenen-leeg p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Mobiel */
+
+@media screen and (max-width: 480px) {
+
+    .eerder-seizoen-item {
+        padding: 13px;
+    }
+
+    .eerder-seizoen-kop {
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .eerder-seizoen-naamblok h3 {
+        font-size: 14px;
+    }
+
+    .eerder-seizoen-status {
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+
+    .eerder-seizoen-statistieken {
+        gap: 6px;
+    }
+
+    .eerder-seizoen-stat {
+        padding: 9px 7px;
+    }
+
+    .eerder-seizoen-stat strong {
+        font-size: 17px;
+    }
+
+    .eerder-seizoen-stat span {
+        font-size: 10px;
+    }
+}
+
+
