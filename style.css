@@ -4170,3 +4170,36 @@ textarea[id^="kalender-notitie-"] {
     line-height: 42px;
     text-align: center;
 }
+
+/* ONBOARDING - PROFESSIONELE KOP */
+
+.seizoen-onboarding-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.seizoen-onboarding-icoon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(166, 239, 61, 0.12);
+    color: #A6EF3D;
+    border-radius: 12px;
+}
+
+.seizoen-onboarding-icoon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.seizoen-onboarding-heading h2 {
+    font-size: 23px;
+    line-height: 1.25;
+    margin: 0;
+    font-weight: 750;
+}
