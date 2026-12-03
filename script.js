@@ -2527,14 +2527,14 @@ document.getElementById("dashboardOmzetIncl").innerText =
 
 // Seizoensdashboard
 
-const seizoenLessen = actiefSeizoen
+const dashboardSeizoenLessen = actiefSeizoen
     ? lessen.filter(les =>
         Number(les.seizoen_id) === Number(actiefSeizoen.id) &&
         ["prive", "groep"].includes(les.type)
     )
     : [];
 
-const seizoenOmzetIncl = seizoenLessen.reduce(
+const seizoenOmzetIncl = dashboardSeizoenLessen.reduce(
     (totaal, les) => totaal + (Number(les.tarief) || 0),
     0
 );
@@ -2556,7 +2556,7 @@ document.getElementById("seizoenBTW").innerText =
     euro(seizoenBtw);
 
 document.getElementById("seizoenLessen").innerText =
-    seizoenLessen.length;
+    dashboardSeizoenLessen.length;
 
 document.getElementById("dashboardBtw").innerText =
     euro(maandBtw);
