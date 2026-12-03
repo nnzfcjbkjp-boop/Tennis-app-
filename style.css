@@ -4155,3 +4155,18 @@ textarea[id^="kalender-notitie-"] {
     color: var(--text-secondary);
 }
 
+/* Datumtekst verticaal centreren in nieuw seizoen-popup */
+
+.nieuw-seizoen-popup input[type="date"] {
+    height: 42px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 42px !important;
+    box-sizing: border-box;
+}
+
+.nieuw-seizoen-popup input[type="date"]::-webkit-date-and-time-value {
+    height: 100%;
+    line-height: 42px;
+    text-align: center;
+}
