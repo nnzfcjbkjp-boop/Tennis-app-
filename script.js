@@ -35,6 +35,8 @@ let appNaam =
 let seizoenWeken =
     Number(localStorage.getItem("seizoenWeken")) || 40;
 let actiefSeizoen = null;
+let alleSeizoenen = [];
+let financieelSeizoenId = "actief";
 let lessen =
     JSON.parse(localStorage.getItem("lessen")) || [];
     
@@ -2379,6 +2381,63 @@ function veranderDashboardMaand(richting) {
 // Dashboard
 // =========================
 
+function vulFinancieelSeizoenKeuze() {
+
+    const keuze = document.getElementById("financieelSeizoenKeuze");
+
+    if (!keuze) return;
+
+    keuze.innerHTML = "";
+
+    // Actief seizoen
+    if (actiefSeizoen) {
+        const optieActief = document.createElement("option");
+        optieActief.value = "actief";
+        optieActief.textContent = actiefSeizoen.naam + " (actief)";
+        keuze.appendChild(optieActief);
+    }
+
+    // Afgesloten seizoenen
+    alleSeizoenen
+        .filter(seizoen =>
+            !actiefSeizoen ||
+            Number(seizoen.id) !== Number(actiefSeizoen.id)
+        )
+        .forEach(seizoen => {
+
+            const optie = document.createElement("option");
+
+            optie.value = String(seizoen.id);
+            optie.textContent = seizoen.naam;
+
+            keuze.appendChild(optie);
+        });
+
+    // Geselecteerd seizoen herstellen
+    const bestaat = [...keuze.options].some(
+        optie => optie.value === String(financieelSeizoenId)
+    );
+
+    if (!bestaat) {
+        financieelSeizoenId = actiefSeizoen ? "actief" : "";
+    }
+
+    keuze.value = financieelSeizoenId;
+
+    // Selectie koppelen
+    if (!keuze.dataset.listenerToegevoegd) {
+
+        keuze.addEventListener("change", function () {
+
+            financieelSeizoenId = this.value;
+            updateDashboard();
+
+        });
+
+        keuze.dataset.listenerToegevoegd = "true";
+    }
+}
+
 function updateDashboard() {
 
     // Vandaag
@@ -2477,14 +2536,30 @@ if (lessenLijst) {
 
     });
 
-    const totaalOmzetExcl =
-        totaalOmzet /
-        (1 + btwPercentage / 100);
+   // Btw totaal berekenen met het btw-percentage per seizoen
 
-    const totaalBTW =
-        totaalOmzet -
-        totaalOmzetExcl;
+let totaalBTW = 0;
 
+lessen.forEach(les => {
+
+    if (!["prive", "groep"].includes(les.type)) return;
+
+    const tarief = Number(les.tarief) || 0;
+
+    const seizoen = alleSeizoenen.find(
+        s => Number(s.id) === Number(les.seizoen_id)
+    );
+
+    const percentage = seizoen
+        ? Number(seizoen.btw_percentage) || 0
+        : btwPercentage;
+
+    const omzetExcl = tarief / (1 + percentage / 100);
+
+    totaalBTW += tarief - omzetExcl;
+});
+
+const totaalOmzetExcl = totaalOmzet - totaalBTW;
 
     // Dashboard cijfers
 
@@ -2512,11 +2587,28 @@ const maandOmzetIncl = lessenDezeMaand.reduce(
     0
 );
 
-const maandOmzetExcl =
-    maandOmzetIncl / (1 + btwPercentage / 100);
+// Btw deze maand berekenen per seizoen
 
-const maandBtw =
-    maandOmzetIncl - maandOmzetExcl;
+let maandBtw = 0;
+
+lessenDezeMaand.forEach(les => {
+
+    const seizoen = alleSeizoenen.find(
+        s => Number(s.id) === Number(les.seizoen_id)
+    );
+
+    const percentage = seizoen
+        ? Number(seizoen.btw_percentage) || 0
+        : btwPercentage;
+
+    const tarief = Number(les.tarief) || 0;
+
+    const omzetExcl = tarief / (1 + percentage / 100);
+
+    maandBtw += tarief - omzetExcl;
+});
+
+const maandOmzetExcl = maandOmzetIncl - maandBtw;
 
 document.getElementById("dashboardLessen").innerText =
     lessenDezeMaand.length;
@@ -2524,11 +2616,19 @@ document.getElementById("dashboardLessen").innerText =
 document.getElementById("dashboardOmzetIncl").innerText =
     euro(maandOmzetIncl);
 
-// Seizoensdashboard
+// Financieel overzicht geselecteerd seizoen
 
-const dashboardSeizoenLessen = actiefSeizoen
+const geselecteerdSeizoen =
+    financieelSeizoenId === "actief"
+        ? actiefSeizoen
+        : alleSeizoenen.find(
+            seizoen =>
+                String(seizoen.id) === String(financieelSeizoenId)
+        );
+
+const dashboardSeizoenLessen = geselecteerdSeizoen
     ? lessen.filter(les =>
-        Number(les.seizoen_id) === Number(actiefSeizoen.id) &&
+        Number(les.seizoen_id) === Number(geselecteerdSeizoen.id) &&
         ["prive", "groep"].includes(les.type)
     )
     : [];
@@ -2539,11 +2639,10 @@ const seizoenOmzetIncl = dashboardSeizoenLessen.reduce(
 );
 
 const seizoenBtwPercentage =
-    Number(actiefSeizoen?.btw_percentage) || 0;
+    Number(geselecteerdSeizoen?.btw_percentage) || 0;
 
-const seizoenOmzetExcl = seizoenBtwPercentage >= 0
-    ? seizoenOmzetIncl / (1 + seizoenBtwPercentage / 100)
-    : seizoenOmzetIncl;
+const seizoenOmzetExcl =
+    seizoenOmzetIncl / (1 + seizoenBtwPercentage / 100);
 
 const seizoenBtw =
     seizoenOmzetIncl - seizoenOmzetExcl;
@@ -3706,6 +3805,15 @@ async function laadEerdereSeizoenen() {
         container.innerHTML = "<p>Seizoenen konden niet worden geladen.</p>";
         return;
     }
+
+    // Alle seizoenen verzamelen voor het financiële overzicht
+alleSeizoenen = [
+    ...(actiefSeizoen ? [actiefSeizoen] : []),
+    ...(data || [])
+];
+
+// Financiële seizoenskeuze vullen
+vulFinancieelSeizoenKeuze();
 
     // Lege weergave
     if (!data || data.length === 0) {
