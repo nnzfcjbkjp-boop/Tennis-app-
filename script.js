@@ -18,7 +18,6 @@ window.supabase.createClient(
  SUPABASE_KEY
 );
 
-
 // =========================
 // Instellingen
 // =========================
@@ -2713,7 +2712,8 @@ if (!Object.prototype.hasOwnProperty.call(weekdagen[dag], tijd)) {
 }
 
 weekdagen[dag][tijd]++;
-
+});
+    
 // 3. Seizoensmonitor opbouwen
 let seizoenHtml = "";
 
