@@ -2768,25 +2768,6 @@ seizoenLessen.forEach(les => {
     }
 });
 
-// Lessen per dag en tijdstip tellen
-seizoenLessen.forEach(les => {
-
-    if (!les.datum || !les.tijdstip) return;
-
-    const datum = new Date(les.datum + "T12:00:00");
-    const dag = dagNummers[datum.getDay()];
-    const tijd = les.tijdstip;
-
-    if (!weekdagen[dag]) return;
-
-    // Ook lessen buiten het vaste rooster tonen
-if (!Object.prototype.hasOwnProperty.call(weekdagen[dag], tijd)) {
-    weekdagen[dag][tijd] = 0;
-}
-
-weekdagen[dag][tijd]++;
-});
-    
 // 3. Seizoensmonitor opbouwen
 let seizoenHtml = "";
 
