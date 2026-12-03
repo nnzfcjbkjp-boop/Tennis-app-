@@ -3839,15 +3839,20 @@ function toonHuidigSeizoen() {
 
 async function laadEerdereSeizoenen() {
 
-    const container = document.getElementById("eerdereSeizoenenLijst");
+    const geplandeContainer =
+        document.getElementById("geplandeSeizoenenLijst");
 
-    if (!container) return;
+    const afgeslotenContainer =
+        document.getElementById("eerdereSeizoenenLijst");
+
+    if (!geplandeContainer || !afgeslotenContainer) return;
 
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
 
     if (userError || !user) {
-        container.innerHTML = "<p>Je bent niet ingelogd.</p>";
+        geplandeContainer.innerHTML = "<p>Je bent niet ingelogd.</p>";
+        afgeslotenContainer.innerHTML = "";
         return;
     }
 
@@ -3855,144 +3860,119 @@ async function laadEerdereSeizoenen() {
         .from("Seizoenen")
         .select("*")
         .eq("user_id", user.id)
-        .neq("status", "actief")
+        .in("status", ["gepland", "afgesloten"])
         .order("startdatum", { ascending: false });
 
     if (error) {
-        console.error("Eerdere seizoenen ophalen mislukt:", error);
-        container.innerHTML = "<p>Seizoenen konden niet worden geladen.</p>";
+        console.error("Seizoenen ophalen mislukt:", error);
+        geplandeContainer.innerHTML = "<p>Seizoenen konden niet worden geladen.</p>";
+        afgeslotenContainer.innerHTML = "";
         return;
     }
 
-    // Alle seizoenen verzamelen voor het financiële overzicht
-alleSeizoenen = [
-    ...(actiefSeizoen ? [actiefSeizoen] : []),
-    ...(data || [])
-];
+    alleSeizoenen = [
+        ...(actiefSeizoen ? [actiefSeizoen] : []),
+        ...(data || [])
+    ];
 
-// Financiële seizoenskeuze vullen
-vulFinancieelSeizoenKeuze();
+    vulFinancieelSeizoenKeuze();
 
-    // Lege weergave
-    if (!data || data.length === 0) {
+    const geplandeSeizoenen =
+        (data || []).filter(s => s.status === "gepland");
 
-        container.innerHTML = `
-            <div class="eerdere-seizoenen-leeg">
+    const afgeslotenSeizoenen =
+        (data || []).filter(s => s.status === "afgesloten");
 
-                <div class="eerdere-seizoenen-leeg-icoon">
-                    <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.7"
-                        stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M3 7h18v13H3z"/>
-                        <path d="M3 7l2-4h14l2 4"/>
-                        <path d="M9 12h6"/>
-                    </svg>
+    function maakSeizoenKaart(seizoen) {
+
+        const datumWeergeven = datum => {
+            if (!datum) return "Onbekend";
+
+            return new Date(datum + "T12:00:00")
+                .toLocaleDateString("nl-NL", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                });
+        };
+
+        const start = datumWeergeven(seizoen.startdatum);
+        const einde = datumWeergeven(seizoen.einddatum);
+
+        const weken = Number(seizoen.seizoen_weken) || 0;
+
+        const momenten = Array.isArray(seizoen.rooster)
+            ? seizoen.rooster.length
+            : 0;
+
+        const doel = weken * momenten;
+
+        const status = seizoen.status === "gepland"
+            ? "Gepland"
+            : "Afgesloten";
+
+        return `
+            <div class="eerder-seizoen-item">
+
+                <div class="eerder-seizoen-kop">
+
+                    <div class="eerder-seizoen-icoon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <rect x="3" y="7" width="18" height="14" rx="2"/>
+                            <path d="M7 3v8M17 3v8M3 12h18"/>
+                        </svg>
+                    </div>
+
+                    <div class="eerder-seizoen-naamblok">
+                        <h3>${seizoen.naam}</h3>
+                        <p>${start} – ${einde}</p>
+                    </div>
+
+                    <span class="eerder-seizoen-status">
+                        ${status}
+                    </span>
+
                 </div>
 
-                <div>
-                    <strong>Nog geen afgesloten seizoenen</strong>
-                    <p>
-                        Zodra je een nieuw seizoen start,
-                        vind je eerdere seizoenen hier terug.
-                    </p>
+                <div class="eerder-seizoen-statistieken">
+
+                    <div class="eerder-seizoen-stat">
+                        <strong>${weken}</strong>
+                        <span>Lesweken</span>
+                    </div>
+
+                    <div class="eerder-seizoen-stat">
+                        <strong>${momenten}</strong>
+                        <span>Roostermomenten</span>
+                    </div>
+
+                    <div class="eerder-seizoen-stat">
+                        <strong>${doel}</strong>
+                        <span>Doellessen</span>
+                    </div>
+
                 </div>
 
             </div>
         `;
-
-        return;
     }
 
-    // Seizoenskaarten opbouwen
-    container.innerHTML = `
-        <div class="eerdere-seizoenen-lijst">
+    geplandeContainer.innerHTML = geplandeSeizoenen.length
+        ? `<div class="eerdere-seizoenen-lijst">
+            ${geplandeSeizoenen.map(maakSeizoenKaart).join("")}
+           </div>`
+        : "<p>Er zijn momenteel geen geplande seizoenen.</p>";
 
-            ${data.map(seizoen => {
-
-                const datumWeergeven = datum => {
-                    if (!datum) return "Onbekend";
-
-                    return new Date(datum + "T12:00:00")
-                        .toLocaleDateString("nl-NL", {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric"
-                        });
-                };
-
-                const start = datumWeergeven(seizoen.startdatum);
-                const einde = datumWeergeven(seizoen.einddatum);
-
-                const weken = Number(seizoen.seizoen_weken) || 0;
-
-                const momenten = Array.isArray(seizoen.rooster)
-                    ? seizoen.rooster.length
-                    : 0;
-
-                const doel = weken * momenten;
-
-                const status = seizoen.status === "afgesloten"
-                    ? "Afgesloten"
-                    : seizoen.status;
-
-                return `
-                    <div class="eerder-seizoen-item">
-
-                        <div class="eerder-seizoen-kop">
-
-                            <div class="eerder-seizoen-icoon">
-                                <svg viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <rect x="3" y="7" width="18" height="14" rx="2"/>
-                                    <path d="M7 3v8M17 3v8M3 12h18"/>
-                                </svg>
-                            </div>
-
-                            <div class="eerder-seizoen-naamblok">
-                                <h3>${seizoen.naam}</h3>
-                                <p>${start} – ${einde}</p>
-                            </div>
-
-                            <span class="eerder-seizoen-status">
-                                ${status}
-                            </span>
-
-                        </div>
-
-                        <div class="eerder-seizoen-statistieken">
-
-                            <div class="eerder-seizoen-stat">
-                                <strong>${weken}</strong>
-                                <span>Lesweken</span>
-                            </div>
-
-                            <div class="eerder-seizoen-stat">
-                                <strong>${momenten}</strong>
-                                <span>Roostermomenten</span>
-                            </div>
-
-                            <div class="eerder-seizoen-stat">
-                                <strong>${doel}</strong>
-                                <span>Doellessen</span>
-                            </div>
-
-                        </div>
-
-                    </div>
-                `;
-
-            }).join("")}
-
-        </div>
-    `;
+    afgeslotenContainer.innerHTML = afgeslotenSeizoenen.length
+        ? `<div class="eerdere-seizoenen-lijst">
+            ${afgeslotenSeizoenen.map(maakSeizoenKaart).join("")}
+           </div>`
+        : "<p>Nog geen afgesloten seizoenen.</p>";
 }
-
-
 
 async function slaRoosterSeizoenOp(seizoenId) {
 
