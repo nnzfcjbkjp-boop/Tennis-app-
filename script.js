@@ -4285,6 +4285,29 @@ async function updateLesInSupabase(les) {
 }
 
 
+async function verwijderLesUitSupabase(id) {
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        return false;
+    }
+
+    const { error } = await supabaseClient
+        .from("Lessen")
+        .delete()
+        .eq("id", id)
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.error("Les verwijderen mislukt:", error);
+        return false;
+    }
+
+    return true;
+}
+
 async function laadActiviteitenUitSupabase() {
 
     const { data: { user }, error: userError } =
