@@ -1025,7 +1025,18 @@ function updateSeizoensTotaal() {
         aantalRoostermomenten * aantalWeken;
 
     // Alle normale lessen tellen mee in de voortgang
-    const totaal = seizoenLessen.length;
+    const totaal = seizoenLessen.filter(les => {
+
+    if (!les.datum || !les.tijdstip) {
+        return false;
+    }
+
+    const datum = new Date(les.datum + "T12:00:00");
+    const dag = dagNummers[datum.getDay()];
+
+    return vasteMomenten.has(`${dag}|${les.tijdstip}`);
+
+}).length;
 
     const percentage = seizoenDoel > 0
         ? Math.round((totaal / seizoenDoel) * 100)
