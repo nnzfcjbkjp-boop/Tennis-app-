@@ -2023,7 +2023,12 @@ async function opslaanKalenderNotitie(index) {
 }
 
 async function opslaanKalenderLes(index) {
-    if (!lessen[index]) return;
+    const les = lessen[index];
+
+    if (!les || !les.id) {
+        toonMelding("Les niet gevonden.");
+        return;
+    }
 
     const type = document.getElementById(
         `kalender-edit-type-${index}`
@@ -2038,18 +2043,27 @@ async function opslaanKalenderLes(index) {
         return;
     }
 
-    lessen[index].type = type;
-    lessen[index].tarief = tarief;
+    const gewijzigdeLes = {
+        ...les,
+        type,
+        tarief
+    };
+
+    const opgeslagen = await updateLesInSupabase(gewijzigdeLes);
+
+    if (!opgeslagen) {
+        toonMelding("Les wijzigen mislukt.");
+        return;
+    }
+
+    lessen[index] = gewijzigdeLes;
 
     openKalenderBewerkLes = null;
 
     opslaan();
-
-    await updateLesInSupabase(lessen[index]);
-    
     updateDashboard();
 
-    toonMelding("Registratie bijgewerkt");
+    toonMelding("Registratie bijgewerkt.");
 }
 
 function tekenKalenderDagoverzicht() {
