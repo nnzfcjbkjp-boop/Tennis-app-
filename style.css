@@ -4145,4 +4145,13 @@ textarea[id^="kalender-notitie-"] {
     background: rgba(255, 100, 100, 0.16);
 }
 
+.info-seizoen {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: rgba(120, 120, 120, 0.10);
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
 
