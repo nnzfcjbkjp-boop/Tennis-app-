@@ -3571,3 +3571,117 @@ textarea[id^="kalender-notitie-"] {
 }
 
 
+/* =================================
+   ADMINISTRATIEBEHEER - OVERZICHT
+================================= */
+
+#scherm-administratiebeheer {
+    padding-bottom: 90px;
+}
+
+.beheer-overzicht-header {
+    margin: 0 0 18px;
+}
+
+.beheer-overzicht-header h1 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.beheer-overzicht-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.beheer-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.beheer-stat-kaart {
+    min-height: 76px;
+    padding: 12px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #293B68, #22335B);
+}
+
+.beheer-stat-kaart strong {
+    color: var(--text);
+    font-size: 25px;
+    line-height: 1;
+    font-weight: 800;
+}
+
+.beheer-stat-kaart span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.beheer-opgeslagen-card {
+    margin-bottom: 12px;
+}
+
+.beheer-uitleg {
+    margin: -4px 0 16px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.beheer-gegevens-lijst {
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.beheer-gegevens-lijst > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    font-size: 13px;
+}
+
+.beheer-gegevens-lijst strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.beheer-reset-card {
+    margin-bottom: 16px;
+}
+
+.beheer-reset-card h2 {
+    margin-bottom: 10px;
+}
+
+.beheer-reset-card p {
+    margin: 0 0 14px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.beheer-reset-knop {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px;
+    border: 1px solid #D87582;
+    border-radius: 12px;
+    background: transparent;
+    color: #F08088;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+
