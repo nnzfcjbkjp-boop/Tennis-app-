@@ -2222,10 +2222,11 @@ function tekenKalenderDagoverzicht() {
                             step="0.01"
                             value="${bedrag}">
 
-                        <button class="opslaan-button"
-                            onclick="opslaanKalenderLes(${index})">
-                            💾 Wijzigingen opslaan
-                        </button>
+                        <button type="button"
+    class="opslaan-button"
+    onclick="alert(typeof opslaanKalenderLes)">
+    💾 Wijzigingen opslaan
+</button>
                     </div>
                 `;
             }
