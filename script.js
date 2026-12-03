@@ -2582,21 +2582,17 @@ const maandOmzetIncl = lessenDezeMaand.reduce(
     0
 );
 
-// Btw deze maand berekenen per seizoen
+// Btw deze maand berekenen op basis van het percentage per les
 
 let maandBtw = 0;
 
 lessenDezeMaand.forEach(les => {
 
-    const seizoen = alleSeizoenen.find(
-        s => Number(s.id) === Number(les.seizoen_id)
-    );
-
-    const percentage = seizoen
-        ? Number(seizoen.btw_percentage) || 0
-        : btwPercentage;
-
     const tarief = Number(les.tarief) || 0;
+
+    const percentage = Number(
+        les.btw_percentage ?? btwPercentage
+    );
 
     const omzetExcl = tarief / (1 + percentage / 100);
 
@@ -2633,14 +2629,26 @@ const seizoenOmzetIncl = dashboardSeizoenLessen.reduce(
     0
 );
 
-const seizoenBtwPercentage =
-    Number(geselecteerdSeizoen?.btw_percentage) || 0;
+// Btw geselecteerd seizoen berekenen per les
 
-const seizoenOmzetExcl =
-    seizoenOmzetIncl / (1 + seizoenBtwPercentage / 100);
+let seizoenBtw = 0;
 
-const seizoenBtw =
-    seizoenOmzetIncl - seizoenOmzetExcl;
+dashboardSeizoenLessen.forEach(les => {
+
+    const tarief = Number(les.tarief) || 0;
+
+    const percentage = Number(
+        les.btw_percentage ??
+        geselecteerdSeizoen?.btw_percentage ??
+        btwPercentage
+    );
+
+    const omzetExcl = tarief / (1 + percentage / 100);
+
+    seizoenBtw += tarief - omzetExcl;
+});
+
+const seizoenOmzetExcl = seizoenOmzetIncl - seizoenBtw;
 
 document.getElementById("seizoenOmzet").innerText =
     euro(seizoenOmzetIncl);
