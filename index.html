@@ -86,33 +86,45 @@
 
 <div id="scherm-dashboard" class="app-scherm actief">
 
-<!-- EERSTE GEBRUIK: SEIZOEN AANMAKEN -->
-<div id="seizoenOnboarding" class="seizoen-onboarding" style="display:none;">
+<!-- ONBOARDING POPUP: EERSTE SEIZOEN -->
+<div id="seizoenOnboarding" class="seizoen-onboarding-overlay"
+     style="display:none;">
 
-    <div class="seizoen-onboarding-kop">
-        <span class="seizoen-onboarding-icoon">📅</span>
-        <div>
-            <h2>Welkom bij je lesadministratie!</h2>
-            <p>Eerst even je administratie instellen.</p>
-        </div>
-    </div>
+    <div class="seizoen-onboarding-popup">
 
-    <p>
-        Om lessen te kunnen registreren, moet je eerst een seizoen aanmaken.
-        Hiermee leg je de basis voor je lesadministratie.
-    </p>
+        <button
+            type="button"
+            class="seizoen-onboarding-sluiten"
+            onclick="sluitSeizoenOnboarding()"
+            aria-label="Popup sluiten">
+            &times;
+        </button>
 
-    <div class="seizoen-onboarding-info">
-        <strong>Goed om te weten</strong>
+        <div class="seizoen-onboarding-icoon">📅</div>
+
+        <h2>Welkom bij je lesadministratie!</h2>
+
         <p>
-            Je vult een naam, startdatum en aantal lesweken in.
-            Een einddatum is niet verplicht. Die kun je ook later bepalen.
+            Je bent bijna klaar om te beginnen.
+            Maak eerst je eerste seizoen aan om lessen te kunnen registreren.
         </p>
-    </div>
 
-    <button type="button" onclick="startNieuwSeizoen()">
-        + Mijn eerste seizoen aanmaken
-    </button>
+        <div class="seizoen-onboarding-info">
+            <strong>Goed om te weten</strong>
+            <p>
+                Je vult een naam, startdatum en aantal lesweken in.
+                Een einddatum is optioneel.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            class="seizoen-onboarding-start"
+            onclick="startNieuwSeizoen()">
+            Nieuw seizoen aanmaken
+        </button>
+
+    </div>
 
 </div>
 
