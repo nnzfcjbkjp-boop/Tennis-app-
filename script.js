@@ -2023,6 +2023,8 @@ async function opslaanKalenderNotitie(index) {
 }
 
 async function opslaanKalenderLes(index) {
+    alert("Nieuwe functie wordt uitgevoerd");
+
     const les = lessen[index];
 
     if (!les || !les.id) {
