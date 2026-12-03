@@ -2707,11 +2707,12 @@ seizoenLessen.forEach(les => {
 
     if (!weekdagen[dag]) return;
 
-    // Alleen momenten uit het vaste rooster tonen
-    if (Object.prototype.hasOwnProperty.call(weekdagen[dag], tijd)) {
-        weekdagen[dag][tijd]++;
-    }
-});
+    // Ook lessen buiten het vaste rooster tonen
+if (!Object.prototype.hasOwnProperty.call(weekdagen[dag], tijd)) {
+    weekdagen[dag][tijd] = 0;
+}
+
+weekdagen[dag][tijd]++;
 
 // 3. Seizoensmonitor opbouwen
 let seizoenHtml = "";
