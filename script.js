@@ -1011,13 +1011,12 @@ function updateSeizoensTotaal() {
 
     seizoenLessen.forEach(les => {
 
-        if (
-            les.vast_moment !== true ||
-            !les.datum ||
-            !les.tijdstip
-        ) {
-            return;
-        }
+       if (
+    !les.datum ||
+    !les.tijdstip
+) {
+    return;
+}
 
         const datum = new Date(les.datum + "T12:00:00");
         const dag = dagNummers[datum.getDay()];
@@ -2781,12 +2780,11 @@ const seizoenLessen = lessen.filter(les =>
 seizoenLessen.forEach(les => {
 
     if (
-        les.vast_moment !== true ||
-        !les.datum ||
-        !les.tijdstip
-    ) {
-        return;
-    }
+    !les.datum ||
+    !les.tijdstip
+) {
+    return;
+}
 
     const datum = new Date(les.datum + "T12:00:00");
     const dag = dagNummers[datum.getDay()];
