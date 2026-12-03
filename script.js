@@ -502,6 +502,13 @@ function openSubMenu(type) {
             <option value="trainer_afwezig">🚫 Trainer afwezig</option>
         </select>
 
+        <div id="popupVastMomentContainer">
+    <label>
+        <input type="checkbox" id="popupVastMoment" checked>
+        Dit is een vast wekelijks lesmoment
+    </label>
+</div>
+
         <div id="popupTarief" style="
             text-align:center;
             font-size:24px;
@@ -975,17 +982,41 @@ function updateSeizoensTotaal() {
         return;
     }
 
-    // Alleen privé- en groepslessen van het actieve seizoen
-    const normaleLessen = lessen.filter(les =>
+    const seizoenLessen = lessen.filter(les =>
         Number(les.seizoen_id) === Number(actiefSeizoen.id) &&
         ["prive", "groep"].includes(les.type)
     );
 
-    // Doel op basis van het vastgelegde rooster
-    const aantalRoostermomenten =
-        Array.isArray(actiefSeizoen.rooster)
-            ? actiefSeizoen.rooster.length
-            : 0;
+    // Alleen vaste lesmomenten bepalen het seizoendoel
+    const dagNummers = [
+        "zondag",
+        "maandag",
+        "dinsdag",
+        "woensdag",
+        "donderdag",
+        "vrijdag",
+        "zaterdag"
+    ];
+
+    const vasteMomenten = new Set();
+
+    seizoenLessen.forEach(les => {
+
+        if (
+            les.vast_moment !== true ||
+            !les.datum ||
+            !les.tijdstip
+        ) {
+            return;
+        }
+
+        const datum = new Date(les.datum + "T12:00:00");
+        const dag = dagNummers[datum.getDay()];
+
+        vasteMomenten.add(`${dag}|${les.tijdstip}`);
+    });
+
+    const aantalRoostermomenten = vasteMomenten.size;
 
     const aantalWeken =
         Number(actiefSeizoen.seizoen_weken) || 0;
@@ -993,7 +1024,8 @@ function updateSeizoensTotaal() {
     const seizoenDoel =
         aantalRoostermomenten * aantalWeken;
 
-    const totaal = normaleLessen.length;
+    // Alle normale lessen tellen mee in de voortgang
+    const totaal = seizoenLessen.length;
 
     const percentage = seizoenDoel > 0
         ? Math.round((totaal / seizoenDoel) * 100)
@@ -1014,7 +1046,7 @@ function updateSeizoensTotaal() {
 
     document.getElementById("seizoenTotaalResterend").textContent =
         seizoenDoel === 0
-            ? "Nog geen lesrooster bekend"
+            ? "Nog geen vast lesrooster bekend"
             : resterend === 0
             ? "Seizoendoel behaald!"
             : `${resterend} lessen resterend`;
@@ -2675,22 +2707,7 @@ const dagNamen = {
 const aantalWeken =
     Number(actiefSeizoen?.seizoen_weken) || 0;
 
-// 1. Alle vaste roostermomenten alvast toevoegen
-const rooster = Array.isArray(actiefSeizoen?.rooster)
-    ? actiefSeizoen.rooster
-    : [];
-
-rooster.forEach(moment => {
-
-    const dag = dagNamen[moment.dag];
-    const tijd = moment.tijdstip;
-
-    if (!dag || !tijd) return;
-
-    weekdagen[dag][tijd] = 0;
-});
-
-// 2. Geregistreerde lessen per roostermoment tellen
+// 1. Alleen vaste lesmomenten bepalen het rooster
 
 const dagNummers = [
     "zondag",
@@ -2702,11 +2719,54 @@ const dagNummers = [
     "zaterdag"
 ];
 
-// Alleen lessen uit het actieve seizoen meetellen
+// Alleen lessen uit het actieve seizoen
 const seizoenLessen = lessen.filter(les =>
     Number(les.seizoen_id) === Number(actiefSeizoen?.id) &&
     ["prive", "groep"].includes(les.type)
 );
+
+// Unieke vaste momenten verzamelen
+seizoenLessen.forEach(les => {
+
+    if (
+        les.vast_moment !== true ||
+        !les.datum ||
+        !les.tijdstip
+    ) {
+        return;
+    }
+
+    const datum = new Date(les.datum + "T12:00:00");
+    const dag = dagNummers[datum.getDay()];
+    const tijd = les.tijdstip;
+
+    if (!weekdagen[dag]) return;
+
+    weekdagen[dag][tijd] = 0;
+});
+
+// 2. Alle geregistreerde lessen bij het juiste vaste moment tellen
+
+seizoenLessen.forEach(les => {
+
+    if (!les.datum || !les.tijdstip) return;
+
+    const datum = new Date(les.datum + "T12:00:00");
+    const dag = dagNummers[datum.getDay()];
+    const tijd = les.tijdstip;
+
+    if (!weekdagen[dag]) return;
+
+    // Alleen tellen als dit een bestaand vast roostermoment is
+    if (
+        Object.prototype.hasOwnProperty.call(
+            weekdagen[dag],
+            tijd
+        )
+    ) {
+        weekdagen[dag][tijd]++;
+    }
+});
 
 // Lessen per dag en tijdstip tellen
 seizoenLessen.forEach(les => {
@@ -2936,12 +2996,17 @@ async function registreerPopupLes() {
         }
     }
 
-    const nieuweLes = {
-        datum: datum,
-        tijdstip: tijd,
-        type: type,
-        tarief: tarief
-    };
+   const vastMoment =
+    ["prive", "groep"].includes(type) &&
+    document.getElementById("popupVastMoment").checked;
+
+const nieuweLes = {
+    datum: datum,
+    tijdstip: tijd,
+    type: type,
+    tarief: tarief,
+    vast_moment: vastMoment
+};
 
     const opgeslagenLes =
         await voegLesToeAanSupabase(nieuweLes);
@@ -2970,6 +3035,7 @@ async function registreerPopupLes() {
     document.getElementById("afwijkendTariefContainer").style.display = "none";
     document.getElementById("popupAfwijkendTarief").value = "";
     document.getElementById("popupType").value = "prive";
+    document.getElementById("popupVastMoment").checked = true;
 
     updatePopupTarief();
 
@@ -3737,6 +3803,108 @@ async function laadEerdereSeizoenen() {
     `;
 }
 
+async function slaRoosterSeizoenOp(seizoenId) {
+
+    if (!seizoenId) {
+        console.error("Geen seizoen-ID opgegeven.");
+        return false;
+    }
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker niet ingelogd:", userError);
+        return false;
+    }
+
+    // Alle lessen van dit specifieke seizoen ophalen
+    const { data: seizoenLessen, error: lessenError } =
+        await supabaseClient
+            .from("Lessen")
+            .select("datum, tijdstip, type, vast_moment")
+            .eq("user_id", user.id)
+            .eq("seizoen_id", seizoenId);
+
+    if (lessenError) {
+        console.error("Lessen ophalen voor rooster mislukt:", lessenError);
+        return false;
+    }
+
+    const dagNamen = [
+        "sunday",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+    ];
+
+    const vasteMomenten = new Map();
+
+    seizoenLessen.forEach(les => {
+
+        if (
+            les.vast_moment !== true ||
+            !["prive", "groep"].includes(les.type) ||
+            !les.datum ||
+            !les.tijdstip
+        ) {
+            return;
+        }
+
+        const datum = new Date(les.datum + "T12:00:00");
+
+        if (Number.isNaN(datum.getTime())) return;
+
+        const dag = dagNamen[datum.getDay()];
+        const sleutel = `${dag}|${les.tijdstip}`;
+
+        vasteMomenten.set(sleutel, {
+            dag: dag,
+            tijdstip: les.tijdstip
+        });
+    });
+
+    const rooster = [...vasteMomenten.values()].sort((a, b) => {
+
+        const dagVolgorde = dagNamen.indexOf(a.dag) -
+            dagNamen.indexOf(b.dag);
+
+        return dagVolgorde !== 0
+            ? dagVolgorde
+            : a.tijdstip.localeCompare(b.tijdstip);
+    });
+
+    // Het rooster opslaan bij het juiste seizoen
+    const { error: updateError } = await supabaseClient
+        .from("Seizoenen")
+        .update({
+            rooster: rooster
+        })
+        .eq("id", seizoenId)
+        .eq("user_id", user.id);
+
+    if (updateError) {
+        console.error("Seizoensrooster opslaan mislukt:", updateError);
+        return false;
+    }
+
+    // Actief seizoen direct bijwerken in het geheugen
+    if (
+        actiefSeizoen &&
+        Number(actiefSeizoen.id) === Number(seizoenId)
+    ) {
+        actiefSeizoen.rooster = rooster;
+        toonHuidigSeizoen();
+    }
+
+    console.log("Seizoensrooster opgeslagen:", rooster);
+
+    return true;
+}
+
 async function laadLessenUitSupabase() {
 
     const { data: { user }, error: userError } =
@@ -3787,13 +3955,28 @@ async function voegLesToeAanSupabase(les) {
         .select()
         .single();
 
-    if (error) {
-        console.error("Supabase fout:", error);
-        toonMelding("Opslaan mislukt");
-        return null;
-    }
+   if (error) {
+    console.error("Supabase fout:", error);
+    toonMelding("Opslaan mislukt");
+    return null;
+}
 
-    return data;
+// Rooster bijwerken als dit een vast lesmoment is
+if (
+    les.vast_moment === true &&
+    ["prive", "groep"].includes(les.type)
+) {
+    const roosterOpgeslagen =
+        await slaRoosterSeizoenOp(actiefSeizoen.id);
+
+    if (!roosterOpgeslagen) {
+        toonMelding(
+            "Les opgeslagen, maar het rooster bijwerken is mislukt."
+        );
+    }
+}
+
+return data;
 }
 
 async function verwijderLesUitSupabase(id) {
@@ -3806,6 +3989,21 @@ async function verwijderLesUitSupabase(id) {
         return false;
     }
 
+    // Eerst ophalen bij welk seizoen deze les hoort
+    const { data: les, error: ophalenError } =
+        await supabaseClient
+            .from("Lessen")
+            .select("seizoen_id")
+            .eq("id", id)
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+    if (ophalenError || !les) {
+        console.error("Les ophalen voor verwijderen mislukt:", ophalenError);
+        return false;
+    }
+
+    // Les verwijderen
     const { error } = await supabaseClient
         .from("Lessen")
         .delete()
@@ -3815,6 +4013,19 @@ async function verwijderLesUitSupabase(id) {
     if (error) {
         console.error("Les verwijderen mislukt:", error);
         return false;
+    }
+
+    // Rooster van het betreffende seizoen opnieuw opbouwen
+    if (les.seizoen_id) {
+
+        const roosterOpgeslagen =
+            await slaRoosterSeizoenOp(les.seizoen_id);
+
+        if (!roosterOpgeslagen) {
+            console.error(
+                "Les verwijderd, maar rooster bijwerken is mislukt."
+            );
+        }
     }
 
     return true;
@@ -3832,12 +4043,15 @@ async function updateLesInSupabase(les) {
     const { error } = await supabaseClient
         .from("Lessen")
         .update({
-            datum: les.datum,
-            tijdstip: les.tijdstip,
-            type: les.type,
-            tarief: les.tarief,
-            notitie: les.notitie || ""
-        })
+    datum: les.datum,
+    tijdstip: les.tijdstip,
+    type: les.type,
+    tarief: les.tarief,
+    notitie: les.notitie || "",
+    ...(les.vast_moment !== undefined
+        ? { vast_moment: les.vast_moment }
+        : {})
+})
         .eq("id", les.id)
         .eq("user_id", user.id);
 
@@ -3845,6 +4059,19 @@ async function updateLesInSupabase(les) {
         console.error("Les bijwerken mislukt:", error);
         return false;
     }
+
+    // Rooster opnieuw opbouwen voor het seizoen van deze les
+if (les.seizoen_id) {
+
+    const roosterOpgeslagen =
+        await slaRoosterSeizoenOp(les.seizoen_id);
+
+    if (!roosterOpgeslagen) {
+        console.error(
+            "Les bijgewerkt, maar het seizoensrooster kon niet worden bijgewerkt."
+        );
+    }
+}
 
     return true;
 }
