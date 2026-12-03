@@ -1537,16 +1537,17 @@ async function registreerBlok() {
                     String(huidige.getMinutes()).padStart(2, "0");
 
                 const nieuweLes = {
-                    datum: datumString,
-                    tijdstip: tijdstip,
-                    type: type,
-                    tarief:
-                        type === "prive"
-                            ? priveTarief
-                            : type === "groep"
-                            ? groepTarief
-                            : 0
-                };
+    datum: datumString,
+    tijdstip: tijdstip,
+    type: type,
+    tarief:
+        type === "prive"
+            ? priveTarief
+            : type === "groep"
+            ? groepTarief
+            : 0,
+    vast_moment: ["prive", "groep"].includes(type)
+};
 
                 const opgeslagenLes =
                     await voegLesToeAanSupabase(nieuweLes);
