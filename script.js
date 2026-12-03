@@ -4872,5 +4872,36 @@ function sluitSeizoenOnboarding() {
     }
 }
 
+async function annuleerGeplandSeizoen(seizoenId) {
+
+    const bevestiging = confirm(
+        "Weet je zeker dat je dit geplande seizoen wilt annuleren?\n\nDit kan niet ongedaan worden gemaakt."
+    );
+
+    if (!bevestiging) return;
+
+    const { data, error } = await supabaseClient.rpc(
+        "annuleer_gepland_seizoen",
+        {
+            p_seizoen_id: String(seizoenId)
+        }
+    );
+
+    if (error) {
+        console.error("Seizoen annuleren mislukt:", error);
+
+        if (error.message.includes("gekoppelde lessen")) {
+            toonMelding("Annuleren niet mogelijk: er zijn lessen gekoppeld.");
+        } else {
+            toonMelding("Seizoen annuleren mislukt.");
+        }
+
+        return;
+    }
+
+    toonMelding("Seizoen succesvol geannuleerd.");
+
+    await laadEerdereSeizoenen();
+}
 
 
