@@ -3945,6 +3945,13 @@ async function laadEerdereSeizoenen() {
                         <span>Lesweken</span>
                     </div>
 
+                                    <div class="eerder-seizoen-statistieken">
+
+                    <div class="eerder-seizoen-stat">
+                        <strong>${weken}</strong>
+                        <span>Lesweken</span>
+                    </div>
+
                     <div class="eerder-seizoen-stat">
                         <strong>${momenten}</strong>
                         <span>Roostermomenten</span>
@@ -3956,6 +3963,15 @@ async function laadEerdereSeizoenen() {
                     </div>
 
                 </div>
+
+                ${seizoen.status === "gepland" ? `
+                    <button
+                        type="button"
+                        class="annuleer-seizoen-knop"
+                        onclick="annuleerGeplandSeizoen(${seizoen.id})">
+                        Seizoen annuleren
+                    </button>
+                ` : ""}
 
             </div>
         `;
