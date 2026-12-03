@@ -775,7 +775,7 @@ function startNieuwSeizoen() {
             <label>Startdatum</label>
             <input type="date" id="nieuwSeizoenStart">
 
-           <label>Einddatum (optioneel)</label>
+          <label>Einddatum</label>
             <input type="date" id="nieuwSeizoenEinde">
 
             <label>Aantal lesweken</label>
@@ -886,7 +886,7 @@ async function slaNieuwSeizoenOp() {
 
     const naam = document.getElementById("nieuwSeizoenNaam").value.trim();
     const start = document.getElementById("nieuwSeizoenStart").value;
-    const einde = document.getElementById("nieuwSeizoenEinde").value || null;
+    const einde = document.getElementById("nieuwSeizoenEinde").value;
     const weken = Number(document.getElementById("nieuwSeizoenWeken").value);
 
     if (!naam || !start || !weken) {
@@ -899,10 +899,15 @@ async function slaNieuwSeizoenOp() {
         return;
     }
 
-    if (einde && start >= einde) {
-        toonMelding("De einddatum moet na de startdatum liggen.");
-        return;
-    }
+    if (!einde) {
+    toonMelding("Vul een einddatum in.");
+    return;
+}
+
+if (start >= einde) {
+    toonMelding("De einddatum moet na de startdatum liggen.");
+    return;
+}
 
     const knop = document.querySelector(
         "#bevestigNieuwSeizoenOverlay button:last-child"
