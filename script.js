@@ -4639,5 +4639,14 @@ async function importeerBackup(event) {
     }
 }
 
+// Onboarding popup sluiten
+function sluitSeizoenOnboarding() {
+    const onboarding = document.getElementById("seizoenOnboarding");
+
+    if (onboarding) {
+        onboarding.style.display = "none";
+    }
+}
+
 
 
