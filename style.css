@@ -4117,6 +4117,15 @@ textarea[id^="kalender-notitie-"] {
     user-select: none;
 }
 
+#authMelding {
+    display: block;
+    min-height: 20px;
+    margin-top: 14px;
+    padding: 0;
+    color: #a4f13e;
+    font-size: 14px;
+    line-height: 1.5;
+}
 
 
 
