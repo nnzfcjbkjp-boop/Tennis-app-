@@ -3827,6 +3827,7 @@ async function laadEerdereSeizoenen() {
 }
 
 
+
 async function slaRoosterSeizoenOp(seizoenId) {
 
     if (!seizoenId) {
@@ -3842,17 +3843,17 @@ async function slaRoosterSeizoenOp(seizoenId) {
         return false;
     }
 
-    // Bestaand rooster ophalen en behouden
+    // Historische roostermomenten ophalen
     const { data: seizoen, error: seizoenError } =
         await supabaseClient
             .from("Seizoenen")
-            .select("rooster")
+            .select("historisch_rooster")
             .eq("id", seizoenId)
             .eq("user_id", user.id)
             .single();
 
     if (seizoenError) {
-        console.error("Bestaand rooster ophalen mislukt:", seizoenError);
+        console.error("Historisch rooster ophalen mislukt:", seizoenError);
         return false;
     }
 
@@ -3868,12 +3869,12 @@ async function slaRoosterSeizoenOp(seizoenId) {
         "saturday"
     ];
 
-    // Bestaande roostermomenten behouden
-    const bestaandRooster = Array.isArray(seizoen.rooster)
-        ? seizoen.rooster
+    // Historische momenten altijd behouden
+    const historischRooster = Array.isArray(seizoen.historisch_rooster)
+        ? seizoen.historisch_rooster
         : [];
 
-    bestaandRooster.forEach(moment => {
+    historischRooster.forEach(moment => {
         if (!moment.dag || !moment.tijdstip) return;
 
         const sleutel = `${moment.dag}|${moment.tijdstip}`;
@@ -3884,7 +3885,7 @@ async function slaRoosterSeizoenOp(seizoenId) {
         });
     });
 
-    // Nieuwe vaste lesmomenten ophalen
+    // Alle bestaande lessen van dit seizoen ophalen
     const { data: seizoenLessen, error: lessenError } =
         await supabaseClient
             .from("Lessen")
@@ -3897,6 +3898,7 @@ async function slaRoosterSeizoenOp(seizoenId) {
         return false;
     }
 
+    // Alleen bestaande vaste lessen toevoegen
     seizoenLessen.forEach(les => {
 
         if (
@@ -3921,10 +3923,11 @@ async function slaRoosterSeizoenOp(seizoenId) {
         });
     });
 
-    // Gecombineerde rooster opslaan
+    // Actuele rooster samenstellen
     const rooster = [...vasteMomenten.values()].sort((a, b) => {
 
-        const dagVolgorde = dagNamen.indexOf(a.dag) -
+        const dagVolgorde =
+            dagNamen.indexOf(a.dag) -
             dagNamen.indexOf(b.dag);
 
         return dagVolgorde !== 0
@@ -3932,6 +3935,7 @@ async function slaRoosterSeizoenOp(seizoenId) {
             : a.tijdstip.localeCompare(b.tijdstip);
     });
 
+    // Actuele rooster opslaan
     const { error: updateError } = await supabaseClient
         .from("Seizoenen")
         .update({
@@ -3953,7 +3957,7 @@ async function slaRoosterSeizoenOp(seizoenId) {
         toonHuidigSeizoen();
     }
 
-    console.log("Seizoensrooster opgeslagen:", rooster);
+    console.log("Seizoensrooster bijgewerkt:", rooster);
 
     return true;
 }
