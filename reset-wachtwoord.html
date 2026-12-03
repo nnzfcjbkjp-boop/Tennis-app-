@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nieuw wachtwoord instellen</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0c1430;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: min(90%, 400px);
+            padding: 28px;
+            box-sizing: border-box;
+            background: #1c2a50;
+            border-radius: 20px;
+        }
+
+        h2 { margin-top: 0; }
+
+        input, button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            margin-top: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        input {
+            background: #26395f;
+            border: 1px solid #405477;
+            color: white;
+        }
+
+        button {
+            background: #a4f13e;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #melding {
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Nieuw wachtwoord instellen</h2>
+        <p>Voer hieronder je nieuwe wachtwoord in.</p>
+
+        <form id="resetForm">
+            <input
+                type="password"
+                id="nieuwWachtwoord"
+                placeholder="Nieuw wachtwoord"
+                minlength="8"
+                required
+            >
+
+            <input
+                type="password"
+                id="bevestigWachtwoord"
+                placeholder="Bevestig nieuw wachtwoord"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">Wachtwoord opslaan</button>
+        </form>
+
+        <div id="melding"></div>
+    </div>
+
+    <script>
+        const supabaseClient = window.supabase.createClient(
+            "https://oneuwiyyzhwuckgcviia.supabase.co",
+            "sb_publishable_BsmW4mxxdg1xV7sIwz0efA_x3TjJ7Sy"
+        );
+
+        const melding = document.getElementById("melding");
+
+        async function controleerHerstelSessie() {
+            const { data, error } =
+                await supabaseClient.auth.getSession();
+
+            if (error || !data.session) {
+                melding.textContent =
+                    "Deze herstellink is ongeldig of verlopen. Vraag een nieuwe link aan.";
+                document.getElementById("resetForm").hidden = true;
+                return;
+            }
+
+            document.getElementById("resetForm").hidden = false;
+        }
+
+        controleerHerstelSessie();
+
+        document.getElementById("resetForm").addEventListener(
+            "submit",
+            async function(event) {
+                event.preventDefault();
+
+                const wachtwoord =
+                    document.getElementById("nieuwWachtwoord").value;
+
+                const bevestiging =
+                    document.getElementById("bevestigWachtwoord").value;
+
+                if (wachtwoord !== bevestiging) {
+                    melding.textContent = "De wachtwoorden komen niet overeen.";
+                    return;
+                }
+
+                if (wachtwoord.length < 8) {
+                    melding.textContent =
+                        "Het wachtwoord moet minimaal 8 tekens bevatten.";
+                    return;
+                }
+
+                melding.textContent = "Wachtwoord wordt opgeslagen...";
+
+                const { error } =
+                    await supabaseClient.auth.updateUser({
+                        password: wachtwoord
+                    });
+
+                if (error) {
+                    melding.textContent =
+                        "Opslaan mislukt: " + error.message;
+                    return;
+                }
+
+                melding.textContent =
+                    "Je wachtwoord is gewijzigd. Je kunt nu opnieuw inloggen.";
+
+                document.getElementById("resetForm").hidden = true;
+
+                await supabaseClient.auth.signOut();
+            }
+        );
+    </script>
+</body>
+</html>
