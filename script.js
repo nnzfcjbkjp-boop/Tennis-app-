@@ -2023,13 +2023,21 @@ async function opslaanKalenderNotitie(index) {
 }
 
 async function opslaanKalenderLes(index) {
-    alert("TEST 1: functie gestart");
-
-    alert("TEST 2: code gaat verder");
-
     const les = lessen[index];
 
-    alert("TEST 3: les opgehaald");
+    const typeVeld = document.getElementById(
+        `kalender-edit-type-${index}`
+    );
+
+    const tariefVeld = document.getElementById(
+        `kalender-edit-tarief-${index}`
+    );
+
+    alert("Les: " + les.id);
+
+    alert("Typeveld gevonden: " + !!typeVeld);
+
+    alert("Tariefveld gevonden: " + !!tariefVeld);
 }
 
 function tekenKalenderDagoverzicht() {
