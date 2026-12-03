@@ -4155,6 +4155,7 @@ async function exporteerBackup() {
     toonMelding("Back-up geëxporteerd.");
 }
 
+
 async function importeerBackup(event) {
 
     const bestand = event.target.files[0];
@@ -4168,16 +4169,17 @@ async function importeerBackup(event) {
 
         if (
             !backup ||
-            backup.versie !== 1 ||
+            ![1, 2].includes(backup.versie) ||
             !Array.isArray(backup.lessen) ||
-            !Array.isArray(backup.activiteiten)
+            !Array.isArray(backup.activiteiten) ||
+            (backup.versie === 2 && !Array.isArray(backup.seizoenen))
         ) {
             throw new Error("Ongeldige back-up.");
         }
 
         const bevestiging = confirm(
             "Weet je zeker dat je deze back-up wilt herstellen? " +
-            "Bestaande gegevens worden aangevuld of bijgewerkt."
+            "De gegevens worden opnieuw toegevoegd aan je administratie."
         );
 
         if (!bevestiging) return;
@@ -4190,40 +4192,141 @@ async function importeerBackup(event) {
             return;
         }
 
-        const lessen = backup.lessen.map(les => ({
-            ...les,
-            user_id: user.id
-        }));
+        // Oude versie 1-back-ups bevatten geen seizoenen.
+        // Controleer of de gekoppelde seizoenen al bestaan.
+        if (backup.versie === 1) {
 
-        const activiteiten = backup.activiteiten.map(activiteit => ({
-            ...activiteit,
-            user_id: user.id
-        }));
+            const gekoppeldeSeizoenen = [
+                ...new Set(
+                    backup.lessen
+                        .map(les => les.seizoen_id)
+                        .filter(id => id != null)
+                )
+            ];
+
+            if (gekoppeldeSeizoenen.length > 0) {
+
+                const { data: bestaandeSeizoenen, error } =
+                    await supabaseClient
+                        .from("Seizoenen")
+                        .select("id")
+                        .eq("user_id", user.id)
+                        .in("id", gekoppeldeSeizoenen);
+
+                if (error) throw error;
+
+                const bestaandeIds = new Set(
+                    (bestaandeSeizoenen || []).map(seizoen => seizoen.id)
+                );
+
+                const ontbreekt = gekoppeldeSeizoenen.some(
+                    id => !bestaandeIds.has(id)
+                );
+
+                if (ontbreekt) {
+                    throw new Error(
+                        "Deze oude back-up bevat geen seizoenen. " +
+                        "De gekoppelde seizoenen bestaan ook niet meer. " +
+                        "Gebruik hiervoor een versie 2-back-up."
+                    );
+                }
+            }
+        }
+
+        // Seizoenen eerst herstellen en nieuwe ID's bijhouden.
+        const seizoenIdMap = new Map();
+
+        if (backup.versie === 2) {
+
+            for (const seizoen of backup.seizoenen) {
+
+                const oudSeizoenId = seizoen.id;
+                const { id, ...seizoenVelden } = seizoen;
+
+                const { data: nieuwSeizoen, error } =
+                    await supabaseClient
+                        .from("Seizoenen")
+                        .insert({
+                            ...seizoenVelden,
+                            user_id: user.id
+                        })
+                        .select("id")
+                        .single();
+
+                if (error) throw error;
+
+                seizoenIdMap.set(
+                    String(oudSeizoenId),
+                    nieuwSeizoen.id
+                );
+            }
+        }
+
+        // Lessen koppelen aan de nieuwe seizoen-ID's.
+        const lessen = backup.lessen.map(les => {
+
+            const { id, ...lesVelden } = les;
+
+            let nieuwSeizoenId = les.seizoen_id;
+
+            if (backup.versie === 2 && les.seizoen_id != null) {
+
+                nieuwSeizoenId = seizoenIdMap.get(
+                    String(les.seizoen_id)
+                );
+
+                if (nieuwSeizoenId == null) {
+                    throw new Error(
+                        "Een seizoen van een les ontbreekt in de back-up."
+                    );
+                }
+            }
+
+            return {
+                ...lesVelden,
+                seizoen_id: nieuwSeizoenId,
+                user_id: user.id
+            };
+        });
 
         if (lessen.length > 0) {
 
             const { error } = await supabaseClient
                 .from("Lessen")
-                .upsert(lessen, { onConflict: "id" });
+                .insert(lessen);
 
             if (error) throw error;
         }
+
+        // Activiteiten herstellen.
+        const activiteiten = backup.activiteiten.map(activiteit => {
+
+            const { id, ...activiteitVelden } = activiteit;
+
+            return {
+                ...activiteitVelden,
+                user_id: user.id
+            };
+        });
 
         if (activiteiten.length > 0) {
 
             const { error } = await supabaseClient
                 .from("Activiteiten")
-                .upsert(activiteiten, { onConflict: "id" });
+                .insert(activiteiten);
 
             if (error) throw error;
         }
 
+        // Instellingen herstellen.
         if (backup.instellingen) {
+
+            const { id, ...instellingenVelden } = backup.instellingen;
 
             const { error } = await supabaseClient
                 .from("Instellingen")
                 .upsert({
-                    ...backup.instellingen,
+                    ...instellingenVelden,
                     user_id: user.id
                 }, {
                     onConflict: "user_id"
@@ -4241,8 +4344,8 @@ async function importeerBackup(event) {
         console.error("Back-up herstellen mislukt:", error);
 
         alert(
-            "De back-up kon niet worden hersteld. " +
-            "Controleer of je een geldig back-upbestand gebruikt."
+            "De back-up kon niet volledig worden hersteld.\n\n" +
+            error.message
         );
 
     } finally {
@@ -4250,5 +4353,6 @@ async function importeerBackup(event) {
         event.target.value = "";
     }
 }
+
 
 
