@@ -4470,13 +4470,19 @@ textarea[id^="kalender-notitie-"] {
     text-align: center;
 }
 
-/* Datum en tijd compacter en gecentreerd */
+/* Datum en tijd: compact, met meer tussenruimte en gecentreerd */
 
 #fabSubMenu .les-datum-tijd-rij {
-    width: 88%;
-    margin: 0 auto 12px;
+    display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 12px;
+    gap: 16px;
+    width: 82%;
+    margin: 0 auto 12px;
+    box-sizing: border-box;
+}
+
+#fabSubMenu .les-datum-tijd-veld {
+    min-width: 0;
 }
 
 #fabSubMenu .les-datum-tijd-veld input {
@@ -4485,9 +4491,5 @@ textarea[id^="kalender-notitie-"] {
     padding: 0 4px !important;
     font-size: 13px !important;
     border-radius: 11px;
-}
-
-#fabSubMenu .les-datum-tijd-veld label {
-    font-size: 12px;
-    margin-bottom: 6px;
+    box-sizing: border-box;
 }
