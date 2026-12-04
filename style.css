@@ -646,7 +646,7 @@ hr {
 
 .voortgang-balk {
     height: 100%;
-    min-width: 4px;
+    min-width: 7px;
     border-radius: 999px;
     background: linear-gradient(
         90deg,
