@@ -3148,7 +3148,15 @@ document.getElementById("alleLessenToggle").textContent =
     
 
 // Seizoensmonitor op basis van het opgeslagen seizoensrooster
-
+    
+const geselecteerdVoortgangSeizoen =
+    voortgangSeizoenId === "actief"
+        ? actiefSeizoen
+        : alleSeizoenen.find(
+            seizoen =>
+                String(seizoen.id) === String(voortgangSeizoenId)
+        );
+    
 const weekdagen = {
     maandag: {},
     dinsdag: {},
