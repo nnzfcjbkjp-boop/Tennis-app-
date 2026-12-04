@@ -4749,6 +4749,7 @@ updateDashboard();
     return true;
 }
 
+
 async function laadLessenUitSupabase() {
 
     const { data: { user }, error: userError } =
@@ -4759,17 +4760,36 @@ async function laadLessenUitSupabase() {
         return;
     }
 
-    const { data, error } = await supabaseClient
-        .from("Lessen")
-        .select("*")
-        .eq("user_id", user.id);
+    const alleOpgehaaldeLessen = [];
+    const batchGrootte = 1000;
+    let start = 0;
 
-    if (error) {
-        console.error("Lessen ophalen mislukt:", error);
-        return;
+    while (true) {
+
+        const { data, error } = await supabaseClient
+            .from("Lessen")
+            .select("*")
+            .eq("user_id", user.id)
+            .order("id", { ascending: true })
+            .range(start, start + batchGrootte - 1);
+
+        if (error) {
+            console.error("Lessen ophalen mislukt:", error);
+            return;
+        }
+
+        alleOpgehaaldeLessen.push(...(data || []));
+
+        if (!data || data.length < batchGrootte) {
+            break;
+        }
+
+        start += batchGrootte;
     }
 
-    lessen = data || [];
+    lessen = alleOpgehaaldeLessen;
+
+    console.log("Totaal lessen opgehaald:", lessen.length);
 }
 
 async function voegLesToeAanSupabase(les) {
