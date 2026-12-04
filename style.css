@@ -4531,3 +4531,26 @@ textarea[id^="kalender-notitie-"] {
     accent-color: #a8f238;
     cursor: pointer;
 }
+
+/* Checkbox bij kalenderregistratie bewerken */
+
+.kalender-bewerk-paneel .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.kalender-bewerk-paneel input[type="checkbox"] {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: var(--lime);
+}
