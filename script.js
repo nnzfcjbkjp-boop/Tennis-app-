@@ -4596,6 +4596,7 @@ async function voegLesToeAanSupabase(les) {
     // de meest recente startdatum voorrang.
     const gekozenSeizoen =
         passendeSeizoenen[0] || actiefSeizoen;
+    console.log("GEKOZEN SEIZOEN:", gekozenSeizoen);
 
     if (gekozenSeizoen?.status === "afgesloten") {
 
