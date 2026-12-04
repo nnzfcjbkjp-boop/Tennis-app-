@@ -4199,7 +4199,7 @@ function toonHuidigSeizoen() {
         .toLocaleDateString("nl-NL")
     : "Geen einddatum";
     
-    const aantalWeken = Number(Seizoen.seizoen_weken) || 0;
+    const aantalWeken = Number(actiefSeizoen.seizoen_weken) || 0;
     const aantalMomenten = Array.isArray(actiefSeizoen.rooster)
         ? actiefSeizoen.rooster.length
         : 0;
