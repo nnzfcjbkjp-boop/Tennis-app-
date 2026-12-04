@@ -543,13 +543,19 @@ if (type === "les") {
 
         <input type="hidden" id="popupType" value="prive">
 
-        <label>Datum</label>
+       <div class="les-datum-tijd-rij">
+    <div class="les-datum-tijd-veld">
+        <label for="popupDatum">Datum</label>
         <input type="date" id="popupDatum"
             value="${geselecteerdeKalenderDatum}">
+    </div>
 
-        <label>Tijd</label>
+    <div class="les-datum-tijd-veld">
+        <label for="popupTijd">Tijd</label>
         <input type="time" id="popupTijd"
             value="${huidigeTijd()}">
+    </div>
+</div>
 
         <div id="popupVastMomentContainer">
             <label>
