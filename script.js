@@ -1365,7 +1365,6 @@ async function registreerPopupBlok() {
             document.getElementById("popupBlokInterval").value;
     }
 
-    try {
     const gelukt = await registreerBlok();
 
 if (gelukt) {
@@ -1374,7 +1373,8 @@ if (gelukt) {
 
 } finally {
     blokRegistratieBezig = false;
-}
+    }
+} 
 
 function openLesToevoegen() {
 
