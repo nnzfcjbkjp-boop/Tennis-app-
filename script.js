@@ -2470,7 +2470,7 @@ aria-label="Activiteit bewerken">
                         <textarea
                             id="kalender-notitie-${index}"
                             rows="3"
-                            placeholder="Wat hebben jullie getraind of waarom ging de les niet door?">${gegevens.notitie || ""}</textarea>
+                            placeholder="Wat hebben jullie getraind of waarom ging de les niet door?">${esc(gegevens.notitie)}</textarea>
 
                         <button
                             type="button"
@@ -2499,7 +2499,7 @@ aria-label="Activiteit bewerken">
                         </span>
 
                         <span class="kalender-activiteit-omschrijving">
-                            ${activiteit.omschrijving}
+                            ${esc(activiteit.omschrijving)}
                         </span>
                     </div>
 
@@ -2533,7 +2533,7 @@ aria-label="Activiteit bewerken">
                         <input
                             type="text"
                             id="kalender-activiteit-omschrijving-${index}"
-                            value="${activiteit.omschrijving}">
+                           value="${esc(activiteit.omschrijving)}">
 
                         <label>Datum</label>
                         <input
