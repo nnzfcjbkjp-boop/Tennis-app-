@@ -568,12 +568,16 @@ if (type === "les") {
                 ${euro(priveTarief)}
             </div>
 
-            <button type="button"
-                class="afwijkend-tarief-knop"
-                onclick="toggleAfwijkendTarief()">
-                <i data-lucide="pencil"></i>
-                Afwijkend tarief
-            </button>
+           <div class="afwijkend-tarief-rij">
+    <button type="button"
+        class="afwijkend-tarief-knop"
+        onclick="toggleAfwijkendTarief()">
+        <i data-lucide="pencil"></i>
+        Afwijkend tarief
+    </button>
+
+    <span id="afwijkendTariefBedrag"></span>
+</div>
 
             <div id="afwijkendTariefContainer" style="display:none;">
                 <label>Nieuw tarief (€)</label>
