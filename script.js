@@ -2400,7 +2400,7 @@ function tekenKalenderDagoverzicht() {
 <button
     type="button"
     class="kalender-bewerk-knop"
-    onclick="toggleKalenderBewerken(${index})"
+    onclick="toggleKalenderBewerkActiviteit(${index})"
     aria-label="Les bewerken">
     <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 20h9"/>
