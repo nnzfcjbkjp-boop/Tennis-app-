@@ -3128,6 +3128,31 @@ const seizoenLessen = lessen.filter(les =>
     ["prive", "groep"].includes(les.type)
 );
 
+    console.log("SEIZOENSMONITOR CONTROLE", {
+    actiefSeizoenId: actiefSeizoen?.id,
+    actiefSeizoenNaam: actiefSeizoen?.naam,
+
+    totaalAantalLessen: lessen.length,
+
+    lessenMetActiefSeizoen: lessen.filter(
+        les => String(les.seizoen_id) === String(actiefSeizoen?.id)
+    ).length,
+
+    aantalVasteLessen: lessen.filter(
+        les => les.vast_moment === true
+    ).length,
+
+    seizoenIdsInLessen: [
+        ...new Set(lessen.map(les => les.seizoen_id))
+    ],
+
+    voorbeeldLessen: lessen.slice(0, 5).map(les => ({
+        seizoen_id: les.seizoen_id,
+        type: les.type,
+        vast_moment: les.vast_moment
+    }))
+});
+
 // Bepalen welke vaste momenten daadwerkelijk nog bestaan
 const actueleVasteMomenten = new Set();
 
