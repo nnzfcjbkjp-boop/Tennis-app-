@@ -4572,7 +4572,7 @@ async function voegLesToeAanSupabase(les) {
     const { data: seizoenen, error: seizoenError } =
         await supabaseClient
             .from("Seizoenen")
-            .select("id, startdatum, einddatum, status, btw_percentage")
+            .select("id, naam, startdatum, einddatum, status, btw_percentage")
             .eq("user_id", user.id)
            .in("status", ["actief", "gepland", "afgesloten"]);
 
@@ -4596,8 +4596,7 @@ async function voegLesToeAanSupabase(les) {
     // de meest recente startdatum voorrang.
     const gekozenSeizoen =
         passendeSeizoenen[0] || actiefSeizoen;
-    console.log("GEKOZEN SEIZOEN:", gekozenSeizoen);
-
+    
     if (gekozenSeizoen?.status === "afgesloten") {
 
     const bevestiging = confirm(
