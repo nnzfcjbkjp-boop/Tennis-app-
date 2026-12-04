@@ -4989,10 +4989,7 @@ async function wachtwoordVergeten() {
 }
 
 async function logUit() {
-    const bevestigen = confirm(
-        "Weet je zeker dat je wilt uitloggen?"
-    );
-
+    const bevestigen = confirm("Weet je zeker dat je wilt uitloggen?");
     if (!bevestigen) return;
 
     const { error } = await supabaseClient.auth.signOut();
@@ -5002,6 +4999,9 @@ async function logUit() {
         alert("Uitloggen is niet gelukt. Probeer het opnieuw.");
         return;
     }
+
+    localStorage.removeItem("lessen");
+    localStorage.removeItem("activiteiten");
 
     location.reload();
 }
