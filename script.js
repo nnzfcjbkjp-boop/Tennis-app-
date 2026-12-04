@@ -4742,6 +4742,8 @@ if (
     actiefSeizoen.rooster = rooster;
     toonHuidigSeizoen();
 }
+
+updateDashboard();
     console.log("Seizoensrooster bijgewerkt:", rooster);
 
     return true;
