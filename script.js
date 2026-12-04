@@ -1100,15 +1100,15 @@ function wisselSeizoenTab(tab) {
 
 }
 
-function updateSeizoensTotaal() {
+function updateSeizoensTotaal(seizoen = actiefSeizoen) {
 
-    if (!actiefSeizoen) {
+    if (!seizoen) {
         console.error("Geen actief seizoen beschikbaar.");
         return;
     }
 
     const seizoenLessen = lessen.filter(les =>
-        Number(les.seizoen_id) === Number(actiefSeizoen.id) &&
+        Number(les.seizoen_id) === Number(seizoen.id) &&
         ["prive", "groep"].includes(les.type)
     );
 
@@ -1155,7 +1155,7 @@ seizoenLessen.forEach(les => {
     const aantalRoostermomenten = vasteMomenten.size;
 
     const aantalWeken =
-        Number(actiefSeizoen.seizoen_weken) || 0;
+    Number(seizoen.seizoen_weken) || 0;
 
     const seizoenDoel =
         aantalRoostermomenten * aantalWeken;
@@ -3174,13 +3174,13 @@ const aantalWeken =
 
 
 // Het opgeslagen rooster blijft leidend voor de seizoensadministratie
-const opgeslagenRooster = Array.isArray(actiefSeizoen?.rooster)
-    ? actiefSeizoen.rooster
+const opgeslagenRooster = Array.isArray(geselecteerdVoortgangSeizoen?.rooster)
+    ? geselecteerdVoortgangSeizoen.rooster
     : [];
 
-// Alleen lessen uit het actieve seizoen
+// Alleen lessen uit het geselecteerde seizoen
 const seizoenLessen = lessen.filter(les =>
-    Number(les.seizoen_id) === Number(actiefSeizoen?.id) &&
+    Number(les.seizoen_id) === Number(geselecteerdVoortgangSeizoen?.id) &&
     ["prive", "groep"].includes(les.type)
 );
 
@@ -3345,7 +3345,7 @@ if (monitor) {
         "<p>Er zijn nog geen roostermomenten ingesteld.</p>";
 }
 
-updateSeizoensTotaal();
+updateSeizoensTotaal(geselecteerdVoortgangSeizoen);
 
 tekenKalender();
     
@@ -4199,7 +4199,7 @@ function toonHuidigSeizoen() {
         .toLocaleDateString("nl-NL")
     : "Geen einddatum";
     
-    const aantalWeken = Number(actiefSeizoen.seizoen_weken) || 0;
+    const aantalWeken = Number(Seizoen.seizoen_weken) || 0;
     const aantalMomenten = Array.isArray(actiefSeizoen.rooster)
         ? actiefSeizoen.rooster.length
         : 0;
