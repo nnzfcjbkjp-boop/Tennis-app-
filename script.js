@@ -3819,11 +3819,12 @@ document.addEventListener("click", function(event) {
 // SWIPE NAVIGATIE KALENDER
 // ===============================
 
-document.addEventListener("DOMContentLoaded", function () {
+const kalender = document.getElementById("kalenderInhoud");
 
-    const kalender = document.getElementById("kalenderInhoud");
+if (!kalender) return;
 
-    if (!kalender) return;
+// Swipe uitschakelen op mobiele schermen
+if (window.matchMedia("(max-width: 768px)").matches) return;
 
     let startX = 0;
     let startY = 0;
