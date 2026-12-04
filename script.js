@@ -641,64 +641,122 @@ else if (type === "blok") {
 
             <div class="blok-field">
                 <label>Type</label>
-                <select id="popupBlokType"
-                    onchange="updatePopupBlokType()">
-                    <option value="prive">🎾 Privéles</option>
-                    <option value="groep">👥 Groepsles</option>
-                    <option value="weersomstandigheden">🌧️ Weer</option>
-                    <option value="vakantie">🏖️ Vakantie</option>
-                    <option value="afwezig">🙃 Leerling afwezig</option>
-                    <option value="trainer_afwezig">🚫 Trainer afwezig</option>
-                </select>
+
+                <div class="blok-type-grid">
+
+                    <button type="button"
+                        class="blok-type-knop actief"
+                        onclick="selecteerPopupBlokType('prive')">
+                        <i data-lucide="user-round"></i>
+                        <span>Privéles</span>
+                        <small>${euro(priveTarief)}</small>
+                    </button>
+
+                    <button type="button"
+                        class="blok-type-knop"
+                        onclick="selecteerPopupBlokType('groep')">
+                        <i data-lucide="users-round"></i>
+                        <span>Groepsles</span>
+                        <small>${euro(groepTarief)}</small>
+                    </button>
+
+                    <button type="button"
+                        class="blok-type-knop"
+                        onclick="selecteerPopupBlokType('weersomstandigheden')">
+                        <i data-lucide="cloud-rain"></i>
+                        <span>Weer</span>
+                    </button>
+
+                    <button type="button"
+                        class="blok-type-knop"
+                        onclick="selecteerPopupBlokType('vakantie')">
+                        <i data-lucide="palmtree"></i>
+                        <span>Vakantie</span>
+                    </button>
+
+                    <button type="button"
+                        class="blok-type-knop"
+                        onclick="selecteerPopupBlokType('trainer_afwezig')">
+                        <i data-lucide="calendar-x"></i>
+                        <span>Trainer afwezig</span>
+                    </button>
+
+                </div>
             </div>
+
+            <input type="hidden" id="popupBlokType" value="prive">
 
             <div class="blok-datums">
+
                 <div class="blok-field">
-                    <label>Startdatum</label>
-                    <input type="date" id="popupBlokStartDatum"
-    value="${geselecteerdeKalenderDatum}">
+                    <label for="popupBlokStartDatum">Startdatum</label>
+                    <input type="date"
+                        id="popupBlokStartDatum"
+                        value="${geselecteerdeKalenderDatum}">
                 </div>
 
                 <div class="blok-field">
-                    <label>Einddatum</label>
-                    <input type="date" id="popupBlokEindDatum"
-    value="${geselecteerdeKalenderDatum}">
+                    <label for="popupBlokEindDatum">Einddatum</label>
+                    <input type="date"
+                        id="popupBlokEindDatum"
+                        value="${geselecteerdeKalenderDatum}">
                 </div>
+
             </div>
 
-            <div id="popupTijdBlok" class="blok-tijden">
+            <div id="popupTijdBlok">
 
-                <div class="blok-field">
-                    <label>Starttijd</label>
-                    <input type="time" id="popupBlokStart" value="09:00">
+                <div class="blok-tijden">
+
+                    <div class="blok-field">
+                        <label for="popupBlokStart">Starttijd</label>
+                        <input type="time"
+                            id="popupBlokStart"
+                            value="09:00">
+                    </div>
+
+                    <div class="blok-field">
+                        <label for="popupBlokEinde">Eindtijd</label>
+                        <input type="time"
+                            id="popupBlokEinde"
+                            value="17:00">
+                    </div>
+
                 </div>
 
-                <div class="blok-field">
-                    <label>Eindtijd</label>
-                    <input type="time" id="popupBlokEinde" value="17:00">
-                </div>
+                <div class="blok-interval">
+                    <label for="popupBlokInterval">
+                        Interval tussen registraties
+                    </label>
 
-                <div class="blok-field">
-                    <label>Interval (minuten)</label>
-                    <input type="number" id="popupBlokInterval"
-                        value="60" min="1">
+                    <input type="number"
+                        id="popupBlokInterval"
+                        value="60"
+                        min="1">
                 </div>
 
             </div>
 
             <div class="blok-actions">
+
                 <button class="registreren-button actie-toevoegen-button"
-    onclick="registreerPopupBlok()">
-    ✅ Blok registreren
-</button>
+                    onclick="registreerPopupBlok()">
+                    <i data-lucide="plus"></i>
+                    Blok registreren
+                </button>
 
                 <button class="popup-close" onclick="closePopup()">
                     Sluiten
                 </button>
+
             </div>
 
         </div>
     `;
+
+    if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+    }
 }
 
 // 4. ACTIVITEIT TOEVOEGEN
@@ -1189,6 +1247,29 @@ function updatePopupBlokType() {
 
     document.getElementById("popupTijdBlok").style.display =
         type === "vakantie" ? "none" : "block";
+}
+
+function selecteerPopupBlokType(type) {
+
+    const typeVeld = document.getElementById("popupBlokType");
+
+    if (!typeVeld) return;
+
+    typeVeld.value = type;
+
+    document.querySelectorAll(".blok-type-knop").forEach(knop => {
+        knop.classList.remove("actief");
+    });
+
+    const geselecteerdeKnop = document.querySelector(
+        `.blok-type-knop[onclick="selecteerPopupBlokType('${type}')"]`
+    );
+
+    if (geselecteerdeKnop) {
+        geselecteerdeKnop.classList.add("actief");
+    }
+
+    updatePopupBlokType();
 }
 
 // Lesblok registreren vanuit popup
