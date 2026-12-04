@@ -3819,12 +3819,14 @@ document.addEventListener("click", function(event) {
 // SWIPE NAVIGATIE KALENDER
 // ===============================
 
-const kalender = document.getElementById("kalenderInhoud");
+document.addEventListener("DOMContentLoaded", function () {
 
-if (!kalender) return;
+    // Swipe uitschakelen op mobiele schermen
+    if (window.matchMedia("(max-width: 768px)").matches) return;
 
-// Swipe uitschakelen op mobiele schermen
-if (window.matchMedia("(max-width: 768px)").matches) return;
+    const kalender = document.getElementById("kalenderInhoud");
+
+    if (!kalender) return;
 
     let startX = 0;
     let startY = 0;
@@ -3844,20 +3846,13 @@ if (window.matchMedia("(max-width: 768px)").matches) return;
         const verschilX = eindX - startX;
         const verschilY = eindY - startY;
 
-        // Alleen horizontale swipes verwerken
         if (Math.abs(verschilX) < 70) return;
         if (Math.abs(verschilX) < Math.abs(verschilY) * 1.3) return;
 
         if (verschilX < 0) {
-
-            // Swipe naar links = volgende maand
             veranderKalenderMaand(1);
-
         } else {
-
-            // Swipe naar rechts = vorige maand
             veranderKalenderMaand(-1);
-
         }
 
     }, { passive: true });
