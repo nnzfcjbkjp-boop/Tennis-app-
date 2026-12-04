@@ -3428,6 +3428,7 @@ function updateAfwijkendPreview() {
     }
 
     tariefElement.textContent = euro(bedrag);
+tariefElement.style.display = ingevuld ? "none" : "block";
 
     afwijkendBedragElement.textContent =
         ingevuld ? euro(bedrag) : "";
