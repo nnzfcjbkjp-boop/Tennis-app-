@@ -1504,8 +1504,11 @@ hr {
     font: inherit;
 }
 
-.kalender-dag:hover {
-    border-color: var(--lime);
+/* Hover-effect alleen op apparaten met een muis */
+@media (hover: hover) and (pointer: fine) {
+    .kalender-dag:hover {
+        border-color: var(--lime);
+    }
 }
 
 .kalender-dag.buiten-maand {
