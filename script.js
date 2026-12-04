@@ -4698,18 +4698,22 @@ async function voegLesToeAanSupabase(les) {
     }
 
     // Rooster bijwerken van het seizoen waaraan de les gekoppeld is
-   if (
+if (
     gekozenSeizoen.status !== "afgesloten" &&
     les.vast_moment === true &&
     ["prive", "groep"].includes(les.type)
 ) {
+    const roosterOpgeslagen = await slaRoosterSeizoenOp(
+        gekozenSeizoen.id
+    );
 
-        if (!roosterOpgeslagen) {
-            toonMelding(
-                "Les opgeslagen, maar het rooster bijwerken is mislukt."
-            );
-        }
+    if (!roosterOpgeslagen) {
+        console.error("Seizoensrooster bijwerken mislukt.");
+        toonMelding(
+            "Les opgeslagen, maar het rooster bijwerken is mislukt."
+        );
     }
+}
 
     return data;
 }
