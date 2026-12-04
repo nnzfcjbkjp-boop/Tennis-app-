@@ -3405,29 +3405,33 @@ function toggleAfwijkendTarief() {
     }
 }
 
-
 function updateAfwijkendPreview() {
-
-    const veld =
-        document.getElementById("popupAfwijkendTarief");
-
-    const type =
-        document.getElementById("popupType").value;
+    const veld = document.getElementById("popupAfwijkendTarief");
+    const type = document.getElementById("popupType").value;
 
     const standaardTarief =
         type === "prive" ? priveTarief : groepTarief;
 
-    const bedrag =
-        veld.value.trim() === ""
-            ? standaardTarief
-            : Number(veld.value);
+    const ingevuld = veld.value.trim() !== "";
+    const bedrag = ingevuld
+        ? Number(veld.value)
+        : standaardTarief;
 
-    document.getElementById("popupTarief").textContent =
-        Number.isFinite(bedrag) && bedrag >= 0
-            ? euro(bedrag)
-            : "Controleer bedrag";
+    const tariefElement = document.getElementById("popupTarief");
+    const afwijkendBedragElement =
+        document.getElementById("afwijkendTariefBedrag");
+
+    if (!Number.isFinite(bedrag) || bedrag < 0) {
+        tariefElement.textContent = "Controleer bedrag";
+        afwijkendBedragElement.textContent = "";
+        return;
+    }
+
+    tariefElement.textContent = euro(bedrag);
+
+    afwijkendBedragElement.textContent =
+        ingevuld ? euro(bedrag) : "";
 }
-
 
 // Sluit het zwevende actiemenu bij een tik erbuiten
 document.addEventListener("click", function(event) {
