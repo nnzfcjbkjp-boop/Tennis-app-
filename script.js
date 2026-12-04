@@ -1849,26 +1849,29 @@ async function slaInstellingenOp() {
         return;
     }
 
-    // Nieuw btw-percentage ook opslaan in het actieve seizoen
-    if (actiefSeizoen?.id) {
+   // Tarieven en btw ook opslaan in het actieve seizoen
+if (actiefSeizoen?.id) {
 
-        const { error: seizoenError } = await supabaseClient
-            .from("Seizoenen")
-            .update({
-                btw_percentage: btwPercentage
-            })
-            .eq("id", actiefSeizoen.id)
-            .eq("user_id", user.id);
+    const { error: seizoenError } = await supabaseClient
+        .from("Seizoenen")
+        .update({
+            prive_tarief: priveTarief,
+            groep_tarief: groepTarief,
+            btw_percentage: btwPercentage
+        })
+        .eq("id", actiefSeizoen.id)
+        .eq("user_id", user.id);
 
-        if (seizoenError) {
-            console.error("Btw-percentage seizoen opslaan mislukt:", seizoenError);
-            toonMelding("Btw-percentage seizoen opslaan mislukt.");
-            return;
-        }
-
-        actiefSeizoen.btw_percentage = btwPercentage;
+    if (seizoenError) {
+        console.error("Seizoensinstellingen opslaan mislukt:", seizoenError);
+        toonMelding("Seizoensinstellingen opslaan mislukt.");
+        return;
     }
 
+    actiefSeizoen.prive_tarief = priveTarief;
+    actiefSeizoen.groep_tarief = groepTarief;
+    actiefSeizoen.btw_percentage = btwPercentage;
+}
     updateDashboard();
     updateTariefPreview();
 
