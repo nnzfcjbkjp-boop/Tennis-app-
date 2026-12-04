@@ -3424,10 +3424,20 @@ updateSeizoensTotaal(geselecteerdVoortgangSeizoen);
 tekenKalender();
     
 }
-    
+
 // =========================
 // Helpers
 // =========================
+
+function esc(waarde) {
+    return String(waarde ?? "").replace(/[&<>"']/g, teken => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[teken]));
+}
 
 function opslaan() {
 
