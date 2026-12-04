@@ -4574,7 +4574,7 @@ async function voegLesToeAanSupabase(les) {
             .from("Seizoenen")
             .select("id, startdatum, einddatum, status, btw_percentage")
             .eq("user_id", user.id)
-            .in("status", ["actief", "gepland"]);
+           .in("status", ["actief", "gepland", "afgesloten"]);
 
     if (seizoenError) {
         console.error("Seizoenen ophalen mislukt:", seizoenError);
@@ -4596,6 +4596,17 @@ async function voegLesToeAanSupabase(les) {
     // de meest recente startdatum voorrang.
     const gekozenSeizoen =
         passendeSeizoenen[0] || actiefSeizoen;
+
+    if (gekozenSeizoen?.status === "afgesloten") {
+
+    const bevestiging = confirm(
+        `Dit seizoen (${gekozenSeizoen.naam}) is afgesloten.\n\nWil je toch een les toevoegen aan dit seizoen?`
+    );
+
+    if (!bevestiging) {
+        return null;
+    }
+}
 
     if (!gekozenSeizoen?.id) {
         console.error("Geen passend seizoen gevonden voor:", les.datum);
@@ -4621,12 +4632,11 @@ async function voegLesToeAanSupabase(les) {
     }
 
     // Rooster bijwerken van het seizoen waaraan de les gekoppeld is
-    if (
-        les.vast_moment === true &&
-        ["prive", "groep"].includes(les.type)
-    ) {
-        const roosterOpgeslagen =
-            await slaRoosterSeizoenOp(gekozenSeizoen.id);
+   if (
+    gekozenSeizoen.status !== "afgesloten" &&
+    les.vast_moment === true &&
+    ["prive", "groep"].includes(les.type)
+) {
 
         if (!roosterOpgeslagen) {
             toonMelding(
