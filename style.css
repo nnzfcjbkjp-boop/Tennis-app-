@@ -4616,3 +4616,28 @@ textarea[id^="kalender-notitie-"] {
         font-size: 10px;
     }
 }
+
+/* Informatie geselecteerd seizoen */
+
+.voortgang-seizoen-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 16px;
+    color: #aab8d0;
+    font-size: 12px;
+}
+
+#voortgangSeizoenStatus {
+    background: rgba(165, 240, 68, 0.12);
+    color: #a5f044;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+#voortgangSeizoenPeriode {
+    color: #aab8d0;
+}
