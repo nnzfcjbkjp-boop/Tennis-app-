@@ -748,6 +748,8 @@ if (typeof lucide !== "undefined") {
     lucide.createIcons();
 }
 
+}
+
 // 4. ACTIVITEIT TOEVOEGEN
 else if (type === "activiteit") {
 
