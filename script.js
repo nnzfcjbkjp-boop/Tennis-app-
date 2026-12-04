@@ -3382,7 +3382,13 @@ function selecteerPopupLesType(type) {
 
 function updatePopupTarief() {
 
-    const type = document.getElementById("popupType").value;
+    function updatePopupTarief() {
+
+    const typeVeld = document.getElementById("popupType");
+
+    if (!typeVeld) return;
+
+    const type = typeVeld.value;
 
     const vastMomentContainer =
         document.getElementById("popupVastMomentContainer");
