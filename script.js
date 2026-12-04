@@ -37,6 +37,7 @@ let seizoenWeken =
 let actiefSeizoen = null;
 let alleSeizoenen = [];
 let financieelSeizoenId = "actief";
+let voortgangSeizoenId = "actief";
 let lessen =
     JSON.parse(localStorage.getItem("lessen")) || [];
     
@@ -2644,6 +2645,61 @@ function veranderDashboardMaand(richting) {
 // Dashboard
 // =========================
 
+function vulVoortgangSeizoenKeuze() {
+
+    const keuze = document.getElementById("voortgangSeizoenKeuze");
+
+    if (!keuze) return;
+
+    keuze.innerHTML = "";
+
+    // Actief seizoen
+    if (actiefSeizoen) {
+        const optieActief = document.createElement("option");
+        optieActief.value = "actief";
+        optieActief.textContent = actiefSeizoen.naam + " (actief)";
+        keuze.appendChild(optieActief);
+    }
+
+    // Eerdere en geplande seizoenen
+    alleSeizoenen
+        .filter(seizoen =>
+            !actiefSeizoen ||
+            Number(seizoen.id) !== Number(actiefSeizoen.id)
+        )
+        .forEach(seizoen => {
+
+            const optie = document.createElement("option");
+
+            optie.value = String(seizoen.id);
+            optie.textContent = seizoen.naam;
+
+            keuze.appendChild(optie);
+        });
+
+    // Eerder gekozen seizoen behouden
+    const bestaat = [...keuze.options].some(
+        optie => optie.value === String(voortgangSeizoenId)
+    );
+
+    if (!bestaat) {
+        voortgangSeizoenId = actiefSeizoen ? "actief" : "";
+    }
+
+    keuze.value = voortgangSeizoenId;
+}
+
+function kiesVoortgangSeizoen() {
+
+    const keuze = document.getElementById("voortgangSeizoenKeuze");
+
+    if (!keuze) return;
+
+    voortgangSeizoenId = keuze.value;
+
+    updateDashboard();
+}
+
 function vulFinancieelSeizoenKeuze() {
 
     const keuze = document.getElementById("financieelSeizoenKeuze");
@@ -4218,11 +4274,12 @@ async function laadEerdereSeizoenen() {
     }
 
     alleSeizoenen = [
-        ...(actiefSeizoen ? [actiefSeizoen] : []),
-        ...(data || [])
-    ];
+    ...(actiefSeizoen ? [actiefSeizoen] : []),
+    ...(data || [])
+];
 
-    vulFinancieelSeizoenKeuze();
+vulFinancieelSeizoenKeuze();
+vulVoortgangSeizoenKeuze();
 
     const geplandeSeizoenen =
         (data || []).filter(s => s.status === "gepland");
