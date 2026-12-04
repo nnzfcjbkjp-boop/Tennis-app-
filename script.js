@@ -4292,7 +4292,7 @@ function toonHuidigSeizoen() {
                 Actief seizoen
             </div>
 
-            <h3>${actiefSeizoen.naam}</h3>
+            <h3>${esc(actiefSeizoen.naam)}</h3>
 
             <p class="huidig-seizoen-periode">
                 ${startDatum} – ${eindDatum}
