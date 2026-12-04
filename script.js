@@ -3293,11 +3293,11 @@ const nieuweLes = {
     document.getElementById("popupTijd").value = nieuweTijd;
 
     document.getElementById("afwijkendTariefContainer").style.display = "none";
+    
     document.getElementById("popupAfwijkendTarief").value = "";
-    document.getElementById("popupType").value = "prive";
-    document.getElementById("popupVastMoment").checked = true;
+document.getElementById("popupVastMoment").checked = true;
 
-    updatePopupTarief();
+selecteerPopupLesType("prive");
 
     toonMelding(
         isNormaleLes
@@ -3356,8 +3356,39 @@ updateDashboard();
 }
 
 
+function selecteerPopupLesType(type) {
+
+    const typeVeld = document.getElementById("popupType");
+
+    if (!typeVeld) return;
+
+    typeVeld.value = type;
+
+    // Geselecteerde knop visueel markeren
+    document.querySelectorAll(".les-type-knop").forEach(knop => {
+        knop.classList.remove("actief");
+    });
+
+    const geselecteerdeKnop = document.querySelector(
+        `.les-type-knop[onclick="selecteerPopupLesType('${type}')"]`
+    );
+
+    if (geselecteerdeKnop) {
+        geselecteerdeKnop.classList.add("actief");
+    }
+
+    updatePopupTarief();
+}
+
 function updatePopupTarief() {
+
     const type = document.getElementById("popupType").value;
+
+    const vastMomentContainer =
+        document.getElementById("popupVastMomentContainer");
+
+    const tariefContainer =
+        document.getElementById("popupTariefContainer");
 
     const afwijkendContainer =
         document.getElementById("afwijkendTariefContainer");
@@ -3365,8 +3396,19 @@ function updatePopupTarief() {
     const afwijkendKnop =
         document.querySelector(".afwijkend-tarief-knop");
 
+    const afwijkendBedrag =
+        document.getElementById("afwijkendTariefBedrag");
+
     const isNormaleLes =
-        type === "prive" || type === "groep";
+        ["prive", "groep"].includes(type);
+
+    // Vast lesmoment alleen bij privé- en groepslessen
+    vastMomentContainer.style.display =
+        isNormaleLes ? "block" : "none";
+
+    // Afwijkend tarief alleen bij privé- en groepslessen
+    tariefContainer.style.display =
+        isNormaleLes ? "block" : "none";
 
     afwijkendContainer.style.display = "none";
 
@@ -3375,11 +3417,17 @@ function updatePopupTarief() {
             isNormaleLes ? "inline-flex" : "none";
     }
 
-    document.getElementById("popupAfwijkendTarief").value = "";
+    if (afwijkendBedrag) {
+        afwijkendBedrag.textContent = "";
+    }
 
-    document.getElementById("afwijkendTariefBedrag").textContent = "";
+    const afwijkendVeld =
+        document.getElementById("popupAfwijkendTarief");
+
+    if (afwijkendVeld) {
+        afwijkendVeld.value = "";
+    }
 }
-
 
 function toggleAfwijkendTarief() {
 
