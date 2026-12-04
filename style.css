@@ -4768,3 +4768,7 @@ textarea[id^="kalender-notitie-"] {
 #seizoensMonitor .dag-voortgang {
     height: 4px;
 }
+
+.seizoen-totaal-card {
+    display: none;
+}
