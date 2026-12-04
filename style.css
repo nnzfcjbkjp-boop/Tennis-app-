@@ -625,19 +625,39 @@ hr {
     cursor: pointer;
 }
 
+/* Premium voortgangsbalken */
+
 .voortgang {
     width: 120px;
-    height: 10px;
+    height: 12px;
     overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 999px;
-    background: #e5e7eb;
+    background: linear-gradient(
+        180deg,
+        #34466f 0%,
+        #202f54 100%
+    );
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.35),
+        0 1px 2px rgba(255, 255, 255, 0.04);
 }
 
 .voortgang-balk {
     height: 100%;
-    background: #22c55e;
+    min-width: 4px;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg,
+        #8fdc32 0%,
+        #baff52 100%
+    );
+    box-shadow:
+        0 0 6px rgba(168, 240, 68, 0.55),
+        0 0 12px rgba(168, 240, 68, 0.25);
+    transition: width 0.35s ease;
 }
-
 /* 10. DATUMGROEPEN EN BLOKKEN */
 .datum-header {
     margin: 10px 0 6px;
