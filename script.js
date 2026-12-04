@@ -93,6 +93,7 @@ let openBewerkLes = null;
 let openKalenderBewerkLes = null;
 let openKalenderBewerkActiviteit = null;
 let openKalenderNotitie = null;
+let blokRegistratieBezig = false;
 
 // =========================
 // Opstarten
@@ -1309,7 +1310,10 @@ function selecteerPopupBlokType(type) {
 }
 
 // Lesblok registreren vanuit popup
-function registreerPopupBlok() {
+async function registreerPopupBlok() {
+    if (blokRegistratieBezig) return;
+    blokRegistratieBezig = true;
+    try {
 
     const startDatum =
         document.getElementById("popupBlokStartDatum").value;
@@ -1361,11 +1365,16 @@ function registreerPopupBlok() {
             document.getElementById("popupBlokInterval").value;
     }
 
-    registreerBlok();
+    try {
+    const gelukt = await registreerBlok();
 
+if (gelukt) {
     closePopup();
 }
 
+} finally {
+    blokRegistratieBezig = false;
+}
 
 function openLesToevoegen() {
 
@@ -1638,6 +1647,7 @@ async function registreerUitval() {
 }
 
 
+
 async function registreerBlok() {
 
     const type =
@@ -1658,114 +1668,241 @@ async function registreerBlok() {
     const interval =
         Number(document.getElementById("blokInterval").value);
 
+    const toegestaneTypes = [
+        "prive",
+        "groep",
+        "weersomstandigheden",
+        "vakantie",
+        "trainer_afwezig"
+    ];
+
+    if (!toegestaneTypes.includes(type)) {
+        toonMelding("Ongeldig bloktype.");
+        return false;
+    }
+
     if (!startDatum || !eindDatum || startDatum > eindDatum) {
         toonMelding("Vul geldige start- en einddatums in.");
-        return;
+        return false;
     }
 
     if (type !== "vakantie") {
 
-        if (!start || !einde || !Number.isFinite(interval) || interval <= 0) {
+        if (!start || !einde ||
+            !Number.isFinite(interval) || interval <= 0) {
             toonMelding("Vul geldige tijden en een positief interval in.");
-            return;
+            return false;
         }
 
         if (start >= einde) {
             toonMelding("De eindtijd moet na de starttijd liggen.");
-            return;
+            return false;
         }
     }
 
-    let teller = 0;
+    try {
 
-    let dag = new Date(startDatum + "T12:00:00");
-    const laatsteDag = new Date(eindDatum + "T12:00:00");
+        // Gebruiker ophalen
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
 
-    while (dag <= laatsteDag) {
+        if (userError || !user) {
+            toonMelding("Je moet ingelogd zijn.");
+            return false;
+        }
 
-        const datumString =
-            dag.getFullYear() + "-" +
-            String(dag.getMonth() + 1).padStart(2, "0") + "-" +
-            String(dag.getDate()).padStart(2, "0");
+        // Seizoenen één keer ophalen
+        const { data: seizoenen, error: seizoenError } =
+            await supabaseClient
+                .from("Seizoenen")
+                .select("id, naam, startdatum, einddatum, status, btw_percentage")
+                .eq("user_id", user.id)
+                .in("status", ["actief", "gepland", "afgesloten"]);
 
-        if (type === "vakantie") {
+        if (seizoenError) {
+            console.error("Seizoenen ophalen mislukt:", seizoenError);
+            toonMelding("Seizoenen ophalen mislukt.");
+            return false;
+        }
 
-            const nieuweLes = {
-                datum: datumString,
-                tijdstip: "Vakantie",
-                type: type,
-                tarief: 0
-            };
+        // Alle registraties opbouwen
+        const rijen = [];
+        const betrokkenSeizoenen = new Map();
 
-            const opgeslagenLes =
-                await voegLesToeAanSupabase(nieuweLes);
+        let dag = new Date(startDatum + "T12:00:00");
+        const laatsteDag = new Date(eindDatum + "T12:00:00");
 
-            if (!opgeslagenLes) {
-                opslaan();
-                updateDashboard();
-                toonMelding(`${teller} dagen opgeslagen. Daarna is opslaan mislukt.`);
-                return;
+        while (dag <= laatsteDag) {
+
+            const datumString =
+                dag.getFullYear() + "-" +
+                String(dag.getMonth() + 1).padStart(2, "0") + "-" +
+                String(dag.getDate()).padStart(2, "0");
+
+            // Passend seizoen zoeken
+            const passendeSeizoenen = (seizoenen || [])
+                .filter(seizoen =>
+                    seizoen.startdatum <= datumString &&
+                    (!seizoen.einddatum || seizoen.einddatum >= datumString)
+                )
+                .sort((a, b) =>
+                    b.startdatum.localeCompare(a.startdatum)
+                );
+
+            const gekozenSeizoen =
+                passendeSeizoenen[0] || actiefSeizoen;
+
+            if (!gekozenSeizoen?.id) {
+                toonMelding(
+                    `Geen passend seizoen gevonden voor ${datumString}. Er is niets opgeslagen.`
+                );
+                return false;
             }
 
-            lessen.push(opgeslagenLes);
-            teller++;
+            betrokkenSeizoenen.set(
+                Number(gekozenSeizoen.id),
+                gekozenSeizoen
+            );
 
-        } else {
+            const voegRijToe = (tijdstip, tarief = 0) => {
 
-            let huidige =
-                new Date(`${datumString}T${start}:00`);
+                rijen.push({
+                    datum: datumString,
+                    tijdstip: tijdstip,
+                    type: type,
+                    tarief: tarief,
+                    vast_moment: ["prive", "groep"].includes(type),
+                    user_id: user.id,
+                    seizoen_id: gekozenSeizoen.id,
+                    btw_percentage: gekozenSeizoen.btw_percentage
+                });
+            };
 
-            const eind =
-                new Date(`${datumString}T${einde}:00`);
+            if (type === "vakantie") {
 
-            while (huidige < eind) {
+                voegRijToe("Vakantie");
 
-                const tijdstip =
-                    String(huidige.getHours()).padStart(2, "0") +
-                    ":" +
-                    String(huidige.getMinutes()).padStart(2, "0");
+            } else {
 
-                const nieuweLes = {
-    datum: datumString,
-    tijdstip: tijdstip,
-    type: type,
-    tarief:
-        type === "prive"
-            ? priveTarief
-            : type === "groep"
-            ? groepTarief
-            : 0,
-    vast_moment: ["prive", "groep"].includes(type)
-};
+                let huidige =
+                    new Date(`${datumString}T${start}:00`);
 
-                const opgeslagenLes =
-                    await voegLesToeAanSupabase(nieuweLes);
+                const eind =
+                    new Date(`${datumString}T${einde}:00`);
 
-                if (!opgeslagenLes) {
-                    opslaan();
-                    updateDashboard();
-                    toonMelding(`${teller} lessen opgeslagen. Daarna is opslaan mislukt.`);
-                    return;
+                while (huidige < eind) {
+
+                    const tijdstip =
+                        String(huidige.getHours()).padStart(2, "0") +
+                        ":" +
+                        String(huidige.getMinutes()).padStart(2, "0");
+
+                    const tarief =
+                        type === "prive"
+                            ? priveTarief
+                            : type === "groep"
+                            ? groepTarief
+                            : 0;
+
+                    voegRijToe(tijdstip, tarief);
+
+                    huidige.setMinutes(
+                        huidige.getMinutes() + interval
+                    );
                 }
+            }
 
-                lessen.push(opgeslagenLes);
-                teller++;
+            dag.setDate(dag.getDate() + 1);
+        }
 
-                huidige.setMinutes(
-                    huidige.getMinutes() + interval
+        if (rijen.length === 0) {
+            toonMelding("Geen registraties gevonden.");
+            return false;
+        }
+
+        // Afgesloten seizoenen controleren
+        const afgeslotenSeizoenen = [
+            ...betrokkenSeizoenen.values()
+        ].filter(seizoen => seizoen.status === "afgesloten");
+
+        if (afgeslotenSeizoenen.length > 0) {
+
+            const namen = afgeslotenSeizoenen
+                .map(seizoen => seizoen.naam)
+                .join(", ");
+
+            const bevestiging = confirm(
+                `De volgende seizoenen zijn afgesloten:\n\n${namen}\n\nWil je toch de registraties toevoegen?`
+            );
+
+            if (!bevestiging) {
+                return false;
+            }
+        }
+
+        // Alle registraties in één keer opslaan
+        const { data: opgeslagen, error: insertError } =
+            await supabaseClient
+                .from("Lessen")
+                .insert(rijen)
+                .select();
+
+        if (insertError) {
+            console.error("Lesblok opslaan mislukt:", insertError);
+            toonMelding("Opslaan van het lesblok mislukt.");
+            return false;
+        }
+
+        // Lokale lessenlijst bijwerken
+        lessen.push(...opgeslagen);
+
+        opslaan();
+        updateDashboard();
+
+        // Betrokken roosters bijwerken
+        const roosterSeizoenen = new Set(
+            opgeslagen
+                .filter(les =>
+                    les.vast_moment === true &&
+                    ["prive", "groep"].includes(les.type)
+                )
+                .map(les => Number(les.seizoen_id))
+        );
+
+        let roosterFout = false;
+
+        for (const seizoenId of roosterSeizoenen) {
+
+            const roosterOpgeslagen =
+                await slaRoosterSeizoenOp(seizoenId);
+
+            if (!roosterOpgeslagen) {
+                roosterFout = true;
+                console.error(
+                    "Rooster bijwerken mislukt voor seizoen:",
+                    seizoenId
                 );
             }
         }
 
-        dag.setDate(dag.getDate() + 1);
+        if (roosterFout) {
+            toonMelding(
+                `${opgeslagen.length} registraties opgeslagen. Een of meer roosters konden niet worden bijgewerkt.`
+            );
+        } else {
+            toonMelding(
+                `${opgeslagen.length} ${type === "vakantie" ? "dagen" : "lessen"} toegevoegd`
+            );
+        }
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Onverwachte fout bij lesblok:", error);
+        toonMelding("Er is iets misgegaan bij het registreren.");
+        return false;
     }
-
-    opslaan();
-    updateDashboard();
-
-    toonMelding(
-        `${teller} ${type === "vakantie" ? "dagen" : "lessen"} toegevoegd`
-    );
 }
 
 // =========================
