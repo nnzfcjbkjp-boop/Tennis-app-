@@ -1188,6 +1188,28 @@ seizoenLessen.forEach(les => {
 
     const resterend = Math.max(0, seizoenDoel - totaal);
 
+    // KPI-kaarten bijwerken
+const kpiGerealiseerd =
+    document.getElementById("seizoenKpiGerealiseerd");
+
+const kpiResterend =
+    document.getElementById("seizoenKpiResterend");
+
+const kpiPercentage =
+    document.getElementById("seizoenKpiPercentage");
+
+if (kpiGerealiseerd) {
+    kpiGerealiseerd.textContent = totaal;
+}
+
+if (kpiResterend) {
+    kpiResterend.textContent = resterend;
+}
+
+if (kpiPercentage) {
+    kpiPercentage.textContent = `${percentage}%`;
+}
+
     document.getElementById("seizoenTotaalAantal").textContent = totaal;
 
     document.getElementById("seizoenTotaalDoel").textContent =
