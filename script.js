@@ -559,14 +559,6 @@ if (type === "les") {
         </div>
 
         <div id="popupTariefContainer">
-            <div id="popupTarief" style="
-                text-align:center;
-                font-size:24px;
-                font-weight:700;
-                color:#A8F044;
-                margin:16px 0;">
-                ${euro(priveTarief)}
-            </div>
 
            <div class="afwijkend-tarief-rij">
     <button type="button"
@@ -3357,31 +3349,29 @@ updateDashboard();
     toonMelding("✅ Activiteit toegevoegd");
 }
 
-function updatePopupTarief() {
 
+function updatePopupTarief() {
     const type = document.getElementById("popupType").value;
-    const tariefElement = document.getElementById("popupTarief");
+
     const afwijkendContainer =
         document.getElementById("afwijkendTariefContainer");
 
     const afwijkendKnop =
-        document.querySelector("#fabSubMenu button[onclick='toggleAfwijkendTarief()']");
+        document.querySelector(".afwijkend-tarief-knop");
 
     const isNormaleLes =
         type === "prive" || type === "groep";
 
     afwijkendContainer.style.display = "none";
-    afwijkendKnop.style.display = isNormaleLes ? "block" : "none";
+
+    if (afwijkendKnop) {
+        afwijkendKnop.style.display =
+            isNormaleLes ? "inline-flex" : "none";
+    }
 
     document.getElementById("popupAfwijkendTarief").value = "";
 
-    if (type === "prive") {
-        tariefElement.textContent = euro(priveTarief);
-    } else if (type === "groep") {
-        tariefElement.textContent = euro(groepTarief);
-    } else {
-        tariefElement.textContent = "€ 0,00";
-    }
+    document.getElementById("afwijkendTariefBedrag").textContent = "";
 }
 
 
@@ -3405,33 +3395,33 @@ function toggleAfwijkendTarief() {
     }
 }
 
+
 function updateAfwijkendPreview() {
     const veld = document.getElementById("popupAfwijkendTarief");
     const type = document.getElementById("popupType").value;
 
-    const standaardTarief =
-        type === "prive" ? priveTarief : groepTarief;
-
-    const ingevuld = veld.value.trim() !== "";
-    const bedrag = ingevuld
-        ? Number(veld.value)
-        : standaardTarief;
-
-    const tariefElement = document.getElementById("popupTarief");
     const afwijkendBedragElement =
         document.getElementById("afwijkendTariefBedrag");
 
-    if (!Number.isFinite(bedrag) || bedrag < 0) {
-        tariefElement.textContent = "Controleer bedrag";
+    const ingevuld = veld.value.trim() !== "";
+    const bedrag = Number(veld.value);
+
+    if (!ingevuld) {
         afwijkendBedragElement.textContent = "";
         return;
     }
 
-    tariefElement.textContent = euro(bedrag);
-tariefElement.style.display = ingevuld ? "none" : "block";
+    if (!Number.isFinite(bedrag) || bedrag < 0) {
+        afwijkendBedragElement.textContent = "Ongeldig bedrag";
+        return;
+    }
 
-    afwijkendBedragElement.textContent =
-        ingevuld ? euro(bedrag) : "";
+    if (!["prive", "groep"].includes(type)) {
+        afwijkendBedragElement.textContent = "";
+        return;
+    }
+
+    afwijkendBedragElement.textContent = euro(bedrag);
 }
 
 // Sluit het zwevende actiemenu bij een tik erbuiten
