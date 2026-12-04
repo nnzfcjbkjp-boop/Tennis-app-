@@ -943,7 +943,7 @@ function controleerNieuwSeizoen() {
             <p>Controleer onderstaande gegevens voordat je verdergaat.</p>
 
             <div class="nieuw-seizoen-overzicht">
-                <p><strong>Naam</strong><br>${naam}</p>
+                <p><strong>Naam</strong><br>${esc(naam)}</p>
                 <p><strong>Startdatum</strong><br>${startWeergave}</p>
                 <p><strong>Einddatum</strong><br>${eindeWeergave}</p>
                 <p><strong>Lesweken</strong><br>${weken}</p>
