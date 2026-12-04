@@ -4203,3 +4203,153 @@ textarea[id^="kalender-notitie-"] {
     margin: 0;
     font-weight: 750;
 }
+
+
+/* =========================================
+   NIEUW LESREGISTRATIEMENU
+========================================= */
+
+/* Compacte indeling van de vijf lestypes */
+#fabSubMenu .les-type-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+/* Privéles en groepsles */
+#fabSubMenu .les-type-knop:nth-child(1),
+#fabSubMenu .les-type-knop:nth-child(2) {
+    grid-column: span 3;
+}
+
+/* Weer, leerling afwezig en trainer afwezig */
+#fabSubMenu .les-type-knop:nth-child(3),
+#fabSubMenu .les-type-knop:nth-child(4),
+#fabSubMenu .les-type-knop:nth-child(5) {
+    grid-column: span 2;
+}
+
+/* Basisstijl van alle lestypeknoppen */
+#fabSubMenu .les-type-knop {
+    width: 100%;
+    min-width: 0;
+    min-height: 76px;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 14px;
+
+    background: #24335F;
+    color: #B8C3DD;
+
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.25;
+
+    box-shadow: none;
+    cursor: pointer;
+}
+
+/* Iconen */
+#fabSubMenu .les-type-knop svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+    color: #B8C3DD;
+}
+
+/* Tarieven op de eerste twee knoppen */
+#fabSubMenu .les-type-knop small {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Geselecteerde optie */
+#fabSubMenu .les-type-knop.actief {
+    background: rgba(168,240,68,.10);
+    border: 1px solid var(--lime);
+    color: var(--lime);
+}
+
+#fabSubMenu .les-type-knop.actief svg,
+#fabSubMenu .les-type-knop.actief small {
+    color: var(--lime);
+}
+
+/* Hover en aanraking */
+#fabSubMenu .les-type-knop:active {
+    transform: scale(.97);
+}
+
+/* Afwijkend tarief */
+#fabSubMenu .afwijkend-tarief-knop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(168,240,68,.35);
+    border-radius: 12px;
+    background: rgba(168,240,68,.07);
+    color: var(--lime);
+    font-size: 13px;
+}
+
+#fabSubMenu .afwijkend-tarief-knop svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Registratieknop */
+#fabSubMenu .actie-toevoegen-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    margin-top: 12px;
+    border-radius: 13px;
+}
+
+#fabSubMenu .actie-toevoegen-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* Tariefweergave */
+#fabSubMenu #popupTarief {
+    margin: 12px 0 !important;
+    font-size: 25px !important;
+}
+
+/* Mobiele optimalisatie */
+@media screen and (max-width: 768px) {
+    #fabSubMenu .les-type-grid {
+        gap: 7px;
+        margin-bottom: 14px;
+    }
+
+    #fabSubMenu .les-type-knop {
+        min-height: 70px;
+        padding: 8px 3px;
+        font-size: 11px;
+        border-radius: 12px;
+    }
+
+    #fabSubMenu .les-type-knop svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    #fabSubMenu .les-type-knop small {
+        font-size: 10px;
+    }
+}
