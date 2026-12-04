@@ -4289,18 +4289,39 @@ textarea[id^="kalender-notitie-"] {
 }
 
 /* Afwijkend tarief */
+
+/* Afwijkend tarief – subtiele secundaire actie */
+
 #fabSubMenu .afwijkend-tarief-knop {
-    display: flex;
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 42px;
-    margin-bottom: 10px;
-    border: 1px solid rgba(168,240,68,.35);
-    border-radius: 12px;
-    background: rgba(168,240,68,.07);
-    color: var(--lime);
-    font-size: 13px;
+    gap: 7px;
+
+    width: auto !important;
+    min-height: 32px !important;
+    margin: 4px 0 8px auto !important;
+    padding: 5px 8px !important;
+
+    border: none !important;
+    border-radius: 8px;
+    background: transparent !important;
+
+    color: #A8B5CC !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    box-shadow: none !important;
+}
+
+#fabSubMenu .afwijkend-tarief-knop svg {
+    width: 14px;
+    height: 14px;
+    color: #A8B5CC !important;
+}
+
+#fabSubMenu .afwijkend-tarief-knop:active {
+    background: rgba(255,255,255,.05) !important;
 }
 
 #fabSubMenu .afwijkend-tarief-knop svg {
