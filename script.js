@@ -719,15 +719,27 @@ popup.innerHTML = `
 
         </div>
 
-        <div class="les-datum-tijd-veld">
-            <label for="popupBlokInterval">
-                Interval tussen registraties (minuten)
-            </label>
-            <input type="number"
-                id="popupBlokInterval"
-                value="60"
-                min="1">
-        </div>
+        <div class="interval-instelling">
+
+    <div class="interval-kop">
+        <label for="popupBlokInterval">
+            Interval tussen registraties
+        </label>
+
+        <span id="popupBlokIntervalWaarde">60 min</span>
+    </div>
+
+    <input
+        type="range"
+        id="popupBlokInterval"
+        min="5"
+        max="180"
+        step="5"
+        value="60"
+        oninput="updatePopupBlokInterval(this.value)"
+    >
+
+</div>
 
     </div>
 
@@ -1238,6 +1250,16 @@ function updatePopupBlokType() {
 
     document.getElementById("popupTijdBlok").style.display =
         type === "vakantie" ? "none" : "block";
+}
+
+function updatePopupBlokInterval(waarde) {
+    const weergave = document.getElementById(
+        "popupBlokIntervalWaarde"
+    );
+
+    if (weergave) {
+        weergave.textContent = `${waarde} min`;
+    }
 }
 
 function selecteerPopupBlokType(type) {
