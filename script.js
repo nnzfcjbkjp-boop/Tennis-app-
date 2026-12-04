@@ -4412,7 +4412,7 @@ function maakSeizoenKaart(seizoen) {
                 </div>
 
                 <div class="eerder-seizoen-naamblok">
-                    <h3>${seizoen.naam}</h3>
+                    <h3>${esc(seizoen.naam)}</h3>
                     <p>${start} – ${einde}</p>
                 </div>
 
