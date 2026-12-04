@@ -2401,7 +2401,7 @@ function tekenKalenderDagoverzicht() {
     type="button"
     class="kalender-bewerk-knop"
     onclick="toggleKalenderBewerkActiviteit(${index})"
-    aria-label="Les bewerken">
+aria-label="Activiteit bewerken">
     <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 20h9"/>
         <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
