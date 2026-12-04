@@ -4582,14 +4582,23 @@ async function slaRoosterSeizoenOp(seizoenId) {
         return false;
     }
 
-    if (
-        actiefSeizoen &&
-        Number(actiefSeizoen.id) === Number(seizoenId)
-    ) {
-        actiefSeizoen.rooster = rooster;
-        toonHuidigSeizoen();
-    }
+   // Rooster ook lokaal bijwerken voor eerdere seizoenen
+const seizoenInLijst = alleSeizoenen.find(
+    seizoen => Number(seizoen.id) === Number(seizoenId)
+);
 
+if (seizoenInLijst) {
+    seizoenInLijst.rooster = rooster;
+}
+
+// Actief seizoen bijwerken
+if (
+    actiefSeizoen &&
+    Number(actiefSeizoen.id) === Number(seizoenId)
+) {
+    actiefSeizoen.rooster = rooster;
+    toonHuidigSeizoen();
+}
     console.log("Seizoensrooster bijgewerkt:", rooster);
 
     return true;
@@ -4699,7 +4708,6 @@ async function voegLesToeAanSupabase(les) {
 
     // Rooster bijwerken van het seizoen waaraan de les gekoppeld is
 if (
-    gekozenSeizoen.status !== "afgesloten" &&
     les.vast_moment === true &&
     ["prive", "groep"].includes(les.type)
 ) {
