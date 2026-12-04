@@ -4403,3 +4403,40 @@ textarea[id^="kalender-notitie-"] {
     margin-top: 0 !important;
 }
 
+/* Afwijkend tarief – compacte regel */
+
+#fabSubMenu .afwijkend-tarief-rij {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 0 10px;
+}
+
+#fabSubMenu .afwijkend-tarief-knop {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    width: auto !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    padding: 5px 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: #A8B5CC !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+}
+
+#fabSubMenu .afwijkend-tarief-knop svg {
+    width: 15px;
+    height: 15px;
+}
+
+#fabSubMenu #afwijkendTariefBedrag {
+    color: var(--lime);
+    font-size: 14px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
