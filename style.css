@@ -4470,3 +4470,24 @@ textarea[id^="kalender-notitie-"] {
     text-align: center;
 }
 
+/* Datum en tijd compacter en gecentreerd */
+
+#fabSubMenu .les-datum-tijd-rij {
+    width: 88%;
+    margin: 0 auto 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+#fabSubMenu .les-datum-tijd-veld input {
+    width: 100% !important;
+    height: 40px !important;
+    padding: 0 4px !important;
+    font-size: 13px !important;
+    border-radius: 11px;
+}
+
+#fabSubMenu .les-datum-tijd-veld label {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
