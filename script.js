@@ -3454,8 +3454,6 @@ function selecteerPopupLesType(type) {
 
 function updatePopupTarief() {
 
-    function updatePopupTarief() {
-
     const typeVeld = document.getElementById("popupType");
 
     if (!typeVeld) return;
