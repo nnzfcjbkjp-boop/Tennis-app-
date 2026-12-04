@@ -502,72 +502,102 @@ function openSubMenu(type) {
     const overlay = document.getElementById("overlay");
 
     // 1. LES TOEVOEGEN
-   if (type === "les") {
-
+  
+if (type === "les") {
     popup.innerHTML = `
-        <div class="popup-title">🎾 Les toevoegen</div>
+        <div class="popup-title">Les toevoegen</div>
+
+        <div class="les-type-grid">
+            <button type="button" class="les-type-knop actief"
+                onclick="selecteerPopupLesType('prive')">
+                <i data-lucide="user-round"></i>
+                <span>Privéles</span>
+                <small>${euro(priveTarief)}</small>
+            </button>
+
+            <button type="button" class="les-type-knop"
+                onclick="selecteerPopupLesType('groep')">
+                <i data-lucide="users-round"></i>
+                <span>Groepsles</span>
+                <small>${euro(groepTarief)}</small>
+            </button>
+
+            <button type="button" class="les-type-knop"
+                onclick="selecteerPopupLesType('weersomstandigheden')">
+                <i data-lucide="cloud-rain"></i>
+                <span>Weer</span>
+            </button>
+
+            <button type="button" class="les-type-knop"
+                onclick="selecteerPopupLesType('afwezig')">
+                <i data-lucide="user-x"></i>
+                <span>Leerling afwezig</span>
+            </button>
+
+            <button type="button" class="les-type-knop"
+                onclick="selecteerPopupLesType('trainer_afwezig')">
+                <i data-lucide="calendar-x"></i>
+                <span>Trainer afwezig</span>
+            </button>
+        </div>
+
+        <input type="hidden" id="popupType" value="prive">
 
         <label>Datum</label>
-        <input type="date" id="popupDatum" value="${geselecteerdeKalenderDatum}">
+        <input type="date" id="popupDatum"
+            value="${geselecteerdeKalenderDatum}">
 
         <label>Tijd</label>
-        <input type="time" id="popupTijd" value="${huidigeTijd()}">
-
-        <label>Type les</label>
-        <select id="popupType" onchange="updatePopupTarief()">
-            <option value="prive">🎾 Privéles</option>
-            <option value="groep">👥 Groepsles</option>
-            <option value="weersomstandigheden">🌧️ Weer</option>
-            <option value="afwezig">🙃 Leerling afwezig</option>
-            <option value="trainer_afwezig">🚫 Trainer afwezig</option>
-        </select>
+        <input type="time" id="popupTijd"
+            value="${huidigeTijd()}">
 
         <div id="popupVastMomentContainer">
-    <label>
-        <input type="checkbox" id="popupVastMoment" checked>
-        Dit is een vast wekelijks lesmoment
-    </label>
-</div>
-
-        <div id="popupTarief" style="
-            text-align:center;
-            font-size:24px;
-            font-weight:700;
-            color:#A8F044;
-            margin:16px 0;">
-            ${euro(priveTarief)}
+            <label>
+                <input type="checkbox" id="popupVastMoment" checked>
+                Dit is een vast wekelijks lesmoment
+            </label>
         </div>
 
-        <button type="button"
-            onclick="toggleAfwijkendTarief()"
-            style="
-                background:transparent;
+        <div id="popupTariefContainer">
+            <div id="popupTarief" style="
+                text-align:center;
+                font-size:24px;
+                font-weight:700;
                 color:#A8F044;
-                border:1px solid rgba(168,240,68,.4);
-                margin-bottom:12px;">
-            ✏️ Afwijkend tarief
-        </button>
+                margin:16px 0;">
+                ${euro(priveTarief)}
+            </div>
 
-        <div id="afwijkendTariefContainer" style="display:none;">
-            <label>Nieuw tarief (€)</label>
-            <input
-                type="number"
-                id="popupAfwijkendTarief"
-                min="0"
-                step="0.01"
-                placeholder="Bijvoorbeeld 35,00"
-                oninput="updateAfwijkendPreview()">
+            <button type="button"
+                class="afwijkend-tarief-knop"
+                onclick="toggleAfwijkendTarief()">
+                <i data-lucide="pencil"></i>
+                Afwijkend tarief
+            </button>
+
+            <div id="afwijkendTariefContainer" style="display:none;">
+                <label>Nieuw tarief (€)</label>
+                <input type="number" id="popupAfwijkendTarief"
+                    min="0" step="0.01"
+                    placeholder="Bijvoorbeeld 35,00"
+                    oninput="updateAfwijkendPreview()">
+            </div>
         </div>
 
-       <button class="registreren-button actie-toevoegen-button"
-    onclick="registreerPopupLes()">
-    ➕ Les toevoegen
-</button>
+        <button class="registreren-button actie-toevoegen-button"
+            onclick="registreerPopupLes()">
+            <i data-lucide="plus"></i>
+            Les toevoegen
+        </button>
 
         <button class="popup-close" onclick="closePopup()">
             Sluiten
         </button>
     `;
+
+    if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+    }
 }
 
     // 2. INSTELLINGEN
