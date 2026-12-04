@@ -2137,6 +2137,23 @@ function updateKalenderEditTarief(index) {
     }
 }
 
+function updateKalenderEditType(index) {
+    const type = document.getElementById(
+        `kalender-edit-type-${index}`
+    ).value;
+
+    const checkbox = document.getElementById(
+        `kalender-edit-vast-${index}`
+    );
+
+    const isNormaleLes = ["prive", "groep"].includes(type);
+
+    checkbox.disabled = !isNormaleLes;
+    checkbox.checked = isNormaleLes;
+
+    updateKalenderEditTarief(index);
+}
+
 async function opslaanKalenderNotitie(index) {
     const les = lessen[index];
 
@@ -2188,17 +2205,27 @@ async function opslaanKalenderLes(index) {
         `kalender-edit-tarief-${index}`
     ).value);
 
+    const checkbox = document.getElementById(
+        `kalender-edit-vast-${index}`
+    );
+
     if (!Number.isFinite(tarief) || tarief < 0) {
         toonMelding("Controleer het tarief.");
         return;
     }
 
+    const vastMoment =
+        ["prive", "groep"].includes(type) &&
+        checkbox.checked;
+
     const gewijzigdeLes = {
         ...les,
         type,
-        tarief
+        tarief,
+        vast_moment: vastMoment
     };
 
+    // Les eerst opslaan in Supabase
     const opgeslagen = await updateLesInSupabase(gewijzigdeLes);
 
     if (!opgeslagen) {
@@ -2206,11 +2233,30 @@ async function opslaanKalenderLes(index) {
         return;
     }
 
+    // Lokale administratie bijwerken
     lessen[index] = gewijzigdeLes;
+
     openKalenderBewerkLes = null;
 
     opslaan();
+
+    // Seizoensrooster opnieuw opbouwen
+    let roosterOpgeslagen = true;
+
+    if (les.seizoen_id) {
+        roosterOpgeslagen = await slaRoosterSeizoenOp(
+            les.seizoen_id
+        );
+    }
+
     updateDashboard();
+
+    if (!roosterOpgeslagen) {
+        toonMelding(
+            "Les opgeslagen, maar het seizoensrooster kon niet worden bijgewerkt."
+        );
+        return;
+    }
 
     toonMelding("Registratie bijgewerkt.");
 }
@@ -2354,9 +2400,9 @@ function tekenKalenderDagoverzicht() {
                 html += `
                     <div class="bewerk-paneel kalender-bewerk-paneel">
                         <label>Type registratie</label>
-                        <select id="kalender-edit-type-${index}"
-                            onchange="updateKalenderEditTarief(${index})">
-
+                      <select id="kalender-edit-type-${index}"
+    onchange="updateKalenderEditType(${index})">
+    
                             <option value="prive" ${les.type === "prive" ? "selected" : ""}>🎾 Privéles</option>
                             <option value="groep" ${les.type === "groep" ? "selected" : ""}>👥 Groepsles</option>
                             <option value="weersomstandigheden" ${les.type === "weersomstandigheden" ? "selected" : ""}>🌧️ Weer</option>
@@ -2364,6 +2410,16 @@ function tekenKalenderDagoverzicht() {
                             <option value="afwezig" ${les.type === "afwezig" ? "selected" : ""}>🙃 Leerling afwezig</option>
                             <option value="trainer_afwezig" ${les.type === "trainer_afwezig" ? "selected" : ""}>🚫 Trainer afwezig</option>
                         </select>
+
+  <label class="checkbox-label">
+    <input
+        type="checkbox"
+        id="kalender-edit-vast-${index}"
+        ${les.vast_moment === true ? "checked" : ""}
+        ${["prive", "groep"].includes(les.type) ? "" : "disabled"}
+    >
+    Dit is een vast wekelijks lesmoment
+</label>
 
                         <label>Tarief (€)</label>
                         <input type="number"
@@ -2378,6 +2434,7 @@ function tekenKalenderDagoverzicht() {
     💾 Wijzigingen opslaan
 </button>
                     </div>
+                  
                 `;
             }
 
