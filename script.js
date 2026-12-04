@@ -3156,6 +3156,34 @@ const geselecteerdVoortgangSeizoen =
             seizoen =>
                 String(seizoen.id) === String(voortgangSeizoenId)
         );
+   const statusElement =
+    document.getElementById("voortgangSeizoenStatus");
+
+const periodeElement =
+    document.getElementById("voortgangSeizoenPeriode");
+
+if (statusElement && periodeElement) {
+
+    const status = geselecteerdVoortgangSeizoen?.status || "onbekend";
+
+    statusElement.textContent =
+        status.charAt(0).toUpperCase() + status.slice(1);
+
+    const start = geselecteerdVoortgangSeizoen?.startdatum;
+    const eind = geselecteerdVoortgangSeizoen?.einddatum;
+
+    const formatDatum = datum =>
+        datum
+            ? new Date(datum + "T12:00:00").toLocaleDateString("nl-NL", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            })
+            : "Onbekend";
+
+    periodeElement.textContent =
+        `${formatDatum(start)} – ${formatDatum(eind)}`;
+} 
     
 const weekdagen = {
     maandag: {},
@@ -3178,7 +3206,7 @@ const dagNamen = {
 };
 
 const aantalWeken =
-    Number(actiefSeizoen?.seizoen_weken) || 0;
+    Number(geselecteerdVoortgangSeizoen?.seizoen_weken) || 0;
 
 
 // Het opgeslagen rooster blijft leidend voor de seizoensadministratie
