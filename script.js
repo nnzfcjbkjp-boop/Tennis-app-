@@ -3354,18 +3354,34 @@ Object.entries(weekdagen).forEach(([dag, tijden]) => {
     const totaalDag = Object.values(tijden)
         .reduce((totaal, aantal) => totaal + aantal, 0);
 
-    seizoenHtml += `
-        <div
-            class="dag-header"
-            onclick="toggleSeizoensDag('${dag}')">
+    const doelDag = aantalMomenten * aantalWeken;
 
-            ${openSeizoensDagen[dag] ? "▼" : "▶"}
+const percentageDag = doelDag > 0
+    ? Math.min(100, (totaalDag / doelDag) * 100)
+    : 0;
 
-            ${dag.charAt(0).toUpperCase() + dag.slice(1)}
+seizoenHtml += `
+    <div
+        class="dag-header"
+        onclick="toggleSeizoensDag('${dag}')">
 
-            (${totaalDag})
+        <div class="dag-header-info">
+            <span>
+                ${openSeizoensDagen[dag] ? "▼" : "▶"}
+                ${dag.charAt(0).toUpperCase() + dag.slice(1)}
+            </span>
+
+            <strong>${totaalDag} / ${doelDag}</strong>
         </div>
-    `;
+
+        <div class="dag-voortgang">
+            <div
+                class="dag-voortgang-balk"
+                style="width: ${percentageDag}%">
+            </div>
+        </div>
+    </div>
+`;
 
     if (!openSeizoensDagen[dag]) return;
 
