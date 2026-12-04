@@ -4440,3 +4440,33 @@ textarea[id^="kalender-notitie-"] {
     white-space: nowrap;
 }
 
+/* Datum en tijd naast elkaar */
+
+#fabSubMenu .les-datum-tijd-rij {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+#fabSubMenu .les-datum-tijd-veld {
+    min-width: 0;
+}
+
+#fabSubMenu .les-datum-tijd-veld label {
+    margin: 0 0 7px;
+    font-size: 12px;
+}
+
+#fabSubMenu .les-datum-tijd-veld input {
+    width: 100% !important;
+    height: 44px !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 5px !important;
+    box-sizing: border-box;
+    border-radius: 12px;
+    font-size: 14px !important;
+    text-align: center;
+}
+
