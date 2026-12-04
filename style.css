@@ -4353,3 +4353,32 @@ textarea[id^="kalender-notitie-"] {
         font-size: 10px;
     }
 }
+
+/* Lesregistratie – definitieve knopafwerking */
+
+#fabSubMenu .les-type-knop:not(.actief) {
+    background: #24335F !important;
+    border: 1px solid rgba(255,255,255,.10) !important;
+    color: #D5DDF0 !important;
+}
+
+#fabSubMenu .les-type-knop:not(.actief) svg,
+#fabSubMenu .les-type-knop:not(.actief) small {
+    color: #AAB8D2 !important;
+}
+
+#fabSubMenu .afwijkend-tarief-knop {
+    background: rgba(168,240,68,.07) !important;
+    border: 1px solid rgba(168,240,68,.3) !important;
+    color: var(--lime) !important;
+}
+
+#fabSubMenu .actie-toevoegen-button {
+    margin-top: 16px !important;
+    margin-bottom: 12px !important;
+}
+
+#fabSubMenu .popup-close {
+    margin-top: 0 !important;
+}
+
