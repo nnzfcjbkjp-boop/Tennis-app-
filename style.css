@@ -4734,3 +4734,23 @@ textarea[id^="kalender-notitie-"] {
 #seizoensMonitor .regel strong {
     font-size: 13px;
 }
+
+/* Extra compacte weergave seizoensmomenten */
+
+#seizoensMonitor .regel {
+    padding: 2px 0;
+    min-height: 0;
+}
+
+#seizoensMonitor .voortgang {
+    height: 9px;
+}
+
+#seizoensMonitor .dag-header {
+    padding: 7px 11px;
+    gap: 5px;
+}
+
+#seizoensMonitor .dag-voortgang {
+    height: 4px;
+}
