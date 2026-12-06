@@ -4775,3 +4775,12 @@ textarea[id^="kalender-notitie-"] {
 .seizoen-totaal-card {
     display: none;
 }
+
+/* Checkbox seizoen voor onbepaalde tijd */
+#onbepaaldeTijd {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    cursor: pointer;
+}
