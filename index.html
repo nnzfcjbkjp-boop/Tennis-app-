@@ -906,6 +906,108 @@
 </div>
 <!-- Einde scherm-instellingen -->
 
+
+<!-- SCHERM: TARIEVEN -->
+<div id="scherm-instellingen-tarieven" class="app-scherm">
+
+    <div class="beheer-pagina-kop">
+        <button type="button"
+                class="beheer-terug-knop"
+                onclick="openInstellingenOverzicht()"
+                aria-label="Terug naar instellingen">
+            ‹
+        </button>
+        <div class="instellingen-tekst">
+            <h2>Tarieven</h2>
+            <p>Stel je lesprijzen en btw in.</p>
+        </div>
+    </div>
+
+    <div class="instellingen-sectie">
+        <div class="instellingen-rij">
+            <div class="instellingen-kolom">
+                <label>Privé (€)</label>
+                <input id="priveTarief" type="number"
+                       onchange="slaInstellingenOp()">
+            </div>
+
+            <div class="instellingen-kolom">
+                <label>Groep (€)</label>
+                <input id="groepTarief" type="number"
+                       onchange="slaInstellingenOp()">
+            </div>
+
+            <div class="instellingen-kolom btw-kolom">
+                <label>BTW (%)</label>
+                <input id="btwPercentage" type="number"
+                       onchange="slaInstellingenOp()">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- SCHERM: SEIZOENDOEL -->
+<div id="scherm-instellingen-seizoendoel" class="app-scherm">
+
+    <div class="beheer-pagina-kop">
+        <button type="button"
+                class="beheer-terug-knop"
+                onclick="openInstellingenOverzicht()"
+                aria-label="Terug naar instellingen">
+            ‹
+        </button>
+        <div class="instellingen-tekst">
+            <h2>Seizoendoel</h2>
+            <p>Stel het aantal lesweken van je seizoen in.</p>
+        </div>
+    </div>
+
+    <div class="instellingen-sectie">
+        <div class="instellingen-seizoen-invoer">
+            <label for="seizoenWeken">Aantal lesweken</label>
+            <input type="number"
+                   id="seizoenWeken"
+                   min="1"
+                   step="1"
+                   value="40"
+                   onchange="slaSeizoenWekenOp()">
+        </div>
+
+        <p class="instellingen-uitleg">
+            Het totale seizoendoel wordt automatisch berekend
+            op basis van je wekelijkse lesrooster.
+        </p>
+    </div>
+
+</div>
+
+<!-- SCHERM: ACCOUNT -->
+<div id="scherm-instellingen-account" class="app-scherm">
+
+    <div class="beheer-pagina-kop">
+        <button type="button"
+                class="beheer-terug-knop"
+                onclick="openInstellingenOverzicht()"
+                aria-label="Terug naar instellingen">
+            ‹
+        </button>
+        <div class="instellingen-tekst">
+            <h2>Account</h2>
+            <p>Beheer je accountsessie.</p>
+        </div>
+    </div>
+
+    <div class="instellingen-sectie">
+        <button type="button"
+                class="uitloggen-button"
+                onclick="logUit()">
+            Uitloggen
+        </button>
+    </div>
+
+</div>
+
 <!-- SCHERM: ADMINISTRATIEBEHEER -->
 <div id="scherm-administratiebeheer" class="app-scherm">
 
