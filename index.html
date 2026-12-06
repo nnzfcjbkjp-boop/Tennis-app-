@@ -814,64 +814,40 @@
 <div id="overlay" onclick="closePopup()"></div>
 
 
+
 <!-- SCHERM: INSTELLINGEN -->
 <div id="scherm-instellingen" class="app-scherm">
 
+    <div class="instellingen-overzicht-kop">
+        <h1>Instellingen</h1>
+        <p>Beheer je voorkeuren en administratie.</p>
+    </div>
 
-<div class="instellingen-sectie">
-
-    <div class="instellingen-sectie-kop">
-
-        <div class="instellingen-icoon">
+    <!-- TARIEVEN -->
+    <button type="button"
+            class="instellingen-menu-kaart"
+            onclick="openInstellingenOnderdeel('tarieven')">
+        <span class="instellingen-menu-icoon">
             <svg viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="1.8"
                  stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 6h16M4 12h16M4 18h16"/>
-                <path d="M9 4v4M15 10v4M9 16v4"/>
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 10h18M7 15h3"/>
             </svg>
-        </div>
+        </span>
+        <span class="instellingen-menu-tekst">
+            <strong>Tarieven</strong>
+            <small>Lesprijzen en btw instellen</small>
+            <small id="instellingenTarievenSamenvatting"></small>
+        </span>
+        <span class="instellingen-menu-pijl">›</span>
+    </button>
 
-        <div class="instellingen-tekst">
-            <h2>Tarieven</h2>
-            <p>Stel je lesprijzen Incl. BTW en btw-percentage in.</p>
-        </div>
-
-    </div>
-
-    <div class="instellingen-rij">
-
-        <div class="instellingen-kolom">
-            <label>Privé (€)</label>
-            <input id="priveTarief"
-                   type="number"
-                   onchange="slaInstellingenOp()">
-        </div>
-
-        <div class="instellingen-kolom">
-            <label>Groep (€)</label>
-            <input id="groepTarief"
-                   type="number"
-                   onchange="slaInstellingenOp()">
-        </div>
-
-        <div class="instellingen-kolom btw-kolom">
-            <label>BTW (%)</label>
-            <input id="btwPercentage"
-                   type="number"
-                   onchange="slaInstellingenOp()">
-        </div>
-
-    </div>
-
-</div>
-
-
-
-<div class="instellingen-sectie">
-
-    <div class="instellingen-sectie-kop">
-
-        <div class="instellingen-icoon">
+    <!-- SEIZOENDOEL -->
+    <button type="button"
+            class="instellingen-menu-kaart"
+            onclick="openInstellingenOnderdeel('seizoendoel')">
+        <span class="instellingen-menu-icoon">
             <svg viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="1.8"
                  stroke-linecap="round" stroke-linejoin="round">
@@ -879,135 +855,56 @@
                 <circle cx="12" cy="12" r="5"/>
                 <circle cx="12" cy="12" r="1.5"/>
             </svg>
-        </div>
+        </span>
+        <span class="instellingen-menu-tekst">
+            <strong>Seizoendoel</strong>
+            <small>Stel het aantal lesweken in</small>
+        </span>
+        <span class="instellingen-menu-pijl">›</span>
+    </button>
 
-        <div class="instellingen-tekst">
-            <h2>Seizoendoel</h2>
-            <p>Stel het aantal lesweken van je seizoen in.</p>
-        </div>
-
-    </div>
-
-    <div class="instellingen-seizoen-invoer">
-        <label for="seizoenWeken">Aantal lesweken</label>
-
-        <input
-            type="number"
-            id="seizoenWeken"
-            min="1"
-            step="1"
-            value="40"
-            onchange="slaSeizoenWekenOp()">
-    </div>
-
-    <p class="instellingen-uitleg">
-        Het totale seizoendoel wordt automatisch berekend op basis van je wekelijkse lesrooster.
-    </p>
-
-</div>
-
-
-<div class="instellingen-sectie">
-
-    <div class="instellingen-sectie-kop">
-
-        <div class="instellingen-icoon">
+    <!-- ACCOUNT -->
+    <button type="button"
+            class="instellingen-menu-kaart"
+            onclick="openInstellingenOnderdeel('account')">
+        <span class="instellingen-menu-icoon">
             <svg viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="1.8"
                  stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="8" r="4"/>
                 <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
             </svg>
-        </div>
-
-        <div class="instellingen-tekst">
-            <h2>Account</h2>
-            <p>Beheer je accountsessie en log veilig uit.</p>
-        </div>
-
-    </div>
-
-    <button
-        type="button"
-        class="uitloggen-button"
-        onclick="logUit()">
-        Uitloggen
+        </span>
+        <span class="instellingen-menu-tekst">
+            <strong>Account</strong>
+            <small>Beheer je accountsessie</small>
+        </span>
+        <span class="instellingen-menu-pijl">›</span>
     </button>
 
-</div>
-
-
-
-<div class="instellingen-sectie">
-
-    <div class="instellingen-sectie-kop">
-
-        <div class="instellingen-icoon">
+    <!-- ADMINISTRATIEBEHEER -->
+    <button type="button"
+            class="instellingen-menu-kaart"
+            onclick="openAdministratiebeheer()">
+        <span class="instellingen-menu-icoon">
             <svg viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="1.8"
                  stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="8" ry="3"/>
-                <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
-                <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83"/>
+                <path d="M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+                <path d="m4.93 19.07 2.83-2.83m8.48-8.48 2.83-2.83"/>
+                <circle cx="12" cy="12" r="4"/>
             </svg>
-        </div>
-
-        <div class="instellingen-tekst">
-            <h2>Back-up & Herstel</h2>
-            <p>Bewaar je administratie of herstel een eerdere back-up.</p>
-        </div>
-
-    </div>
-
-    <div id="backup-section" class="backup-acties">
-
-        <button type="button" id="btn-backup-export">
-            Exporteer (.json)
-        </button>
-
-        <button type="button" id="btn-backup-import">
-            Importeer (.json)
-        </button>
-
-        <input
-            type="file"
-            id="backup-file-input"
-            accept=".json,application/json"
-            style="display:none;">
-
-</div> <!-- Einde backup-section -->
-
-</div> <!-- Einde instellingen-sectie Back-up -->
-
-<div class="instellingen-sectie">
-
-    <div class="instellingen-sectie-kop">
-        <div class="instellingen-icoon">
-            ⚙️
-        </div>
-
-        <div class="instellingen-tekst">
-            <h2>Administratiebeheer</h2>
-            <p>Beheer je seizoenen en administratie.</p>
-        </div>
-    </div>
-
-   
-<button
-    type="button"
-    class="beheer-open-knop"
-    onclick="openAdministratiebeheer()">
-
-    <span>Open administratiebeheer</span>
-
-    <span class="beheer-open-pijl">→</span>
-
-</button>
+        </span>
+        <span class="instellingen-menu-tekst">
+            <strong>Administratiebeheer</strong>
+            <small>Beheer seizoenen, gegevens en back-ups</small>
+        </span>
+        <span class="instellingen-menu-pijl">›</span>
+    </button>
 
 </div>
-
-</div> <!-- Einde scherm-instellingen -->
-
+<!-- Einde scherm-instellingen -->
 
 <!-- SCHERM: ADMINISTRATIEBEHEER -->
 <div id="scherm-administratiebeheer" class="app-scherm">
