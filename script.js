@@ -4204,10 +4204,11 @@ function bewerkAppNaam() {
         return;
     }
 
-    appNaam = nieuweNaam;
+   appNaam = nieuweNaam;
+localStorage.setItem("appNaam", appNaam);
 
-    document.getElementById("appNaamTitel").textContent = appNaam;
-    document.title = appNaam;
+document.getElementById("appNaamTitel").textContent = appNaam;
+document.title = appNaam;
 
     sluiten();
     toonMelding("Naam opgeslagen.");
@@ -5462,7 +5463,8 @@ async function laadInstellingenUitSupabase() {
     groepTarief = Number(data.groep_tarief);
     btwPercentage = Number(data.btw_percentage);
     seizoenWeken = Number(data.seizoen_weken);
-    appNaam = data.app_naam;
+    appNaam = data.app_naam || "Mijn lesadministratie";
+    localStorage.setItem("appNaam", appNaam);
 
     document.getElementById("priveTarief").value = priveTarief;
     document.getElementById("groepTarief").value = groepTarief;
