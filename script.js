@@ -4235,6 +4235,66 @@ function bewerkAppNaam() {
     invoer.select();
 }
 
+
+// INSTELLINGEN - INTERNE NAVIGATIE
+
+function openInstellingenOnderdeel(onderdeel) {
+
+    const schermen = {
+        tarieven: "scherm-instellingen-tarieven",
+        seizoendoel: "scherm-instellingen-seizoendoel",
+        account: "scherm-instellingen-account"
+    };
+
+    const doelId = schermen[onderdeel];
+
+    if (!doelId) {
+        console.error("Onbekend instellingenonderdeel:", onderdeel);
+        return;
+    }
+
+    document.querySelectorAll(".app-scherm").forEach(scherm => {
+        scherm.classList.remove("actief");
+    });
+
+    document.getElementById(doelId).classList.add("actief");
+
+    document.querySelectorAll(".nav-item").forEach(knop => {
+        knop.classList.remove("actief");
+    });
+
+    document.querySelector(
+        '.nav-item[data-scherm="instellingen"]'
+    ).classList.add("actief");
+
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+}
+
+
+function openInstellingenOverzicht() {
+
+    document.querySelectorAll(".app-scherm").forEach(scherm => {
+        scherm.classList.remove("actief");
+    });
+
+    document.getElementById("scherm-instellingen")
+        .classList.add("actief");
+
+    document.querySelectorAll(".nav-item").forEach(knop => {
+        knop.classList.remove("actief");
+    });
+
+    document.querySelector(
+        '.nav-item[data-scherm="instellingen"]'
+    ).classList.add("actief");
+
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+}
+
 function navigeerNaar(scherm) {
 
     document.querySelectorAll(".app-scherm").forEach(element => {
