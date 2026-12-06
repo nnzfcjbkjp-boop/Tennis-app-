@@ -87,7 +87,8 @@
 <div id="scherm-dashboard" class="app-scherm actief">
 
 
-<!-- ONBOARDING POPUP: EERSTE SEIZOEN -->
+
+<!-- ONBOARDING POPUP -->
 <div id="seizoenOnboarding" class="seizoen-onboarding-overlay"
      style="display:none;">
 
@@ -101,64 +102,113 @@
             &times;
         </button>
 
+        <!-- KOP -->
         <div class="seizoen-onboarding-heading">
 
-    <div class="seizoen-onboarding-icoon">
-        <svg viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round">
+            <div class="seizoen-onboarding-icoon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M7 4.5c2.5 2 3.5 5 3 8s-2 5-4 6"/>
+                    <path d="M17 4.5c-2.5 2-3.5 5-3 8s2 5 4 6"/>
+                </svg>
+            </div>
 
-            <rect x="3" y="5" width="18" height="16" rx="2"/>
-            <path d="M16 3v4M8 3v4M3 10h18"/>
-            <path d="m9 15 2 2 4-4"/>
-
-        </svg>
-    </div>
-
-    <h2>Welkom bij je lesadministratie!</h2>
-
-</div>
-        <p>
-            Je administratie is bijna klaar.
-            Maak eerst je eerste seizoen aan.
-            Daarna kun je direct lessen registreren en je voortgang bijhouden.
-        </p>
-
-        <div class="seizoen-onboarding-info">
-
-            <strong>Goed om te weten</strong>
-
-            <p>
-                <b>1. Seizoen aanmaken</b><br>
-                Geef je seizoen een naam en kies een startdatum en einddatum.
-                Een volgend seizoen kun je alvast vooruit plannen.
-            </p>
-
-            <p>
-                <b>2. Lesweken en voortgang</b><br>
-                Het aantal lesweken is een richtgetal voor je seizoensdoel.
-                Het bepaalt niet wanneer je seizoen eindigt.
-            </p>
-
-            <p>
-                <b>3. Seizoensovergang</b><br>
-                Een seizoen sluit niet automatisch op de einddatum.
-                Een gepland seizoen wordt actief zodra de startdatum is bereikt
-                en je de app opent.
-            </p>
-
-            <p>
-                <b>4. Lessen en financiën</b><br>
-                Lessen worden aan een seizoen gekoppeld op basis van de
-                lesdatum. Zo kun je je omzet, btw en lesgeschiedenis
-                per seizoen bekijken.
-            </p>
+            <h2>Welkom bij je lesadministratie!</h2>
 
         </div>
 
+        <p class="seizoen-onboarding-intro">
+            Alles voor je tennislessen op één plek.
+        </p>
+
+        <!-- STAPPEN -->
+        <div class="seizoen-onboarding-stappen">
+
+            <div class="seizoen-onboarding-subtitel">
+                <span>In 3 stappen aan de slag</span>
+            </div>
+
+            <div class="seizoen-onboarding-stap">
+
+                <div class="seizoen-onboarding-nummer">1</div>
+
+                <div class="seizoen-onboarding-stap-icoon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18"/>
+                    </svg>
+                </div>
+
+                <div class="seizoen-onboarding-stap-tekst">
+                    <strong>Seizoen aanmaken</strong>
+                    <p>Stel je seizoen en lesdoel in.</p>
+                </div>
+
+            </div>
+
+            <div class="seizoen-onboarding-stap">
+
+                <div class="seizoen-onboarding-nummer">2</div>
+
+                <div class="seizoen-onboarding-stap-icoon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <rect x="5" y="4" width="14" height="18" rx="2"/>
+                        <path d="M9 4V3h6v1"/>
+                        <path d="m8 11 1.5 1.5L12 10"/>
+                        <path d="M14 12h2M8 17h2M14 17h2"/>
+                    </svg>
+                </div>
+
+                <div class="seizoen-onboarding-stap-tekst">
+                    <strong>Lessen registreren</strong>
+                    <p>Houd lessen, afwezigheid en activiteiten bij.</p>
+                </div>
+
+            </div>
+
+            <div class="seizoen-onboarding-stap">
+
+                <div class="seizoen-onboarding-nummer">3</div>
+
+                <div class="seizoen-onboarding-stap-icoon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M4 20V14"/>
+                        <path d="M10 20V10"/>
+                        <path d="M16 20V6"/>
+                        <path d="M22 20V3"/>
+                    </svg>
+                </div>
+
+                <div class="seizoen-onboarding-stap-tekst">
+                    <strong>Inzicht houden</strong>
+                    <p>Bekijk voortgang, omzet en btw.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ACTIEKNOP -->
         <button
             type="button"
             class="seizoen-onboarding-start"
@@ -169,7 +219,6 @@
     </div>
 
 </div>
-
 
     <!-- DASHBOARD -->
     <div class="card">
