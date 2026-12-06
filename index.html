@@ -1091,6 +1091,27 @@
         </div>
 
     </div>
+    
+    <!-- BACK-UP & HERSTEL -->
+<div class="card beheer-backup-card">
+    <h2>Back-up & Herstel</h2>
+    <p>Bewaar je administratie of herstel een eerdere back-up.</p>
+
+    <div id="backup-section" class="backup-acties">
+        <button type="button" id="btn-backup-export">
+            Exporteer (.json)
+        </button>
+
+        <button type="button" id="btn-backup-import">
+            Importeer (.json)
+        </button>
+
+        <input type="file"
+               id="backup-file-input"
+               accept=".json,application/json"
+               style="display:none;">
+    </div>
+</div>
 
     <!-- NIEUWE ADMINISTRATIE -->
     <div class="card beheer-reset-card">
