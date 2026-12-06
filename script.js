@@ -873,12 +873,11 @@ function startNieuwSeizoen() {
 
             <div style="margin: 14px 0;">
                 <label style="display:flex; align-items:center; gap:10px;">
-                    <input
-                        type="checkbox"
-                        id="seizoenOnbepaaldeTijd"
-                        onchange="toggleOnbepaaldeTijd()"
-                        style="width:auto;"
-                    >
+                   <input
+    type="checkbox"
+    id="seizoenOnbepaaldeTijd"
+    onchange="toggleOnbepaaldeTijd()"
+>
                     Seizoen voor onbepaalde tijd
                 </label>
             </div>
