@@ -4395,6 +4395,7 @@ updateTariefPreview();
 toonHuidigSeizoen();
 }
 
+
 function toonHuidigSeizoen() {
 
     const container = document.getElementById("huidigSeizoenKaart");
@@ -4408,15 +4409,16 @@ function toonHuidigSeizoen() {
         return;
     }
 
-    const startDatum = new Date(actiefSeizoen.startdatum)
+    const startDatum = new Date(actiefSeizoen.startdatum + "T12:00:00")
         .toLocaleDateString("nl-NL");
 
     const eindDatum = actiefSeizoen.einddatum
-    ? new Date(actiefSeizoen.einddatum + "T12:00:00")
-        .toLocaleDateString("nl-NL")
-    : "Geen einddatum";
-    
+        ? new Date(actiefSeizoen.einddatum + "T12:00:00")
+            .toLocaleDateString("nl-NL")
+        : "Geen einddatum";
+
     const aantalWeken = Number(actiefSeizoen.seizoen_weken) || 0;
+
     const aantalMomenten = Array.isArray(actiefSeizoen.rooster)
         ? actiefSeizoen.rooster.length
         : 0;
@@ -4434,6 +4436,43 @@ function toonHuidigSeizoen() {
             <p class="huidig-seizoen-periode">
                 ${startDatum} – ${eindDatum}
             </p>
+
+            <button
+                type="button"
+                class="annuleer-seizoen-knop"
+                onclick="toonEinddatumWijzigen()">
+                Einddatum wijzigen
+            </button>
+
+            <div id="einddatumWijzigenFormulier" style="display:none;">
+
+                <label for="nieuweSeizoenEinddatum">
+                    Nieuwe einddatum
+                </label>
+
+                <input
+                    type="date"
+                    id="nieuweSeizoenEinddatum"
+                    value="${esc(actiefSeizoen.einddatum || "")}"
+                    min="${esc(actiefSeizoen.startdatum)}">
+
+                <div class="nieuw-seizoen-acties">
+
+                    <button
+                        type="button"
+                        onclick="toonHuidigSeizoen()">
+                        Annuleren
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="slaNieuweSeizoenEinddatumOp()">
+                        Opslaan
+                    </button>
+
+                </div>
+
+            </div>
 
             <div class="seizoen-details">
 
@@ -4455,6 +4494,88 @@ function toonHuidigSeizoen() {
             </div>
         </div>
     `;
+}
+
+
+function toonEinddatumWijzigen() {
+
+    const formulier = document.getElementById(
+        "einddatumWijzigenFormulier"
+    );
+
+    if (formulier) {
+        formulier.style.display = "block";
+    }
+}
+
+
+async function slaNieuweSeizoenEinddatumOp() {
+
+    if (!actiefSeizoen?.id) {
+        toonMelding("Geen actief seizoen gevonden.");
+        return;
+    }
+
+    const invoer = document.getElementById(
+        "nieuweSeizoenEinddatum"
+    );
+
+    const nieuweEinddatum = invoer.value;
+
+    if (!nieuweEinddatum) {
+        toonMelding("Vul een nieuwe einddatum in.");
+        return;
+    }
+
+    if (nieuweEinddatum <= actiefSeizoen.startdatum) {
+        toonMelding("De einddatum moet na de startdatum liggen.");
+        return;
+    }
+
+    const knop = document.querySelector(
+        "#einddatumWijzigenFormulier button:last-child"
+    );
+
+    if (knop) {
+        knop.disabled = true;
+        knop.textContent = "Opslaan...";
+    }
+
+    const { data, error } = await supabaseClient.rpc(
+        "wijzig_seizoen_einddatum",
+        {
+            p_seizoen_id: actiefSeizoen.id,
+            p_nieuwe_einddatum: nieuweEinddatum
+        }
+    );
+
+    if (error) {
+
+        console.error("Einddatum wijzigen mislukt:", error);
+
+        toonMelding(
+            error.message.includes("overlap")
+                ? "Deze einddatum veroorzaakt overlap met een ander seizoen."
+                : error.message
+        );
+
+        if (knop) {
+            knop.disabled = false;
+            knop.textContent = "Opslaan";
+        }
+
+        return;
+    }
+
+    // Actuele gegevens opnieuw ophalen
+    await laadActiefSeizoenUitSupabase();
+    await laadEerdereSeizoenen();
+
+    updateDashboard();
+
+    toonMelding("Einddatum succesvol aangepast.");
+
+    console.log("Einddatum gewijzigd:", data);
 }
 
 async function laadEerdereSeizoenen() {
