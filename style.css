@@ -4889,3 +4889,157 @@ textarea[id^="kalender-notitie-"] {
     flex-shrink: 0;
     cursor: pointer;
 }
+
+
+/* =========================================
+   NIEUW INSTELLINGENOVERZICHT
+========================================= */
+
+.instellingen-overzicht-kop {
+    margin: 8px 0 22px;
+}
+
+.instellingen-overzicht-kop h1 {
+    margin: 0 0 7px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.instellingen-overzicht-kop p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Menu-kaarten */
+
+.instellingen-menu-kaart {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 82px;
+    gap: 14px;
+    margin-bottom: 12px;
+    padding: 14px;
+    box-sizing: border-box;
+
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 19px;
+
+    background: linear-gradient(
+        145deg,
+        #293B68,
+        #22335B
+    );
+
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        transform .15s ease,
+        border-color .2s ease,
+        background .2s ease;
+}
+
+.instellingen-menu-kaart:active {
+    transform: scale(.985);
+    border-color: rgba(168,240,68,.4);
+}
+
+/* Icoon */
+
+.instellingen-menu-icoon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+
+    border-radius: 14px;
+    background: rgba(168,240,68,.11);
+    color: var(--lime);
+}
+
+.instellingen-menu-icoon svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* Tekst */
+
+.instellingen-menu-tekst {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.instellingen-menu-tekst strong {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.instellingen-menu-tekst small {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Pijl */
+
+.instellingen-menu-pijl {
+    flex: 0 0 auto;
+    color: var(--lime);
+    font-size: 25px;
+    font-weight: 400;
+}
+
+/* Interne instellingenpagina's */
+
+#scherm-instellingen-tarieven,
+#scherm-instellingen-seizoendoel,
+#scherm-instellingen-account {
+    padding-bottom: 90px;
+}
+
+#scherm-instellingen-tarieven .instellingen-sectie,
+#scherm-instellingen-seizoendoel .instellingen-sectie,
+#scherm-instellingen-account .instellingen-sectie {
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 20px;
+    background: var(--card);
+}
+
+/* Administratiebeheer – back-upkaart */
+
+.beheer-backup-card {
+    margin-bottom: 16px;
+}
+
+.beheer-backup-card p {
+    margin: 0 0 14px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media screen and (max-width: 380px) {
+    .instellingen-menu-kaart {
+        min-height: 76px;
+        gap: 11px;
+        padding: 12px;
+    }
+
+    .instellingen-menu-icoon {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+    }
+}
