@@ -5017,7 +5017,7 @@ async function slaRoosterSeizoenOp(seizoenId) {
     const { data: seizoenLessen, error: lessenError } =
         await supabaseClient
             .from("Lessen")
-            ..select("datum, tijdstip, type, vast_moment, categorie_id")
+            .select("datum, tijdstip, type, vast_moment, categorie_id")
             .eq("user_id", user.id)
             .eq("seizoen_id", seizoenId);
 
