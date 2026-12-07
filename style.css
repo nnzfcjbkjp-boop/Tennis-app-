@@ -5207,3 +5207,36 @@ textarea {
         padding: 14px;
     }
 }
+
+/* Categorie statusknoppen */
+
+#scherm-instellingen-categorieen .categorie-status-knop {
+    min-height: 27px;
+    padding: 4px 10px;
+    margin-left: 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+}
+
+/* Uitschakelen: subtiel rood */
+
+#scherm-instellingen-categorieen .categorie-status-uitschakelen {
+    border: 1px solid rgba(239, 83, 80, .25);
+    background: rgba(239, 83, 80, .10);
+    color: #F08080;
+}
+
+/* Activeren: subtiel groen */
+
+#scherm-instellingen-categorieen .categorie-status-activeren {
+    border: 1px solid rgba(168, 240, 68, .25);
+    background: rgba(168, 240, 68, .10);
+    color: var(--lime);
+}
+
+#scherm-instellingen-categorieen .categorie-status-knop:active {
+    transform: scale(.96);
+}
