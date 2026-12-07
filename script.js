@@ -36,6 +36,7 @@ let seizoenWeken =
     Number(localStorage.getItem("seizoenWeken")) || 40;
 let actiefSeizoen = null;
 let alleSeizoenen = [];
+let categorieen = [];
 let financieelSeizoenId = "actief";
 let voortgangSeizoenId = "actief";
 let lessen =
@@ -147,6 +148,7 @@ await laadLessenUitSupabase();
 await laadActiviteitenUitSupabase();
 await laadInstellingenUitSupabase();
 await maakStandaardCategorieenAan();
+await laadCategorieenUitSupabase();
 await laadActiefSeizoenUitSupabase();
 await laadEerdereSeizoenen();
 
@@ -5533,6 +5535,35 @@ async function maakStandaardCategorieenAan() {
     }
 
     console.log("Standaardcategorieën aangemaakt.");
+    return true;
+}
+
+async function laadCategorieenUitSupabase() {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker ophalen mislukt:", userError);
+        return false;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("Categorieen")
+        .select("*")
+        .eq("user_id", user.id)
+        .eq("actief", true)
+        .order("volgorde", { ascending: true });
+
+    if (error) {
+        console.error("Categorieën laden mislukt:", error);
+        return false;
+    }
+
+    categorieen = data || [];
+
+    console.log("Categorieën geladen:", categorieen);
+
     return true;
 }
 
