@@ -5718,6 +5718,16 @@ function toonCategorieenBeheer() {
     `).join("");
 }
 
+function toonNieuwCategorieFormulier() {
+    document.getElementById("nieuweCategorieFormulier").style.display = "block";
+    document.getElementById("nieuweCategorieKnop").style.display = "none";
+}
+
+function verbergNieuwCategorieFormulier() {
+    document.getElementById("nieuweCategorieFormulier").style.display = "none";
+    document.getElementById("nieuweCategorieKnop").style.display = "block";
+}
+
 // =========================
 // BACK-UP EXPORT EN IMPORT
 // =========================
