@@ -5257,17 +5257,6 @@ if (les.vast_moment === true && teltMeeSeizoen) {
         );
     }
 }
-    const roosterOpgeslagen = await slaRoosterSeizoenOp(
-        gekozenSeizoen.id
-    );
-
-    if (!roosterOpgeslagen) {
-        console.error("Seizoensrooster bijwerken mislukt.");
-        toonMelding(
-            "Les opgeslagen, maar het rooster bijwerken is mislukt."
-        );
-    }
-}
 
     return data;
 }
