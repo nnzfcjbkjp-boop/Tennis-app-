@@ -37,6 +37,7 @@ let seizoenWeken =
 let actiefSeizoen = null;
 let alleSeizoenen = [];
 let categorieen = [];
+let geselecteerdeCategorie = null;
 let financieelSeizoenId = "actief";
 let voortgangSeizoenId = "actief";
 let lessen =
@@ -513,19 +514,20 @@ if (type === "les") {
         <div class="popup-title">Les toevoegen</div>
 
         <div class="les-type-grid">
-            <button type="button" class="les-type-knop actief"
-                onclick="selecteerPopupLesType('prive')">
-                <i data-lucide="user-round"></i>
-                <span>Privéles</span>
-                <small>${euro(priveTarief)}</small>
-            </button>
+            ${categorieen.map(categorie => `
+    <button
+        type="button"
+        class="les-type-knop"
+        data-categorie-id="${categorie.id}"
+        onclick="selecteerPopupCategorie(${categorie.id})">
 
-            <button type="button" class="les-type-knop"
-                onclick="selecteerPopupLesType('groep')">
-                <i data-lucide="users-round"></i>
-                <span>Groepsles</span>
-                <small>${euro(groepTarief)}</small>
-            </button>
+        <i data-lucide="tag"></i>
+
+        <span>${esc(categorie.naam)}</span>
+
+        <small>${euro(categorie.tarief)}</small>
+    </button>
+`).join("")}
 
             <button type="button" class="les-type-knop"
                 onclick="selecteerPopupLesType('weersomstandigheden')">
@@ -601,6 +603,10 @@ if (type === "les") {
             Sluiten
         </button>
     `;
+
+        if (categorieen.length > 0) {
+    selecteerPopupCategorie(categorieen[0].id);
+}
 
     if (typeof lucide !== "undefined") {
         lucide.createIcons();
@@ -3751,15 +3757,24 @@ async function registreerPopupLes() {
         return;
     }
 
-    const isNormaleLes =
-        type === "prive" || type === "groep";
+    const isCategorie =
+        type === "categorie" && geselecteerdeCategorie !== null;
 
-    const standaardTarief =
-        type === "prive"
-            ? priveTarief
-            : type === "groep"
-            ? groepTarief
-            : 0;
+    if (type === "categorie" && !isCategorie) {
+        toonMelding("Selecteer eerst een categorie.");
+        return;
+    }
+
+    const isNormaleLes =
+        type === "prive" || type === "groep" || isCategorie;
+
+    const standaardTarief = isCategorie
+        ? Number(geselecteerdeCategorie.tarief)
+        : type === "prive"
+        ? priveTarief
+        : type === "groep"
+        ? groepTarief
+        : 0;
 
     const afwijkendContainer =
         document.getElementById("afwijkendTariefContainer");
@@ -3770,7 +3785,7 @@ async function registreerPopupLes() {
     let tarief = standaardTarief;
 
     if (
-        isNormaleLes &&
+        ["prive", "groep"].includes(type) &&
         afwijkendContainer.style.display !== "none" &&
         afwijkendVeld.value.trim() !== ""
     ) {
@@ -3782,17 +3797,33 @@ async function registreerPopupLes() {
         }
     }
 
-   const vastMoment =
-    ["prive", "groep"].includes(type) &&
-    document.getElementById("popupVastMoment").checked;
+    const vastMoment =
+        isNormaleLes &&
+        document.getElementById("popupVastMoment").checked;
 
-const nieuweLes = {
-    datum: datum,
-    tijdstip: tijd,
-    type: type,
-    tarief: tarief,
-    vast_moment: vastMoment
-};
+    const registratieType = isCategorie
+    ? geselecteerdeCategorie.naam.trim().toLowerCase() === "privéles"
+        ? "prive"
+        : geselecteerdeCategorie.naam.trim().toLowerCase() === "groepsles"
+        ? "groep"
+        : "categorie"
+    : type;
+    
+    const nieuweLes = {
+        datum: datum,
+        tijdstip: tijd,
+        type: registratieType,
+        tarief: tarief,
+        vast_moment: vastMoment
+    };
+
+    if (isCategorie) {
+        nieuweLes.categorie_id = geselecteerdeCategorie.id;
+        nieuweLes.categorie_naam = geselecteerdeCategorie.naam;
+        nieuweLes.btw_percentage = Number(
+            geselecteerdeCategorie.btw_percentage
+        );
+    }
 
     const opgeslagenLes =
         await voegLesToeAanSupabase(nieuweLes);
@@ -3819,11 +3850,10 @@ const nieuweLes = {
     document.getElementById("popupTijd").value = nieuweTijd;
 
     document.getElementById("afwijkendTariefContainer").style.display = "none";
-    
     document.getElementById("popupAfwijkendTarief").value = "";
-document.getElementById("popupVastMoment").checked = true;
+    document.getElementById("popupVastMoment").checked = true;
 
-selecteerPopupLesType("prive");
+    selecteerPopupLesType("prive");
 
     toonMelding(
         isNormaleLes
@@ -3881,9 +3911,44 @@ updateDashboard();
     toonMelding("✅ Activiteit toegevoegd");
 }
 
+function selecteerPopupCategorie(categorieId) {
+
+    const categorie = categorieen.find(
+        item => Number(item.id) === Number(categorieId)
+    );
+
+    if (!categorie || !categorie.actief) {
+        console.error("Categorie niet gevonden of niet actief:", categorieId);
+        return;
+    }
+
+    geselecteerdeCategorie = categorie;
+
+    const typeVeld = document.getElementById("popupType");
+
+    if (typeVeld) {
+        typeVeld.value = "categorie";
+    }
+
+    document.querySelectorAll(".les-type-knop").forEach(knop => {
+        knop.classList.remove("actief");
+    });
+
+    const knop = document.querySelector(
+        `.les-type-knop[data-categorie-id="${categorieId}"]`
+    );
+
+    if (knop) {
+        knop.classList.add("actief");
+    }
+
+    updatePopupTarief();
+}
 
 function selecteerPopupLesType(type) {
 
+    geselecteerdeCategorie = null;
+    
     const typeVeld = document.getElementById("popupType");
 
     if (!typeVeld) return;
@@ -3932,13 +3997,16 @@ function updatePopupTarief() {
     const isNormaleLes =
         ["prive", "groep"].includes(type);
 
-    // Vast lesmoment alleen bij privé- en groepslessen
-    vastMomentContainer.style.display =
-        isNormaleLes ? "block" : "none";
+    const isCategorie =
+        type === "categorie" && geselecteerdeCategorie !== null;
 
-    // Afwijkend tarief alleen bij privé- en groepslessen
+    // Vast lesmoment bij privé-, groeps- en categorie-lessen
+    vastMomentContainer.style.display =
+        (isNormaleLes || isCategorie) ? "block" : "none";
+
+    // Tariefinstellingen bij betaalde lessen
     tariefContainer.style.display =
-        isNormaleLes ? "block" : "none";
+        (isNormaleLes || isCategorie) ? "block" : "none";
 
     afwijkendContainer.style.display = "none";
 
@@ -5112,7 +5180,7 @@ async function voegLesToeAanSupabase(les) {
             ...les,
             user_id: user.id,
             seizoen_id: gekozenSeizoen.id,
-            btw_percentage: gekozenSeizoen.btw_percentage
+           btw_percentage: les.btw_percentage ?? gekozenSeizoen.btw_percentage
         }])
         .select()
         .single();
