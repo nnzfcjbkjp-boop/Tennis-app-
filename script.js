@@ -38,6 +38,7 @@ let actiefSeizoen = null;
 let alleSeizoenen = [];
 let categorieen = [];
 let geselecteerdeCategorie = null;
+let teBewerkenCategorieId = null;
 let financieelSeizoenId = "actief";
 let voortgangSeizoenId = "actief";
 let lessen =
@@ -5725,29 +5726,51 @@ async function slaNieuweCategorieOp() {
         return;
     }
 
-    const hoogsteVolgorde = categorieen.reduce(
-        (hoogste, categorie) =>
-            Math.max(hoogste, Number(categorie.volgorde) || 0),
-        0
-    );
+        let opslagFout = null;
 
-    const { error } = await supabaseClient
-        .from("Categorieen")
-        .insert([{
-            user_id: user.id,
-            naam: naam,
-            tarief: tarief,
-            btw_percentage: btw,
-            actief: true,
-            telt_mee_seizoen: teltMeeSeizoen,
-            volgorde: hoogsteVolgorde + 1
-        }]);
+    if (teBewerkenCategorieId !== null) {
 
-    if (error) {
-        console.error("Categorie opslaan mislukt:", error);
-        toonMelding("Categorie opslaan mislukt.");
-        return;
+        const { error } = await supabaseClient
+            .from("Categorieen")
+            .update({
+                naam: naam,
+                tarief: tarief,
+                btw_percentage: btw,
+                telt_mee_seizoen: teltMeeSeizoen
+            })
+            .eq("id", teBewerkenCategorieId)
+            .eq("user_id", user.id);
+
+        opslagFout = error;
+
+    } else {
+
+        const hoogsteVolgorde = categorieen.reduce(
+            (hoogste, categorie) =>
+                Math.max(hoogste, Number(categorie.volgorde) || 0),
+            0
+        );
+
+        const { error } = await supabaseClient
+            .from("Categorieen")
+            .insert([{
+                user_id: user.id,
+                naam: naam,
+                tarief: tarief,
+                btw_percentage: btw,
+                actief: true,
+                telt_mee_seizoen: teltMeeSeizoen,
+                volgorde: hoogsteVolgorde + 1
+            }]);
+
+        opslagFout = error;
     }
+
+    if (opslagFout) {
+    console.error("Categorie opslaan mislukt:", opslagFout);
+    toonMelding("Categorie opslaan mislukt.");
+    return;
+}
 
     await laadCategorieenUitSupabase();
     toonCategorieenBeheer();
@@ -5757,9 +5780,7 @@ async function slaNieuweCategorieOp() {
     document.getElementById("categorieBtw").value = "21";
     document.getElementById("categorieTeltMeeSeizoen").checked = true;
 
-    verbergNieuwCategorieFormulier();
-
-    toonMelding("Categorie opgeslagen.");
+    teBewerkenCategorieId = null;
 }
 
 function toonCategorieenBeheer() {
@@ -5788,11 +5809,50 @@ function toonCategorieenBeheer() {
                     ${categorie.actief ? "Actief" : "Uitgeschakeld"}
                 </small>
             </div>
+
+            <button
+                type="button"
+                class="categorie-bewerk-knop"
+                onclick="bewerkCategorie(${categorie.id})">
+                Bewerken
+            </button>
         </div>
     `).join("");
 }
 
+function bewerkCategorie(categorieId) {
+
+    const categorie = categorieen.find(
+        item => Number(item.id) === Number(categorieId)
+    );
+
+    if (!categorie) {
+        toonMelding("Categorie niet gevonden.");
+        return;
+    }
+
+    teBewerkenCategorieId = categorie.id;
+
+    document.getElementById("categorieNaam").value = categorie.naam;
+    document.getElementById("categorieTarief").value = categorie.tarief;
+    document.getElementById("categorieBtw").value = categorie.btw_percentage;
+    document.getElementById("categorieTeltMeeSeizoen").checked =
+        categorie.telt_mee_seizoen;
+
+    document.getElementById("nieuweCategorieFormulier").style.display = "block";
+    document.getElementById("nieuweCategorieKnop").style.display = "none";
+
+}
+
 function toonNieuwCategorieFormulier() {
+
+    teBewerkenCategorieId = null;
+
+    document.getElementById("categorieNaam").value = "";
+    document.getElementById("categorieTarief").value = "";
+    document.getElementById("categorieBtw").value = "21";
+    document.getElementById("categorieTeltMeeSeizoen").checked = true;
+
     document.getElementById("nieuweCategorieFormulier").style.display = "block";
     document.getElementById("nieuweCategorieKnop").style.display = "none";
 }
