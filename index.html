@@ -954,10 +954,60 @@
         <div id="categorieenBeheerLijst"></div>
 
         <button type="button"
-                id="nieuweCategorieKnop"
-                class="registreren-button">
-            + Nieuwe categorie
+        id="nieuweCategorieKnop"
+        class="registreren-button"
+        onclick="toonNieuwCategorieFormulier()">
+    + Nieuwe categorie
+</button>
+
+<div id="nieuweCategorieFormulier" style="display:none;">
+
+    <h3>Nieuwe categorie toevoegen</h3>
+
+    <label for="categorieNaam">Categorienaam</label>
+    <input
+        type="text"
+        id="categorieNaam"
+        placeholder="Bijvoorbeeld: Privétraining">
+
+    <label for="categorieTarief">Tarief inclusief btw (€)</label>
+    <input
+        type="number"
+        id="categorieTarief"
+        min="0"
+        step="0.01"
+        placeholder="50,00">
+
+    <label for="categorieBtw">Btw-percentage (%)</label>
+    <input
+        type="number"
+        id="categorieBtw"
+        min="0"
+        max="100"
+        step="0.1"
+        value="21">
+
+    <label>
+        <input
+            type="checkbox"
+            id="categorieTeltMeeSeizoen"
+            checked>
+        Meetellen voor seizoensvoortgang
+    </label>
+
+    <div class="categorie-formulier-acties">
+        <button type="button"
+                onclick="slaNieuweCategorieOp()">
+            Categorie opslaan
         </button>
+
+        <button type="button"
+                onclick="verbergNieuwCategorieFormulier()">
+            Annuleren
+        </button>
+    </div>
+
+</div>
     </div>
 
 </div>
