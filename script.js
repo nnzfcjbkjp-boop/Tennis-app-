@@ -3236,12 +3236,8 @@ document.getElementById("dashboardOmzetExcl").innerText =
     document.getElementById("kaartTotaalBTW").innerText =
         euro(totaalBTW);
 
-   const echteLessen =
-lessen.filter(les =>
-
-    les.type === "prive" ||
-    les.type === "groep"
-
+   const echteLessen = lessen.filter(les =>
+    isBetaaldeLes(les)
 ).length;
 
 document.getElementById("kaartTotaalLessen").innerText =
