@@ -514,7 +514,7 @@ if (type === "les") {
         <div class="popup-title">Les toevoegen</div>
 
         <div class="les-type-grid">
-            ${categorieen.map(categorie => `
+           ${categorieen.filter(categorie => categorie.actief).map(categorie => `
     <button
         type="button"
         class="les-type-knop"
@@ -5670,7 +5670,6 @@ async function laadCategorieenUitSupabase() {
         .from("Categorieen")
         .select("*")
         .eq("user_id", user.id)
-        .eq("actief", true)
         .order("volgorde", { ascending: true });
 
     if (error) {
