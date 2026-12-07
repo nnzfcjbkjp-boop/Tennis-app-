@@ -3462,19 +3462,22 @@ const opgeslagenRooster = Array.isArray(geselecteerdVoortgangSeizoen?.rooster)
     : [];
 
 // Alleen lessen uit het geselecteerde seizoen
-const seizoenLessen = lessen.filter(les =>
-    Number(les.seizoen_id) === Number(seizoen.id) &&
-    (
-        ["prive", "groep"].includes(les.type) ||
+const seizoenLessen = geselecteerdVoortgangSeizoen
+    ? lessen.filter(les =>
+        Number(les.seizoen_id) === Number(geselecteerdVoortgangSeizoen.id) &&
         (
-            les.type === "categorie" &&
-            categorieen.some(categorie =>
-                Number(categorie.id) === Number(les.categorie_id) &&
-                categorie.telt_mee_seizoen === true
+            ["prive", "groep"].includes(les.type) ||
+            (
+                les.type === "categorie" &&
+                categorieen.some(categorie =>
+                    Number(categorie.id) === Number(les.categorie_id) &&
+                    categorie.telt_mee_seizoen === true
+                )
             )
         )
     )
-);
+    : [];
+    
     console.log("SEIZOENSMONITOR CONTROLE", {
     actiefSeizoenId: actiefSeizoen?.id,
     actiefSeizoenNaam: actiefSeizoen?.naam,
