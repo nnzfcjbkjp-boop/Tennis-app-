@@ -5234,10 +5234,29 @@ async function voegLesToeAanSupabase(les) {
     }
 
     // Rooster bijwerken van het seizoen waaraan de les gekoppeld is
-if (
-    les.vast_moment === true &&
-    ["prive", "groep"].includes(les.type)
-) {
+const teltMeeSeizoen =
+    ["prive", "groep"].includes(les.type) ||
+    (
+        les.type === "categorie" &&
+        categorieen.some(categorie =>
+            Number(categorie.id) === Number(les.categorie_id) &&
+            categorie.telt_mee_seizoen === true
+        )
+    );
+
+if (les.vast_moment === true && teltMeeSeizoen) {
+
+    const roosterOpgeslagen = await slaRoosterSeizoenOp(
+        gekozenSeizoen.id
+    );
+
+    if (!roosterOpgeslagen) {
+        console.error("Seizoensrooster bijwerken mislukt.");
+        toonMelding(
+            "Les opgeslagen, maar het rooster bijwerken is mislukt."
+        );
+    }
+}
     const roosterOpgeslagen = await slaRoosterSeizoenOp(
         gekozenSeizoen.id
     );
