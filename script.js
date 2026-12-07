@@ -4345,11 +4345,11 @@ document.title = appNaam;
 function openInstellingenOnderdeel(onderdeel) {
 
     const schermen = {
-        tarieven: "scherm-instellingen-tarieven",
-        seizoendoel: "scherm-instellingen-seizoendoel",
-        account: "scherm-instellingen-account"
-    };
-
+    tarieven: "scherm-instellingen-tarieven",
+    seizoendoel: "scherm-instellingen-seizoendoel",
+    account: "scherm-instellingen-account",
+    categorieen: "scherm-instellingen-categorieen"
+};
     const doelId = schermen[onderdeel];
 
     if (!doelId) {
