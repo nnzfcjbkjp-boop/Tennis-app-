@@ -5043,3 +5043,10 @@ textarea[id^="kalender-notitie-"] {
         height: 42px;
     }
 }
+
+#activiteitOmschrijving,
+#activiteitDatum,
+#activiteitStarttijd,
+#activiteitEindtijd {
+    font-size: 16px !important;
+}
