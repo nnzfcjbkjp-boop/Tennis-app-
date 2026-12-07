@@ -5044,14 +5044,8 @@ textarea[id^="kalender-notitie-"] {
     }
 }
 
-#activiteitOmschrijving,
-#activiteitDatum,
-#activiteitStarttijd,
-#activiteitEindtijd {
+input,
+select,
+textarea {
     font-size: 16px !important;
-}
-
-#fabSubMenu input[type="text"] {
-    font-size: 16px !important;
-    transform: none !important;
 }
