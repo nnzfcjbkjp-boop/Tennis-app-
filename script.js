@@ -38,6 +38,7 @@ let actiefSeizoen = null;
 let alleSeizoenen = [];
 let categorieen = [];
 let geselecteerdeCategorie = null;
+let geselecteerdeUitvalCategorie = null;
 let teBewerkenCategorieId = null;
 let financieelSeizoenId = "actief";
 let voortgangSeizoenId = "actief";
@@ -515,7 +516,9 @@ if (type === "les") {
         <div class="popup-title">Les toevoegen</div>
 
         <div class="les-type-grid">
-           ${categorieen.filter(categorie => categorie.actief).map(categorie => `
+          ${categorieen.filter(categorie =>
+    categorie.actief && categorie.categorie_type === "les"
+).map(categorie => `
     <button
         type="button"
         class="les-type-knop"
@@ -547,6 +550,25 @@ if (type === "les") {
                 <i data-lucide="calendar-x"></i>
                 <span>Trainer afwezig</span>
             </button>
+                </div>
+
+        <div class="popup-title">Uitval registreren</div>
+
+        <div class="les-type-grid">
+            ${categorieen.filter(categorie =>
+                categorie.actief && categorie.categorie_type === "uitval"
+            ).map(categorie => `
+                <button
+                    type="button"
+                    class="les-type-knop"
+                    data-uitval-categorie-id="${categorie.id}"
+                    onclick="selecteerPopupUitvalCategorie(${categorie.id})">
+
+                    <i data-lucide="calendar-x"></i>
+
+                    <span>${esc(categorie.naam)}</span>
+                </button>
+            `).join("")}
         </div>
 
         <input type="hidden" id="popupType" value="prive">
@@ -594,6 +616,14 @@ if (type === "les") {
             </div>
         </div>
 
+<div id="popupUitvalNotitieContainer" style="display:none;">
+    <label for="popupUitvalNotitie">Opmerking (optioneel)</label>
+    <textarea
+        id="popupUitvalNotitie"
+        placeholder="Eventuele toelichting..."
+        rows="2"></textarea>
+</div>
+
         <button class="registreren-button actie-toevoegen-button"
             onclick="registreerPopupLes()">
             <i data-lucide="plus"></i>
@@ -605,10 +635,13 @@ if (type === "les") {
         </button>
     `;
 
-        if (categorieen.length > 0) {
-    selecteerPopupCategorie(categorieen[0].id);
-}
+       const eersteLesCategorie = categorieen.find(categorie =>
+    categorie.actief && categorie.categorie_type === "les"
+);
 
+if (eersteLesCategorie) {
+    selecteerPopupCategorie(eersteLesCategorie.id);
+}
     if (typeof lucide !== "undefined") {
         lucide.createIcons();
     }
@@ -3793,6 +3826,67 @@ async function registreerPopupLes() {
     const isCategorie =
         type === "categorie" && geselecteerdeCategorie !== null;
 
+    const isUitvalCategorie =
+    type === "uitval" &&
+    geselecteerdeUitvalCategorie !== null;
+
+if (type === "uitval" && !isUitvalCategorie) {
+    toonMelding("Selecteer eerst een uitvalcategorie.");
+    return;
+}
+
+// Uitvalcategorie registreren
+if (isUitvalCategorie) {
+
+    const nieuweUitval = {
+        datum: datum,
+        tijdstip: tijd,
+        type: "uitval",
+        categorie_id: geselecteerdeUitvalCategorie.id,
+        categorie_naam: geselecteerdeUitvalCategorie.naam,
+        notitie: document.getElementById("popupUitvalNotitie")?.value.trim() || "",
+        tarief: 0,
+        btw_percentage: 0,
+        vast_moment: false
+    };
+
+    const opgeslagenUitval =
+        await voegLesToeAanSupabase(nieuweUitval);
+
+    if (!opgeslagenUitval) {
+        return;
+    }
+
+    lessen.push(opgeslagenUitval);
+
+    opslaan();
+    updateDashboard();
+
+    const [uren, minuten] = tijd.split(":").map(Number);
+
+    const volgendeTijd = new Date();
+    volgendeTijd.setHours(uren, minuten + 60, 0, 0);
+
+    const nieuweTijd =
+        String(volgendeTijd.getHours()).padStart(2, "0") +
+        ":" +
+        String(volgendeTijd.getMinutes()).padStart(2, "0");
+
+    document.getElementById("popupTijd").value = nieuweTijd;
+
+    const notitieVeld = document.getElementById("popupUitvalNotitie");
+
+    if (notitieVeld) {
+        notitieVeld.value = "";
+    }
+
+    selecteerPopupLesType("prive");
+
+    toonMelding("Uitval geregistreerd");
+
+    return;
+}
+    
     if (type === "categorie" && !isCategorie) {
         toonMelding("Selecteer eerst een categorie.");
         return;
@@ -3950,12 +4044,17 @@ function selecteerPopupCategorie(categorieId) {
         item => Number(item.id) === Number(categorieId)
     );
 
-    if (!categorie || !categorie.actief) {
+if (
+    !categorie ||
+    !categorie.actief ||
+    categorie.categorie_type !== "les"
+) {
         console.error("Categorie niet gevonden of niet actief:", categorieId);
         return;
     }
 
     geselecteerdeCategorie = categorie;
+    geselecteerdeUitvalCategorie = null;
 
     const typeVeld = document.getElementById("popupType");
 
@@ -3978,9 +4077,50 @@ function selecteerPopupCategorie(categorieId) {
     updatePopupTarief();
 }
 
+function selecteerPopupUitvalCategorie(categorieId) {
+
+    const categorie = categorieen.find(
+        item => Number(item.id) === Number(categorieId)
+    );
+
+    if (
+        !categorie ||
+        !categorie.actief ||
+        categorie.categorie_type !== "uitval"
+    ) {
+        console.error("Uitvalcategorie niet gevonden of niet actief:", categorieId);
+        return;
+    }
+
+    geselecteerdeUitvalCategorie = categorie;
+
+    geselecteerdeCategorie = null;
+
+    const typeVeld = document.getElementById("popupType");
+
+    if (typeVeld) {
+        typeVeld.value = "uitval";
+    }
+
+    document.querySelectorAll(".les-type-knop").forEach(knop => {
+        knop.classList.remove("actief");
+    });
+
+    const knop = document.querySelector(
+        `.les-type-knop[data-uitval-categorie-id="${categorieId}"]`
+    );
+
+    if (knop) {
+        knop.classList.add("actief");
+    }
+
+    updatePopupTarief();
+}
+
 function selecteerPopupLesType(type) {
 
     geselecteerdeCategorie = null;
+    geselecteerdeUitvalCategorie = null;
     
     const typeVeld = document.getElementById("popupType");
 
@@ -4018,6 +4158,9 @@ function updatePopupTarief() {
     const tariefContainer =
         document.getElementById("popupTariefContainer");
 
+    const uitvalNotitieContainer =
+    document.getElementById("popupUitvalNotitieContainer");
+
     const afwijkendContainer =
         document.getElementById("afwijkendTariefContainer");
 
@@ -4027,13 +4170,26 @@ function updatePopupTarief() {
     const afwijkendBedrag =
         document.getElementById("afwijkendTariefBedrag");
 
+    const afwijkendVeld =
+        document.getElementById("popupAfwijkendTarief");
+
     const isNormaleLes =
         ["prive", "groep"].includes(type);
 
     const isCategorie =
-        type === "categorie" && geselecteerdeCategorie !== null;
+        type === "categorie" &&
+        geselecteerdeCategorie !== null;
 
-    // Vast lesmoment bij privé-, groeps- en categorie-lessen
+    const isUitvalCategorie =
+        type === "uitval" &&
+        geselecteerdeUitvalCategorie !== null;
+
+    if (uitvalNotitieContainer) {
+    uitvalNotitieContainer.style.display =
+        isUitvalCategorie ? "block" : "none";
+}
+
+    // Vast lesmoment bij betaalde lessen
     vastMomentContainer.style.display =
         (isNormaleLes || isCategorie) ? "block" : "none";
 
@@ -4051,9 +4207,6 @@ function updatePopupTarief() {
     if (afwijkendBedrag) {
         afwijkendBedrag.textContent = "";
     }
-
-    const afwijkendVeld =
-        document.getElementById("popupAfwijkendTarief");
 
     if (afwijkendVeld) {
         afwijkendVeld.value = "";
@@ -5689,26 +5842,59 @@ async function laadCategorieenUitSupabase() {
     return true;
 }
 
+function updateCategorieFormulier() {
+    const type = document.getElementById("categorieType").value;
+
+    const lesVelden = document.getElementById("categorieLesVelden");
+    const titel = document.getElementById("categorieFormulierTitel");
+
+    if (type === "uitval") {
+        lesVelden.style.display = "none";
+        titel.textContent = "Nieuwe uitvalcategorie toevoegen";
+    } else {
+        lesVelden.style.display = "block";
+        titel.textContent = "Nieuwe lescategorie toevoegen";
+    }
+}
+
 async function slaNieuweCategorieOp() {
 
     const naam = document.getElementById("categorieNaam").value.trim();
-    const tarief = Number(document.getElementById("categorieTarief").value);
-    const btw = Number(document.getElementById("categorieBtw").value);
-    const teltMeeSeizoen =
-        document.getElementById("categorieTeltMeeSeizoen").checked;
+const categorieType = document.getElementById("categorieType").value;
+
+const tariefVeld = document.getElementById("categorieTarief");
+const btwVeld = document.getElementById("categorieBtw");
+
+const tarief = categorieType === "les"
+    ? Number(tariefVeld.value)
+    : 0;
+
+const btw = categorieType === "les"
+    ? Number(btwVeld.value)
+    : 0;
+
+const teltMeeSeizoen = categorieType === "les"
+    ? document.getElementById("categorieTeltMeeSeizoen").checked
+    : false;
 
     if (!naam) {
         toonMelding("Vul een categorienaam in.");
         return;
     }
 
-    if (document.getElementById("categorieTarief").value === "" || tarief < 0 || !Number.isFinite(tarief)) {
+   if (categorieType === "les") {
+
+    if (
+        tariefVeld.value === "" ||
+        !Number.isFinite(tarief) ||
+        tarief < 0
+    ) {
         toonMelding("Vul een geldig tarief in.");
         return;
     }
 
     if (
-        document.getElementById("categorieBtw").value === "" ||
+        btwVeld.value === "" ||
         !Number.isFinite(btw) ||
         btw < 0 ||
         btw > 100
@@ -5716,6 +5902,7 @@ async function slaNieuweCategorieOp() {
         toonMelding("Vul een geldig btw-percentage in.");
         return;
     }
+}
 
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
@@ -5733,11 +5920,12 @@ async function slaNieuweCategorieOp() {
         const { error } = await supabaseClient
             .from("Categorieen")
             .update({
-                naam: naam,
-                tarief: tarief,
-                btw_percentage: btw,
-                telt_mee_seizoen: teltMeeSeizoen
-            })
+    naam: naam,
+    categorie_type: categorieType,
+    tarief: tarief,
+    btw_percentage: btw,
+    telt_mee_seizoen: teltMeeSeizoen
+})
             .eq("id", teBewerkenCategorieId)
             .eq("user_id", user.id);
 
@@ -5753,15 +5941,16 @@ async function slaNieuweCategorieOp() {
 
         const { error } = await supabaseClient
             .from("Categorieen")
-            .insert([{
-                user_id: user.id,
-                naam: naam,
-                tarief: tarief,
-                btw_percentage: btw,
-                actief: true,
-                telt_mee_seizoen: teltMeeSeizoen,
-                volgorde: hoogsteVolgorde + 1
-            }]);
+.insert([{
+    user_id: user.id,
+    naam: naam,
+    categorie_type: categorieType,
+    tarief: tarief,
+    btw_percentage: btw,
+    actief: true,
+    telt_mee_seizoen: teltMeeSeizoen,
+    volgorde: hoogsteVolgorde + 1
+}]);
 
         opslagFout = error;
     }
@@ -5802,9 +5991,10 @@ function toonCategorieenBeheer() {
             <div>
                 <strong>${esc(categorie.naam)}</strong>
                 <p>
-                    ${euro(categorie.tarief)}
-                    · ${categorie.btw_percentage}% btw
-                </p>
+    ${categorie.categorie_type === "uitval"
+        ? "Uitvalcategorie"
+        : `${euro(categorie.tarief)} · ${categorie.btw_percentage}% btw`}
+</p>
                 <small>
     ${categorie.actief ? "Actief" : "Uitgeschakeld"}
 </small>
@@ -5892,11 +6082,16 @@ function bewerkCategorie(categorieId) {
 
     teBewerkenCategorieId = categorie.id;
 
-    document.getElementById("categorieNaam").value = categorie.naam;
-    document.getElementById("categorieTarief").value = categorie.tarief;
-    document.getElementById("categorieBtw").value = categorie.btw_percentage;
-    document.getElementById("categorieTeltMeeSeizoen").checked =
-        categorie.telt_mee_seizoen;
+document.getElementById("categorieType").value =
+    categorie.categorie_type || "les";
+
+updateCategorieFormulier();
+
+document.getElementById("categorieNaam").value = categorie.naam;
+document.getElementById("categorieTarief").value = categorie.tarief;
+document.getElementById("categorieBtw").value = categorie.btw_percentage;
+document.getElementById("categorieTeltMeeSeizoen").checked =
+    categorie.telt_mee_seizoen;
 
     document.getElementById("nieuweCategorieFormulier").style.display = "block";
     document.getElementById("nieuweCategorieKnop").style.display = "none";
@@ -5907,10 +6102,14 @@ function toonNieuwCategorieFormulier() {
 
     teBewerkenCategorieId = null;
 
+    document.getElementById("categorieType").value = "les";
+
     document.getElementById("categorieNaam").value = "";
     document.getElementById("categorieTarief").value = "";
     document.getElementById("categorieBtw").value = "21";
     document.getElementById("categorieTeltMeeSeizoen").checked = true;
+
+    updateCategorieFormulier();
 
     document.getElementById("nieuweCategorieFormulier").style.display = "block";
     document.getElementById("nieuweCategorieKnop").style.display = "none";
