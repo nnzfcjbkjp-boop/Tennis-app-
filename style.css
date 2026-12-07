@@ -5281,3 +5281,10 @@ textarea {
     border-color: var(--lime);
     box-shadow: 0 0 0 2px rgba(168,240,68,.10);
 }
+
+/* Voorkom automatisch inzoomen bij tekstinvoer op mobiel */
+@media screen and (max-width: 768px) {
+    #fabSubMenu #popupUitvalNotitie {
+        font-size: 16px !important;
+    }
+}
