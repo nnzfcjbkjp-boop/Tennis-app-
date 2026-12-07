@@ -146,6 +146,7 @@ console.log("Seizoenscontrole:", overgangData);
 await laadLessenUitSupabase();
 await laadActiviteitenUitSupabase();
 await laadInstellingenUitSupabase();
+await maakStandaardCategorieenAan();
 await laadActiefSeizoenUitSupabase();
 await laadEerdereSeizoenen();
 
@@ -5477,6 +5478,63 @@ async function laadInstellingenUitSupabase() {
     updateTariefPreview();
 }
 
+async function maakStandaardCategorieenAan() {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker ophalen mislukt:", userError);
+        return false;
+    }
+
+    const { data: bestaandeCategorieen, error: laadError } =
+        await supabaseClient
+            .from("Categorieen")
+            .select("id")
+            .eq("user_id", user.id);
+
+    if (laadError) {
+        console.error("Categorieën controleren mislukt:", laadError);
+        return false;
+    }
+
+    if (bestaandeCategorieen.length > 0) {
+        console.log("Gebruiker heeft al categorieën.");
+        return true;
+    }
+
+    const { error: insertError } = await supabaseClient
+        .from("Categorieen")
+        .insert([
+            {
+                user_id: user.id,
+                naam: "Privéles",
+                tarief: 63,
+                btw_percentage: 21,
+                actief: true,
+                telt_mee_seizoen: true,
+                volgorde: 1
+            },
+            {
+                user_id: user.id,
+                naam: "Groepsles",
+                tarief: 67,
+                btw_percentage: 21,
+                actief: true,
+                telt_mee_seizoen: true,
+                volgorde: 2
+            }
+        ]);
+
+    if (insertError) {
+        console.error("Standaardcategorieën aanmaken mislukt:", insertError);
+        return false;
+    }
+
+    console.log("Standaardcategorieën aangemaakt.");
+    return true;
+}
 
 // =========================
 // BACK-UP EXPORT EN IMPORT
