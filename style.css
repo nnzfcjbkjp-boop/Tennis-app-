@@ -5232,7 +5232,7 @@ textarea {
 /* TEST: totale app verkleinen op mobiel en tablet */
 @media screen and (max-width: 1024px) {
     body {
-        zoom: 0.85;
+        zoom: 0.9;
     }
 }
 
