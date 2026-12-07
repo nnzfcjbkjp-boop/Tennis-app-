@@ -5806,8 +5806,15 @@ function toonCategorieenBeheer() {
                     · ${categorie.btw_percentage}% btw
                 </p>
                 <small>
-                    ${categorie.actief ? "Actief" : "Uitgeschakeld"}
-                </small>
+    ${categorie.actief ? "Actief" : "Uitgeschakeld"}
+</small>
+
+<button
+    type="button"
+    class="categorie-status-knop"
+    onclick="wijzigCategorieStatus(${categorie.id})">
+    ${categorie.actief ? "Uitschakelen" : "Activeren"}
+</button>
             </div>
 
             <button
@@ -5818,6 +5825,58 @@ function toonCategorieenBeheer() {
             </button>
         </div>
     `).join("");
+}
+
+async function wijzigCategorieStatus(categorieId) {
+
+    const categorie = categorieen.find(
+        item => Number(item.id) === Number(categorieId)
+    );
+
+    if (!categorie) {
+        toonMelding("Categorie niet gevonden.");
+        return;
+    }
+
+    const nieuweStatus = !categorie.actief;
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker ophalen mislukt:", userError);
+        toonMelding("Je bent niet ingelogd.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("Categorieen")
+        .update({
+            actief: nieuweStatus
+        })
+        .eq("id", categorie.id)
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.error("Categorie status wijzigen mislukt:", error);
+        toonMelding("Wijzigen van categorie mislukt.");
+        return;
+    }
+
+    const geladen = await laadCategorieenUitSupabase();
+
+    if (!geladen) {
+        toonMelding("Categorieën opnieuw laden mislukt.");
+        return;
+    }
+
+    toonCategorieenBeheer();
+
+    toonMelding(
+        nieuweStatus
+            ? "Categorie geactiveerd."
+            : "Categorie uitgeschakeld."
+    );
 }
 
 function bewerkCategorie(categorieId) {
