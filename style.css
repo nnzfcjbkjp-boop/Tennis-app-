@@ -5229,10 +5229,10 @@ textarea {
     transform: scale(.96);
 }
 
-/* TEST: totale app verkleinen op mobiel en tablet */
+/* TEST: zoom tijdelijk uitschakelen */
 @media screen and (max-width: 1024px) {
     body {
-        zoom: 0.85;
+        zoom: 1;
     }
 }
 
