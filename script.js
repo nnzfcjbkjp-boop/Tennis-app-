@@ -3136,7 +3136,7 @@ const maandSleutel =
 const lessenDezeMaand = lessen.filter(les =>
     les.datum &&
     les.datum.startsWith(maandSleutel) &&
-    ["prive", "groep"].includes(les.type)
+    isBetaaldeLes(les)
 );
 
 const maandOmzetIncl = lessenDezeMaand.reduce(
