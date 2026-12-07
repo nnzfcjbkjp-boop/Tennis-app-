@@ -5254,8 +5254,8 @@ textarea {
 #fabSubMenu #popupUitvalNotitie {
     display: block;
     width: 100%;
-    min-height: 76px;
-    padding: 12px 14px;
+    min-height: 60px;
+    padding: 9px 14px;
 
     box-sizing: border-box;
     border: 1px solid rgba(255,255,255,.12);
