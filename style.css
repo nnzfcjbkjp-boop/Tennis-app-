@@ -5305,5 +5305,37 @@ textarea {
         font-size: 14px;
         margin-bottom: 12px;
     }
+}
+
+/* Mobiele weergave – compacter dashboard */
+@media screen and (max-width: 768px) {
+
+    .dashboard-header {
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+    }
+
+    .dashboard-title {
+        font-size: 23px !important;
+    }
+
+    .dashboard-date {
+        font-size: 12px;
+    }
+
+    .dashboard-maand {
+        margin-top: 16px;
+    }
+
+    .dashboard-stats-grid {
+        gap: 8px;
+    }
+
+    .dashboard-stat {
+        min-height: 96px;
+        padding: 11px 6px;
+        gap: 9px;
+        border-radius: 17px;
+    }
 
 }
