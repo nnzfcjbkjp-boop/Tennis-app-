@@ -6239,8 +6239,8 @@ async function importeerBackup(event) {
 
         if (
             !backup ||
-            ![1, 2, 3].includes(backup.versie)
-            !Array.isArray(backup.lessen) ||
+           ![1, 2, 3].includes(backup.versie) ||
+!Array.isArray(backup.lessen) ||
             !Array.isArray(backup.activiteiten) ||
             (backup.versie === 2 && !Array.isArray(backup.seizoenen))
         ) {
