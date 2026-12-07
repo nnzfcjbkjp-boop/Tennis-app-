@@ -6148,46 +6148,54 @@ async function exporteerBackup() {
     }
 
     const [
-        lessenResultaat,
-        activiteitenResultaat,
-        instellingenResultaat,
-        seizoenenResultaat
-    ] = await Promise.all([
+    lessenResultaat,
+    activiteitenResultaat,
+    instellingenResultaat,
+    seizoenenResultaat,
+    categorieenResultaat
+] = await Promise.all([
 
-        supabaseClient
-            .from("Lessen")
-            .select("*")
-            .eq("user_id", user.id),
+    supabaseClient
+        .from("Lessen")
+        .select("*")
+        .eq("user_id", user.id),
 
-        supabaseClient
-            .from("Activiteiten")
-            .select("*")
-            .eq("user_id", user.id),
+    supabaseClient
+        .from("Activiteiten")
+        .select("*")
+        .eq("user_id", user.id),
 
-        supabaseClient
-            .from("Instellingen")
-            .select("*")
-            .eq("user_id", user.id)
-            .maybeSingle(),
+    supabaseClient
+        .from("Instellingen")
+        .select("*")
+        .eq("user_id", user.id)
+        .maybeSingle(),
 
-        supabaseClient
-            .from("Seizoenen")
-            .select("*")
-            .eq("user_id", user.id)
+    supabaseClient
+        .from("Seizoenen")
+        .select("*")
+        .eq("user_id", user.id),
 
-    ]);
+    supabaseClient
+        .from("Categorieen")
+        .select("*")
+        .eq("user_id", user.id)
+
+]);
 
     if (
-        lessenResultaat.error ||
-        activiteitenResultaat.error ||
-        instellingenResultaat.error ||
-        seizoenenResultaat.error
-    ) {
+    lessenResultaat.error ||
+    activiteitenResultaat.error ||
+    instellingenResultaat.error ||
+    seizoenenResultaat.error ||
+    categorieenResultaat.error
+) {
         console.error(
             lessenResultaat.error,
             activiteitenResultaat.error,
             instellingenResultaat.error,
-            seizoenenResultaat.error
+            seizoenenResultaat.error,
+            categorieenResultaat.error 
         );
 
         toonMelding("Back-up maken mislukt.");
@@ -6198,11 +6206,12 @@ async function exporteerBackup() {
     versie: 3,
     backup_id: crypto.randomUUID(),
     datum: new Date().toISOString(),
-        lessen: lessenResultaat.data || [],
-        activiteiten: activiteitenResultaat.data || [],
-        instellingen: instellingenResultaat.data || null,
-        seizoenen: seizoenenResultaat.data || []
-    };
+    lessen: lessenResultaat.data || [],
+    activiteiten: activiteitenResultaat.data || [],
+    instellingen: instellingenResultaat.data || null,
+    seizoenen: seizoenenResultaat.data || [],
+    categorieen: categorieenResultaat.data || []
+};
 
     const blob = new Blob(
         [JSON.stringify(backup, null, 2)],
@@ -6226,6 +6235,7 @@ async function exporteerBackup() {
 }
 
 
+
 async function importeerBackup(event) {
 
     const bestand = event.target.files[0];
@@ -6237,249 +6247,66 @@ async function importeerBackup(event) {
         const inhoud = await bestand.text();
         const backup = JSON.parse(inhoud);
 
+        // Back-up controleren
         if (
             !backup ||
-           ![1, 2, 3].includes(backup.versie) ||
-!Array.isArray(backup.lessen) ||
+            ![1, 2, 3].includes(backup.versie) ||
+            !Array.isArray(backup.lessen) ||
             !Array.isArray(backup.activiteiten) ||
-            (backup.versie === 2 && !Array.isArray(backup.seizoenen))
+            (backup.versie >= 2 && !Array.isArray(backup.seizoenen)) ||
+            (backup.versie >= 3 && !Array.isArray(backup.categorieen))
         ) {
             throw new Error("Ongeldige back-up.");
         }
 
         const bevestiging = confirm(
             "Weet je zeker dat je deze back-up wilt herstellen? " +
-            "De gegevens worden opnieuw toegevoegd aan je administratie."
+            "De gegevens worden toegevoegd aan je administratie."
         );
 
         if (!bevestiging) return;
 
+        // Gebruiker controleren
         const { data: { user }, error: userError } =
             await supabaseClient.auth.getUser();
 
         if (userError || !user) {
-            toonMelding("Je moet ingelogd zijn.");
-            return;
+            throw new Error("Je moet ingelogd zijn.");
         }
 
-        // Controleer of deze back-up al eerder is hersteld.
-if (backup.versie === 3) {
-
-    if (!backup.backup_id) {
-        throw new Error("Deze back-up bevat geen geldig back-up-ID.");
-    }
-
-    const { data: bestaandeImport, error: importControleFout } =
-        await supabaseClient
-            .from("BackupImports")
-            .select("id")
-            .eq("user_id", user.id)
-            .eq("backup_id", backup.backup_id)
-            .maybeSingle();
-
-    if (importControleFout) {
-        throw importControleFout;
-    }
-
-    if (bestaandeImport) {
-        throw new Error(
-            "Deze back-up is al eerder hersteld. " +
-            "Dezelfde back-up kan maar één keer worden geïmporteerd."
-        );
-    }
-}
-
-        // Oude versie 1-back-ups bevatten geen seizoenen.
-        // Controleer of de gekoppelde seizoenen al bestaan.
-        if (backup.versie === 1) {
-
-            const gekoppeldeSeizoenen = [
-                ...new Set(
-                    backup.lessen
-                        .map(les => les.seizoen_id)
-                        .filter(id => id != null)
-                )
-            ];
-
-            if (gekoppeldeSeizoenen.length > 0) {
-
-                const { data: bestaandeSeizoenen, error } =
-                    await supabaseClient
-                        .from("Seizoenen")
-                        .select("id")
-                        .eq("user_id", user.id)
-                        .in("id", gekoppeldeSeizoenen);
-
-                if (error) throw error;
-
-                const bestaandeIds = new Set(
-                    (bestaandeSeizoenen || []).map(seizoen => seizoen.id)
-                );
-
-                const ontbreekt = gekoppeldeSeizoenen.some(
-                    id => !bestaandeIds.has(id)
-                );
-
-                if (ontbreekt) {
-                    throw new Error(
-                        "Deze oude back-up bevat geen seizoenen. " +
-                        "De gekoppelde seizoenen bestaan ook niet meer. " +
-                        "Gebruik hiervoor een versie 2-back-up."
-                    );
-                }
+        // Herstel uitvoeren als één database-transactie
+        const { data, error } = await supabaseClient.rpc(
+            "herstel_backup",
+            {
+                p_backup: backup
             }
-        }
-
-       // Seizoenen eerst herstellen en nieuwe ID's bijhouden.
-const seizoenIdMap = new Map();
-
-if (backup.versie === 2) {
-
-    for (const seizoen of backup.seizoenen) {
-
-        const oudSeizoenId = seizoen.id;
-        const { id, ...seizoenVelden } = seizoen;
-
-        // Een actief seizoen uit de back-up wordt gepland.
-        // Het bestaande actieve seizoen blijft behouden.
-        const nieuweStatus =
-            seizoen.status === "actief"
-                ? "gepland"
-                : seizoen.status;
-
-        const { data: nieuwSeizoen, error } =
-            await supabaseClient
-                .from("Seizoenen")
-                .insert({
-                    ...seizoenVelden,
-                    status: nieuweStatus,
-                    user_id: user.id
-                })
-                .select("id")
-                .single();
+        );
 
         if (error) throw error;
 
-        seizoenIdMap.set(
-            String(oudSeizoenId),
-            nieuwSeizoen.id
-        );
-    }
-}
-
-        // Lessen koppelen aan de nieuwe seizoen-ID's.
-        const lessen = backup.lessen.map(les => {
-
-            const { id, ...lesVelden } = les;
-
-            let nieuwSeizoenId = les.seizoen_id;
-
-            if (backup.versie === 2 && les.seizoen_id != null) {
-
-                nieuwSeizoenId = seizoenIdMap.get(
-                    String(les.seizoen_id)
-                );
-
-                if (nieuwSeizoenId == null) {
-                    throw new Error(
-                        "Een seizoen van een les ontbreekt in de back-up."
-                    );
-                }
-            }
-
-            return {
-                ...lesVelden,
-                seizoen_id: nieuwSeizoenId,
-                user_id: user.id
-            };
-        });
-
-        if (lessen.length > 0) {
-
-            const { error } = await supabaseClient
-                .from("Lessen")
-                .insert(lessen);
-
-            if (error) throw error;
+        if (!data || data.succes !== true) {
+            throw new Error("Het herstellen van de back-up is mislukt.");
         }
 
-        // Activiteiten herstellen.
-        const activiteiten = backup.activiteiten.map(activiteit => {
+        console.log("Back-up succesvol hersteld:", data);
 
-            const { id, ...activiteitVelden } = activiteit;
+        toonMelding("Back-up succesvol hersteld.");
 
-            return {
-                ...activiteitVelden,
-                user_id: user.id
-            };
-        });
-
-        if (activiteiten.length > 0) {
-
-            const { error } = await supabaseClient
-                .from("Activiteiten")
-                .insert(activiteiten);
-
-            if (error) throw error;
-        }
-
-        // Instellingen herstellen.
-        if (backup.instellingen) {
-
-            const { id, ...instellingenVelden } = backup.instellingen;
-
-            const { error } = await supabaseClient
-                .from("Instellingen")
-                .upsert({
-                    ...instellingenVelden,
-                    user_id: user.id
-                }, {
-                    onConflict: "user_id"
-                });
-
-            if (error) throw error;
-        }
-
-        // Back-up pas registreren nadat alle gegevens zijn hersteld.
-if (backup.versie === 3) {
-
-    const { error: registratieFout } = await supabaseClient
-        .from("BackupImports")
-        .insert({
-            user_id: user.id,
-            backup_id: backup.backup_id
-        });
-
-    if (registratieFout) {
-        throw registratieFout;
-    }
-}
-
-toonMelding("Back-up succesvol hersteld.");
-
-setTimeout(() => location.reload(), 1000);
+        // Gegevens opnieuw laden
+        window.location.reload();
 
     } catch (error) {
 
         console.error("Back-up herstellen mislukt:", error);
 
-        alert(
-            "De back-up kon niet volledig worden hersteld.\n\n" +
-            error.message
+        toonMelding(
+            error.message || "Het herstellen van de back-up is mislukt."
         );
 
     } finally {
 
+        // Bestand opnieuw kunnen selecteren
         event.target.value = "";
-    }
-}
-
-// Onboarding popup sluiten
-function sluitSeizoenOnboarding() {
-    const onboarding = document.getElementById("seizoenOnboarding");
-
-    if (onboarding) {
-        onboarding.style.display = "none";
     }
 }
 
