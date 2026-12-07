@@ -1013,9 +1013,6 @@ hr {
    17. MOBIELE WEERGAVE
    ========================================================= */
 @media screen and (max-width: 768px) {
-    html {
-        font-size: 80% !important;
-    }
 
     body {
         padding: 10px;
@@ -2015,11 +2012,6 @@ hr {
     }
 }
 
-
-/* Compacte weergave uitsluitend voor de beginschermapp */
-html.standalone-mode {
-    zoom: 0.85;
-}
 
 /* Subtiele kalenderactieknoppen */
 
@@ -5239,4 +5231,11 @@ textarea {
 
 #scherm-instellingen-categorieen .categorie-status-knop:active {
     transform: scale(.96);
+}
+
+/* TEST: totale app verkleinen op mobiel en tablet */
+@media screen and (max-width: 1024px) {
+    body {
+        zoom: 0.90;
+    }
 }
