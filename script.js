@@ -4374,6 +4374,10 @@ function openInstellingenOnderdeel(onderdeel) {
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
+
+    if (onderdeel === "categorieen") {
+    toonCategorieenBeheer();
+}
 }
 
 
@@ -5682,6 +5686,36 @@ async function laadCategorieenUitSupabase() {
     console.log("Categorieën geladen:", categorieen);
 
     return true;
+}
+
+function toonCategorieenBeheer() {
+    const lijst = document.getElementById("categorieenBeheerLijst");
+
+    if (!lijst) return;
+
+    if (categorieen.length === 0) {
+        lijst.innerHTML = `
+            <p class="instellingen-uitleg">
+                Je hebt nog geen categorieën aangemaakt.
+            </p>
+        `;
+        return;
+    }
+
+    lijst.innerHTML = categorieen.map(categorie => `
+        <div class="categorie-beheer-item">
+            <div>
+                <strong>${esc(categorie.naam)}</strong>
+                <p>
+                    ${euro(categorie.tarief)}
+                    · ${categorie.btw_percentage}% btw
+                </p>
+                <small>
+                    ${categorie.actief ? "Actief" : "Uitgeschakeld"}
+                </small>
+            </div>
+        </div>
+    `).join("");
 }
 
 // =========================
