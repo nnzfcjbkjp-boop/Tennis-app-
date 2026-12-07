@@ -843,6 +843,25 @@
         <span class="instellingen-menu-pijl">›</span>
     </button>
 
+<!-- CATEGORIEËN -->
+<button type="button"
+        class="instellingen-menu-kaart"
+        onclick="openInstellingenOnderdeel('categorieen')">
+    <span class="instellingen-menu-icoon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13 11 22l-9-9V2h11l9 9a2 2 0 0 1-2 2Z"/>
+            <circle cx="7" cy="7" r="1"/>
+        </svg>
+    </span>
+    <span class="instellingen-menu-tekst">
+        <strong>Categorieën</strong>
+        <small>Beheer je lestypes en bijbehorende tarieven</small>
+    </span>
+    <span class="instellingen-menu-pijl">›</span>
+</button>
+    
     <!-- SEIZOENDOEL -->
     <button type="button"
             class="instellingen-menu-kaart"
@@ -882,6 +901,43 @@
         <span class="instellingen-menu-pijl">›</span>
     </button>
 
+<!-- SCHERM: CATEGORIEËN -->
+<div id="scherm-instellingen-categorieen" class="app-scherm">
+
+    <div class="beheer-pagina-kop">
+        <button type="button"
+                class="beheer-terug-knop"
+                onclick="openInstellingenOverzicht()"
+                aria-label="Terug naar instellingen">
+            ‹
+        </button>
+
+        <div class="instellingen-tekst">
+            <h2>Categorieën</h2>
+            <p>Beheer je lestypes, tarieven en btw-percentages.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="seizoen-kop">
+            <h2>Mijn categorieën</h2>
+        </div>
+
+        <p class="instellingen-uitleg">
+            Voeg eigen lestypes toe en beheer de bijbehorende tarieven.
+        </p>
+
+        <div id="categorieenBeheerLijst"></div>
+
+        <button type="button"
+                id="nieuweCategorieKnop"
+                class="registreren-button">
+            + Nieuwe categorie
+        </button>
+    </div>
+
+</div>
+    
     <!-- ADMINISTRATIEBEHEER -->
     <button type="button"
             class="instellingen-menu-kaart"
