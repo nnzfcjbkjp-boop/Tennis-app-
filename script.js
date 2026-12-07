@@ -6195,8 +6195,9 @@ async function exporteerBackup() {
     }
 
     const backup = {
-        versie: 2,
-        datum: new Date().toISOString(),
+    versie: 3,
+    backup_id: crypto.randomUUID(),
+    datum: new Date().toISOString(),
         lessen: lessenResultaat.data || [],
         activiteiten: activiteitenResultaat.data || [],
         instellingen: instellingenResultaat.data || null,
@@ -6238,7 +6239,7 @@ async function importeerBackup(event) {
 
         if (
             !backup ||
-            ![1, 2].includes(backup.versie) ||
+            ![1, 2, 3].includes(backup.versie)
             !Array.isArray(backup.lessen) ||
             !Array.isArray(backup.activiteiten) ||
             (backup.versie === 2 && !Array.isArray(backup.seizoenen))
@@ -6260,6 +6261,33 @@ async function importeerBackup(event) {
             toonMelding("Je moet ingelogd zijn.");
             return;
         }
+
+        // Controleer of deze back-up al eerder is hersteld.
+if (backup.versie === 3) {
+
+    if (!backup.backup_id) {
+        throw new Error("Deze back-up bevat geen geldig back-up-ID.");
+    }
+
+    const { data: bestaandeImport, error: importControleFout } =
+        await supabaseClient
+            .from("BackupImports")
+            .select("id")
+            .eq("user_id", user.id)
+            .eq("backup_id", backup.backup_id)
+            .maybeSingle();
+
+    if (importControleFout) {
+        throw importControleFout;
+    }
+
+    if (bestaandeImport) {
+        throw new Error(
+            "Deze back-up is al eerder hersteld. " +
+            "Dezelfde back-up kan maar één keer worden geïmporteerd."
+        );
+    }
+}
 
         // Oude versie 1-back-ups bevatten geen seizoenen.
         // Controleer of de gekoppelde seizoenen al bestaan.
@@ -6302,34 +6330,42 @@ async function importeerBackup(event) {
             }
         }
 
-        // Seizoenen eerst herstellen en nieuwe ID's bijhouden.
-        const seizoenIdMap = new Map();
+       // Seizoenen eerst herstellen en nieuwe ID's bijhouden.
+const seizoenIdMap = new Map();
 
-        if (backup.versie === 2) {
+if (backup.versie === 2) {
 
-            for (const seizoen of backup.seizoenen) {
+    for (const seizoen of backup.seizoenen) {
 
-                const oudSeizoenId = seizoen.id;
-                const { id, ...seizoenVelden } = seizoen;
+        const oudSeizoenId = seizoen.id;
+        const { id, ...seizoenVelden } = seizoen;
 
-                const { data: nieuwSeizoen, error } =
-                    await supabaseClient
-                        .from("Seizoenen")
-                        .insert({
-                            ...seizoenVelden,
-                            user_id: user.id
-                        })
-                        .select("id")
-                        .single();
+        // Een actief seizoen uit de back-up wordt gepland.
+        // Het bestaande actieve seizoen blijft behouden.
+        const nieuweStatus =
+            seizoen.status === "actief"
+                ? "gepland"
+                : seizoen.status;
 
-                if (error) throw error;
+        const { data: nieuwSeizoen, error } =
+            await supabaseClient
+                .from("Seizoenen")
+                .insert({
+                    ...seizoenVelden,
+                    status: nieuweStatus,
+                    user_id: user.id
+                })
+                .select("id")
+                .single();
 
-                seizoenIdMap.set(
-                    String(oudSeizoenId),
-                    nieuwSeizoen.id
-                );
-            }
-        }
+        if (error) throw error;
+
+        seizoenIdMap.set(
+            String(oudSeizoenId),
+            nieuwSeizoen.id
+        );
+    }
+}
 
         // Lessen koppelen aan de nieuwe seizoen-ID's.
         const lessen = backup.lessen.map(les => {
@@ -6404,9 +6440,24 @@ async function importeerBackup(event) {
             if (error) throw error;
         }
 
-        toonMelding("Back-up succesvol hersteld.");
+        // Back-up pas registreren nadat alle gegevens zijn hersteld.
+if (backup.versie === 3) {
 
-        setTimeout(() => location.reload(), 1000);
+    const { error: registratieFout } = await supabaseClient
+        .from("BackupImports")
+        .insert({
+            user_id: user.id,
+            backup_id: backup.backup_id
+        });
+
+    if (registratieFout) {
+        throw registratieFout;
+    }
+}
+
+toonMelding("Back-up succesvol hersteld.");
+
+setTimeout(() => location.reload(), 1000);
 
     } catch (error) {
 
