@@ -5299,3 +5299,14 @@ textarea {
         font-size: 16px !important;
     }
 }
+
+/* Voorkom automatisch inzoomen zonder de app-schaal te wijzigen */
+
+@media screen and (max-width: 768px) {
+    input,
+    textarea,
+    select,
+    [contenteditable="true"] {
+        font-size: 19px !important;
+    }
+}
