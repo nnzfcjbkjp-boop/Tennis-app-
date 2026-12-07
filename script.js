@@ -3182,7 +3182,7 @@ const geselecteerdSeizoen =
 const dashboardSeizoenLessen = geselecteerdSeizoen
     ? lessen.filter(les =>
         Number(les.seizoen_id) === Number(geselecteerdSeizoen.id) &&
-        ["prive", "groep"].includes(les.type)
+        isBetaaldeLes(les)
     )
     : [];
 
