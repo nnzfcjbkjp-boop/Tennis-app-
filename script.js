@@ -532,24 +532,6 @@ if (type === "les") {
         <small>${euro(categorie.tarief)}</small>
     </button>
 `).join("")}
-
-            <button type="button" class="les-type-knop"
-                onclick="selecteerPopupLesType('weersomstandigheden')">
-                <i data-lucide="cloud-rain"></i>
-                <span>Weer</span>
-            </button>
-
-            <button type="button" class="les-type-knop"
-                onclick="selecteerPopupLesType('afwezig')">
-                <i data-lucide="user-x"></i>
-                <span>Leerling afwezig</span>
-            </button>
-
-            <button type="button" class="les-type-knop"
-                onclick="selecteerPopupLesType('trainer_afwezig')">
-                <i data-lucide="calendar-x"></i>
-                <span>Trainer afwezig</span>
-            </button>
                 </div>
 
         <div class="popup-title">Uitval registreren</div>
