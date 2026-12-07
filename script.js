@@ -2992,6 +2992,22 @@ function vulFinancieelSeizoenKeuze() {
     }
 }
 
+function isBetaaldeLes(les) {
+
+    // Bestaande privé- en groepslessen behouden
+    if (["prive", "groep"].includes(les.type)) {
+        return true;
+    }
+
+    // Zelf aangemaakte categorieën tellen mee
+    // wanneer het geregistreerde tarief hoger is dan nul
+    if (les.type === "categorie") {
+        return Number(les.tarief) > 0;
+    }
+
+    return false;
+}
+
 function updateDashboard() {
 
     // Vandaag
@@ -3088,7 +3104,7 @@ let totaalBTW = 0;
 
 lessen.forEach(les => {
 
-    if (!["prive", "groep"].includes(les.type)) return;
+    if (!isBetaaldeLes(les)) return;
 
     const tarief = Number(les.tarief) || 0;
 
