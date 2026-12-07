@@ -5235,3 +5235,49 @@ textarea {
         zoom: 0.85;
     }
 }
+
+/* Opmerkingenveld bij uitvalregistratie */
+
+#fabSubMenu #popupUitvalNotitieContainer {
+    width: 100%;
+    margin-top: 14px;
+}
+
+#fabSubMenu #popupUitvalNotitieContainer label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#fabSubMenu #popupUitvalNotitie {
+    display: block;
+    width: 100%;
+    min-height: 76px;
+    padding: 12px 14px;
+
+    box-sizing: border-box;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+
+    background: #24335F;
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 14px !important;
+    line-height: 1.5;
+
+    resize: vertical;
+    outline: none;
+}
+
+#fabSubMenu #popupUitvalNotitie::placeholder {
+    color: #9BAAC8;
+    opacity: 1;
+}
+
+#fabSubMenu #popupUitvalNotitie:focus {
+    border-color: var(--lime);
+    box-shadow: 0 0 0 2px rgba(168,240,68,.10);
+}
