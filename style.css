@@ -5050,3 +5050,8 @@ textarea[id^="kalender-notitie-"] {
 #activiteitEindtijd {
     font-size: 16px !important;
 }
+
+#fabSubMenu input[type="text"] {
+    font-size: 16px !important;
+    transform: none !important;
+}
