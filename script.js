@@ -5811,7 +5811,7 @@ function toonCategorieenBeheer() {
 
 <button
     type="button"
-    class="categorie-status-knop"
+    class="categorie-status-knop ${categorie.actief ? "categorie-status-uitschakelen" : "categorie-status-activeren"}"
     onclick="wijzigCategorieStatus(${categorie.id})">
     ${categorie.actief ? "Uitschakelen" : "Activeren"}
 </button>
