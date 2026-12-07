@@ -5688,6 +5688,80 @@ async function laadCategorieenUitSupabase() {
     return true;
 }
 
+async function slaNieuweCategorieOp() {
+
+    const naam = document.getElementById("categorieNaam").value.trim();
+    const tarief = Number(document.getElementById("categorieTarief").value);
+    const btw = Number(document.getElementById("categorieBtw").value);
+    const teltMeeSeizoen =
+        document.getElementById("categorieTeltMeeSeizoen").checked;
+
+    if (!naam) {
+        toonMelding("Vul een categorienaam in.");
+        return;
+    }
+
+    if (document.getElementById("categorieTarief").value === "" || tarief < 0 || !Number.isFinite(tarief)) {
+        toonMelding("Vul een geldig tarief in.");
+        return;
+    }
+
+    if (
+        document.getElementById("categorieBtw").value === "" ||
+        !Number.isFinite(btw) ||
+        btw < 0 ||
+        btw > 100
+    ) {
+        toonMelding("Vul een geldig btw-percentage in.");
+        return;
+    }
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker ophalen mislukt:", userError);
+        toonMelding("Je bent niet ingelogd.");
+        return;
+    }
+
+    const hoogsteVolgorde = categorieen.reduce(
+        (hoogste, categorie) =>
+            Math.max(hoogste, Number(categorie.volgorde) || 0),
+        0
+    );
+
+    const { error } = await supabaseClient
+        .from("Categorieen")
+        .insert([{
+            user_id: user.id,
+            naam: naam,
+            tarief: tarief,
+            btw_percentage: btw,
+            actief: true,
+            telt_mee_seizoen: teltMeeSeizoen,
+            volgorde: hoogsteVolgorde + 1
+        }]);
+
+    if (error) {
+        console.error("Categorie opslaan mislukt:", error);
+        toonMelding("Categorie opslaan mislukt.");
+        return;
+    }
+
+    await laadCategorieenUitSupabase();
+    toonCategorieenBeheer();
+
+    document.getElementById("categorieNaam").value = "";
+    document.getElementById("categorieTarief").value = "";
+    document.getElementById("categorieBtw").value = "21";
+    document.getElementById("categorieTeltMeeSeizoen").checked = true;
+
+    verbergNieuwCategorieFormulier();
+
+    toonMelding("Categorie opgeslagen.");
+}
+
 function toonCategorieenBeheer() {
     const lijst = document.getElementById("categorieenBeheerLijst");
 
