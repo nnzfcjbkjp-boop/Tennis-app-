@@ -1185,9 +1185,18 @@ function updateSeizoensTotaal(seizoen = actiefSeizoen) {
     }
 
     const seizoenLessen = lessen.filter(les =>
-        Number(les.seizoen_id) === Number(seizoen.id) &&
-        ["prive", "groep"].includes(les.type)
-    );
+    Number(les.seizoen_id) === Number(seizoen.id) &&
+    (
+        ["prive", "groep"].includes(les.type) ||
+        (
+            les.type === "categorie" &&
+            categorieen.some(categorie =>
+                Number(categorie.id) === Number(les.categorie_id) &&
+                categorie.telt_mee_seizoen === true
+            )
+        )
+    )
+);
 
     const dagNamen = {
         sunday: "zondag",
