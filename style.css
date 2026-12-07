@@ -5229,10 +5229,10 @@ textarea {
     transform: scale(.96);
 }
 
-/* TEST: totale app verkleinen op mobiel en tablet */
+/* TEST: zoom tijdelijk uitschakelen */
 @media screen and (max-width: 1024px) {
     body {
-        zoom: 0.95;
+        zoom: 1;
     }
 }
 
@@ -5290,4 +5290,20 @@ textarea {
     [contenteditable="true"] {
         font-size: 19px !important;
     }
+}
+
+/* Mobiele weergave – compactere algemene kaarten */
+@media screen and (max-width: 768px) {
+
+    .card {
+        padding: 14px;
+        border-radius: 22px;
+        margin-bottom: 17px;
+    }
+
+    .card h2 {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
 }
