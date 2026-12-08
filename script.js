@@ -2754,9 +2754,9 @@ function tekenKalenderDagoverzicht() {
             const typeNaam = les.categorie_naam || typeNamen[les.type] || les.type || "Registratie";
             const bedrag = Number(les.tarief) || 0;
 
-            if (les.type === "prive" || les.type === "groep") {
-                dagTotaal += bedrag;
-            }
+            if (isBetaaldeLes(les)) {
+    dagTotaal += bedrag;
+}
 
             html += `
                 <div class="kalender-les-regel ${
@@ -3004,9 +3004,7 @@ aria-label="Activiteit bewerken">
         }
     });
 
-    if (dagLessen.some(les =>
-        les.type === "prive" || les.type === "groep"
-    )) {
+    if (dagLessen.some(les => isBetaaldeLes(les))) {
         html += `
             <div class="kalender-dag-totaal">
                 <span>Dagomzet</span>
