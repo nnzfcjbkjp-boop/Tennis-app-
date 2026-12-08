@@ -658,136 +658,138 @@ if (eersteLesCategorie) {
     }
 
   
+
 // 3. LESBLOK
 else if (type === "blok") {
 
-    
-popup.innerHTML = `
-    <div class="popup-title">Lesblok registreren</div>
+    const lesCategorieen = categorieen.filter(categorie =>
+        categorie.actief && categorie.categorie_type === "les"
+    );
 
-    <div class="les-type-grid">
+    const uitvalCategorieen = categorieen.filter(categorie =>
+        categorie.actief && categorie.categorie_type === "uitval"
+    );
 
-        <button type="button"
-            class="blok-type-knop les-type-knop actief"
-            onclick="selecteerPopupBlokType('prive')">
-            <i data-lucide="user-round"></i>
-            <span>Privéles</span>
-            <small>${euro(priveTarief)}</small>
-        </button>
+    popup.innerHTML = `
+        <div class="popup-title">Lesblok registreren</div>
 
-        <button type="button"
-            class="blok-type-knop les-type-knop"
-            onclick="selecteerPopupBlokType('groep')">
-            <i data-lucide="users-round"></i>
-            <span>Groepsles</span>
-            <small>${euro(groepTarief)}</small>
-        </button>
+        <div class="popup-title">Lescategorieën</div>
 
-        <button type="button"
-            class="blok-type-knop les-type-knop"
-            onclick="selecteerPopupBlokType('weersomstandigheden')">
-            <i data-lucide="cloud-rain"></i>
-            <span>Weer</span>
-        </button>
+        <div class="les-type-grid">
+            ${lesCategorieen.map(categorie => `
+                <button
+                    type="button"
+                    class="blok-type-knop les-type-knop"
+                    data-blok-categorie-id="${categorie.id}"
+                    onclick="selecteerPopupBlokCategorie(${categorie.id})">
 
-        <button type="button"
-            class="blok-type-knop les-type-knop"
-            onclick="selecteerPopupBlokType('vakantie')">
-            <i data-lucide="palmtree"></i>
-            <span>Vakantie</span>
-        </button>
-
-        <button type="button"
-            class="blok-type-knop les-type-knop"
-            onclick="selecteerPopupBlokType('trainer_afwezig')">
-            <i data-lucide="calendar-x"></i>
-            <span>Trainer afwezig</span>
-        </button>
-
-    </div>
-
-    <input type="hidden" id="popupBlokType" value="prive">
-
-    <div class="les-datum-tijd-rij">
-
-        <div class="les-datum-tijd-veld">
-            <label for="popupBlokStartDatum">Startdatum</label>
-            <input type="date"
-                id="popupBlokStartDatum"
-                value="${geselecteerdeKalenderDatum}">
+                    <i data-lucide="tag"></i>
+                    <span>${esc(categorie.naam)}</span>
+                    <small>${euro(categorie.tarief)}</small>
+                </button>
+            `).join("")}
         </div>
 
-        <div class="les-datum-tijd-veld">
-            <label for="popupBlokEindDatum">Einddatum</label>
-            <input type="date"
-                id="popupBlokEindDatum"
-                value="${geselecteerdeKalenderDatum}">
+        <div class="popup-title">Uitvalcategorieën</div>
+
+        <div class="les-type-grid">
+            ${uitvalCategorieen.map(categorie => `
+                <button
+                    type="button"
+                    class="blok-type-knop les-type-knop"
+                    data-blok-categorie-id="${categorie.id}"
+                    onclick="selecteerPopupBlokCategorie(${categorie.id})">
+
+                    <i data-lucide="calendar-x"></i>
+                    <span>${esc(categorie.naam)}</span>
+                </button>
+            `).join("")}
         </div>
 
-    </div>
-
-    <div id="popupTijdBlok">
+        <input type="hidden" id="popupBlokType" value="">
+        <input type="hidden" id="popupBlokCategorieId" value="">
 
         <div class="les-datum-tijd-rij">
 
             <div class="les-datum-tijd-veld">
-                <label for="popupBlokStart">Starttijd</label>
-                <input type="time"
-                    id="popupBlokStart"
-                    value="09:00">
+                <label for="popupBlokStartDatum">Startdatum</label>
+                <input type="date"
+                    id="popupBlokStartDatum"
+                    value="${geselecteerdeKalenderDatum}">
             </div>
 
             <div class="les-datum-tijd-veld">
-                <label for="popupBlokEinde">Eindtijd</label>
-                <input type="time"
-                    id="popupBlokEinde"
-                    value="17:00">
+                <label for="popupBlokEindDatum">Einddatum</label>
+                <input type="date"
+                    id="popupBlokEindDatum"
+                    value="${geselecteerdeKalenderDatum}">
             </div>
 
         </div>
 
-        <div class="interval-instelling">
+        <div id="popupTijdBlok">
 
-    <div class="interval-kop">
-        <label for="popupBlokInterval">
-            Interval tussen registraties
-        </label>
+            <div class="les-datum-tijd-rij">
 
-        <span id="popupBlokIntervalWaarde">60 min</span>
-    </div>
+                <div class="les-datum-tijd-veld">
+                    <label for="popupBlokStart">Starttijd</label>
+                    <input type="time"
+                        id="popupBlokStart"
+                        value="09:00">
+                </div>
 
-    <input
-        type="range"
-        id="popupBlokInterval"
-        min="5"
-        max="180"
-        step="5"
-        value="60"
-        oninput="updatePopupBlokInterval(this.value)"
-    >
+                <div class="les-datum-tijd-veld">
+                    <label for="popupBlokEinde">Eindtijd</label>
+                    <input type="time"
+                        id="popupBlokEinde"
+                        value="17:00">
+                </div>
 
-</div>
+            </div>
 
-    </div>
+            <div class="interval-instelling">
 
-    <button type="button"
-        class="registreren-button actie-toevoegen-button"
-        onclick="registreerPopupBlok()">
-        <i data-lucide="plus"></i>
-        Blok registreren
-    </button>
+                <div class="interval-kop">
+                    <label for="popupBlokInterval">
+                        Interval tussen registraties
+                    </label>
 
-    <button type="button" class="popup-close"
-        onclick="closePopup()">
-        Sluiten
-    </button>
-`;
+                    <span id="popupBlokIntervalWaarde">60 min</span>
+                </div>
 
-if (typeof lucide !== "undefined") {
-    lucide.createIcons();
+                <input
+                    type="range"
+                    id="popupBlokInterval"
+                    min="5"
+                    max="180"
+                    step="5"
+                    value="60"
+                    oninput="updatePopupBlokInterval(this.value)"
+                >
+
+            </div>
+
+        </div>
+
+        <button type="button"
+            class="registreren-button actie-toevoegen-button"
+            onclick="registreerPopupBlok()">
+
+            <i data-lucide="plus"></i>
+            Blok registreren
+        </button>
+
+        <button type="button" class="popup-close"
+            onclick="closePopup()">
+            Sluiten
+        </button>
+    `;
+
+    if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+    }
 }
 
-}
 
 // 4. ACTIVITEIT TOEVOEGEN
 else if (type === "activiteit") {
@@ -1365,6 +1367,46 @@ function slaPopupInstellingenOp() {
     closePopup();
 
     toonMelding("✅ Instellingen opgeslagen");
+}
+
+
+function selecteerPopupBlokCategorie(categorieId) {
+
+    const categorie = categorieen.find(
+        item => Number(item.id) === Number(categorieId)
+    );
+
+    if (!categorie || !categorie.actief) {
+        console.error("Categorie niet gevonden of niet actief:", categorieId);
+        return;
+    }
+
+    const typeVeld = document.getElementById("popupBlokType");
+    const categorieVeld = document.getElementById("popupBlokCategorieId");
+
+    if (!typeVeld || !categorieVeld) return;
+
+    typeVeld.value = categorie.categorie_type;
+    categorieVeld.value = categorie.id;
+
+    document.querySelectorAll(".blok-type-knop").forEach(knop => {
+        knop.classList.remove("actief");
+    });
+
+    const knop = document.querySelector(
+        `.blok-type-knop[data-blok-categorie-id="${categorieId}"]`
+    );
+
+    if (knop) {
+        knop.classList.add("actief");
+    }
+
+    const isVakantie =
+        categorie.categorie_type === "uitval" &&
+        categorie.naam.trim().toLowerCase() === "vakantie";
+
+    document.getElementById("popupTijdBlok").style.display =
+        isVakantie ? "none" : "block";
 }
 
 
