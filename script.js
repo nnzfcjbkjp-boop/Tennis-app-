@@ -6154,12 +6154,21 @@ function toonCategorieenBeheer() {
                     </button>
                 </div>
 
-                <button
-                    type="button"
-                    class="categorie-bewerk-knop"
-                    onclick="bewerkCategorie(${categorie.id})">
-                    Bewerken
-                </button>
+                <div class="categorie-beheer-acties">
+    <button
+        type="button"
+        class="categorie-bewerk-knop"
+        onclick="bewerkCategorie(${categorie.id})">
+        Bewerken
+    </button>
+
+    <button
+        type="button"
+        class="categorie-verwijder-knop"
+        onclick="verwijderCategorie(${categorie.id})">
+        Verwijderen
+    </button>
+</div>
             </div>
         `).join("");
     }
@@ -6250,6 +6259,69 @@ async function wijzigCategorieStatus(categorieId) {
             ? "Categorie geactiveerd."
             : "Categorie uitgeschakeld."
     );
+}
+
+async function verwijderCategorie(categorieId) {
+
+    const categorie = categorieen.find(
+        item => Number(item.id) === Number(categorieId)
+    );
+
+    if (!categorie) {
+        toonMelding("Categorie niet gevonden.");
+        return;
+    }
+
+    const bevestigd = confirm(
+        `Weet je zeker dat je de categorie "${categorie.naam}" wilt verwijderen?`
+    );
+
+    if (!bevestigd) return;
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker ophalen mislukt:", userError);
+        toonMelding("Je bent niet ingelogd.");
+        return;
+    }
+
+    const { count, error: controleFout } = await supabaseClient
+        .from("Lessen")
+        .select("id", { count: "exact", head: true })
+        .eq("categorie_id", categorieId)
+        .eq("user_id", user.id);
+
+    if (controleFout) {
+        console.error("Controleren van categoriegebruik mislukt:", controleFout);
+        toonMelding("Categoriegebruik controleren mislukt.");
+        return;
+    }
+
+    if (count > 0) {
+        toonMelding(
+            "Deze categorie kan niet verwijderd worden, omdat er registraties aan gekoppeld zijn. Schakel de categorie eventueel uit."
+        );
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("Categorieen")
+        .delete()
+        .eq("id", categorieId)
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.error("Categorie verwijderen mislukt:", error);
+        toonMelding("Categorie verwijderen mislukt.");
+        return;
+    }
+
+    await laadCategorieenUitSupabase();
+    toonCategorieenBeheer();
+
+    toonMelding("Categorie verwijderd.");
 }
 
 function bewerkCategorie(categorieId) {
