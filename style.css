@@ -5339,3 +5339,24 @@ textarea {
     }
 
 }
+
+@media (max-width: 480px) {
+
+    /* Tijdstip kleiner */
+    .kalender-les-tijd {
+        font-size: 12px !important;
+    }
+
+    /* Lesomschrijving kleiner */
+    .kalender-les-info > span:nth-child(2) {
+        font-size: 15px !important;
+        line-height: 1.3;
+    }
+
+    /* Minder ruimte tussen tijdstip en omschrijving */
+    .kalender-les-info {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 7px;
+    }
+
+}
