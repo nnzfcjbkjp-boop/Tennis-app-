@@ -6099,46 +6099,86 @@ function toonCategorieenBeheer() {
 
     if (!lijst) return;
 
-    if (categorieen.length === 0) {
-        lijst.innerHTML = `
-            <p class="instellingen-uitleg">
-                Je hebt nog geen categorieën aangemaakt.
-            </p>
-        `;
-        return;
+    const lesCategorieen = categorieen.filter(
+        categorie => categorie.categorie_type === "les"
+    );
+
+    const uitvalCategorieen = categorieen.filter(
+        categorie => categorie.categorie_type === "uitval"
+    );
+
+    function maakCategorieKaarten(items) {
+        if (items.length === 0) {
+            return `
+                <p class="instellingen-uitleg">
+                    Nog geen categorieën toegevoegd.
+                </p>
+            `;
+        }
+
+        return items.map(categorie => `
+            <div class="categorie-beheer-item">
+                <div>
+                    <strong>${esc(categorie.naam)}</strong>
+
+                    <p>
+                        ${categorie.categorie_type === "uitval"
+                            ? "Uitvalcategorie"
+                            : `${euro(categorie.tarief)} · ${categorie.btw_percentage}% btw`}
+                    </p>
+
+                    <small>
+                        ${categorie.actief ? "Actief" : "Uitgeschakeld"}
+                    </small>
+
+                    <button
+                        type="button"
+                        class="categorie-status-knop ${categorie.actief ? "categorie-status-uitschakelen" : "categorie-status-activeren"}"
+                        onclick="wijzigCategorieStatus(${categorie.id})">
+                        ${categorie.actief ? "Uitschakelen" : "Activeren"}
+                    </button>
+                </div>
+
+                <button
+                    type="button"
+                    class="categorie-bewerk-knop"
+                    onclick="bewerkCategorie(${categorie.id})">
+                    Bewerken
+                </button>
+            </div>
+        `).join("");
     }
 
-    lijst.innerHTML = categorieen.map(categorie => `
-        <div class="categorie-beheer-item">
-            <div>
-                <strong>${esc(categorie.naam)}</strong>
-                <p>
-    ${categorie.categorie_type === "uitval"
-        ? "Uitvalcategorie"
-        : `${euro(categorie.tarief)} · ${categorie.btw_percentage}% btw`}
-</p>
-                <small>
-    ${categorie.actief ? "Actief" : "Uitgeschakeld"}
-</small>
-
-<button
-    type="button"
-    class="categorie-status-knop ${categorie.actief ? "categorie-status-uitschakelen" : "categorie-status-activeren"}"
-    onclick="wijzigCategorieStatus(${categorie.id})">
-    ${categorie.actief ? "Uitschakelen" : "Activeren"}
-</button>
+    lijst.innerHTML = `
+        <div class="card categorie-groep">
+            <div class="seizoen-kop">
+                <h2>Lescategorieën</h2>
             </div>
 
-            <button
-                type="button"
-                class="categorie-bewerk-knop"
-                onclick="bewerkCategorie(${categorie.id})">
-                Bewerken
-            </button>
-        </div>
-    `).join("");
-}
+            <p class="instellingen-uitleg">
+                Beheer je lestypes en bijbehorende tarieven.
+            </p>
 
+            <div class="categorie-groep-lijst">
+                ${maakCategorieKaarten(lesCategorieen)}
+            </div>
+        </div>
+
+        <div class="card categorie-groep">
+            <div class="seizoen-kop">
+                <h2>Uitvalcategorieën</h2>
+            </div>
+
+            <p class="instellingen-uitleg">
+                Beheer je registraties voor uitval en afwezigheid.
+            </p>
+
+            <div class="categorie-groep-lijst">
+                ${maakCategorieKaarten(uitvalCategorieen)}
+            </div>
+        </div>
+    `;
+}
 async function wijzigCategorieStatus(categorieId) {
 
     const categorie = categorieen.find(
