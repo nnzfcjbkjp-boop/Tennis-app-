@@ -2830,54 +2830,61 @@ aria-label="Activiteit bewerken">
                 html += `
                     <div class="bewerk-paneel kalender-bewerk-paneel">
                         <label>Type registratie</label>
-                     <select id="kalender-edit-type-${index}"
+                    <select id="kalender-edit-type-${index}"
     onchange="updateKalenderEditType(${index})">
 
     ${categorieen
-    .filter(categorie =>
-        categorie.actief ||
-        Number(categorie.id) === Number(les.categorie_id)
-    )
-    .map(categorie => `
+        .filter(categorie =>
+            categorie.actief ||
+            Number(categorie.id) === Number(les.categorie_id)
+        )
+        .map(categorie => `
             <option
                 value="categorie-${categorie.id}"
-              ${(
-    Number(les.categorie_id) === Number(categorie.id) ||
-    (
-        !les.categorie_id &&
-        les.categorie_naam &&
-        les.categorie_naam.trim().toLowerCase() ===
-            categorie.naam.trim().toLowerCase()
-    ) ||
-    (
-        !les.categorie_id &&
-        les.type === "prive" &&
-        categorie.categorie_type === "les" &&
-        categorie.naam.trim().toLowerCase() === "privéles"
-    ) ||
-    (
-        !les.categorie_id &&
-        les.type === "groep" &&
-        categorie.categorie_type === "les" &&
-        categorie.naam.trim().toLowerCase() === "groepsles"
-    ) ||
-    (
-        !les.categorie_id &&
-        les.type === "vakantie" &&
-        categorie.categorie_type === "uitval" &&
-        categorie.naam.trim().toLowerCase() === "vakantie"
-    )
-) ? "selected" : ""}
+                ${(
+                    Number(les.categorie_id) === Number(categorie.id) ||
+                    (
+                        !les.categorie_id &&
+                        les.categorie_naam &&
+                        les.categorie_naam.trim().toLowerCase() ===
+                            categorie.naam.trim().toLowerCase()
+                    ) ||
+                    (
+                        !les.categorie_id &&
+                        les.type === "prive" &&
+                        categorie.categorie_type === "les" &&
+                        categorie.naam.trim().toLowerCase() === "privéles"
+                    ) ||
+                    (
+                        !les.categorie_id &&
+                        les.type === "groep" &&
+                        categorie.categorie_type === "les" &&
+                        categorie.naam.trim().toLowerCase() === "groepsles"
+                    ) ||
+                    (
+                        !les.categorie_id &&
+                        les.type === "vakantie" &&
+                        categorie.categorie_type === "uitval" &&
+                        categorie.naam.trim().toLowerCase() === "vakantie"
+                    )
+                ) ? "selected" : ""}
             >
-                ${categorie.categorie_type === "uitval" ? "🚫" : "🎾"}
                 ${esc(categorie.naam)}
             </option>
         `)
         .join("")}
 
-    <option value="weersomstandigheden" ${les.type === "weersomstandigheden" ? "selected" : ""}>🌧️ Weer (oud)</option>
-    <option value="afwezig" ${les.type === "afwezig" ? "selected" : ""}>🙃 Leerling afwezig (oud)</option>
-    <option value="trainer_afwezig" ${les.type === "trainer_afwezig" ? "selected" : ""}>🚫 Trainer afwezig (oud)</option>
+    ${les.type === "weersomstandigheden" ? `
+        <option value="weersomstandigheden" selected>Weer</option>
+    ` : ""}
+
+    ${les.type === "afwezig" ? `
+        <option value="afwezig" selected>Leerling afwezig</option>
+    ` : ""}
+
+    ${les.type === "trainer_afwezig" ? `
+        <option value="trainer_afwezig" selected>Trainer afwezig</option>
+    ` : ""}
 
 </select>
 
