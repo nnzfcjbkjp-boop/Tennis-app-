@@ -1456,70 +1456,91 @@ function selecteerPopupBlokType(type) {
 
 // Lesblok registreren vanuit popup
 async function registreerPopupBlok() {
+
     if (blokRegistratieBezig) return;
+
     blokRegistratieBezig = true;
+
     try {
 
-    const startDatum =
-        document.getElementById("popupBlokStartDatum").value;
+        const startDatum =
+            document.getElementById("popupBlokStartDatum").value;
 
-    const eindDatum =
-        document.getElementById("popupBlokEindDatum").value;
+        const eindDatum =
+            document.getElementById("popupBlokEindDatum").value;
 
-    const type =
-        document.getElementById("popupBlokType").value;
+        const categorieId =
+            document.getElementById("popupBlokCategorieId").value;
 
-    if (!startDatum || !eindDatum || startDatum > eindDatum) {
-        toonMelding("⚠️ Controleer de start- en einddatum");
-        return;
-    }
-
-    if (type !== "vakantie") {
-
-        const start =
-            document.getElementById("popupBlokStart").value;
-
-        const einde =
-            document.getElementById("popupBlokEinde").value;
-
-        const interval = Number(
-            document.getElementById("popupBlokInterval").value
+        const categorie = categorieen.find(
+            item => Number(item.id) === Number(categorieId)
         );
 
-        if (!start || !einde || start >= einde || interval <= 0) {
-            toonMelding("⚠️ Controleer tijden en interval");
+        if (!categorie || !categorie.actief) {
+            toonMelding("Selecteer een geldige categorie.");
             return;
         }
+
+        if (!startDatum || !eindDatum || startDatum > eindDatum) {
+            toonMelding("⚠️ Controleer de start- en einddatum");
+            return;
+        }
+
+        const isVakantie =
+            categorie.categorie_type === "uitval" &&
+            categorie.naam.trim().toLowerCase() === "vakantie";
+
+        if (!isVakantie) {
+
+            const start =
+                document.getElementById("popupBlokStart").value;
+
+            const einde =
+                document.getElementById("popupBlokEinde").value;
+
+            const interval = Number(
+                document.getElementById("popupBlokInterval").value
+            );
+
+            if (!start || !einde || start >= einde || interval <= 0) {
+                toonMelding("⚠️ Controleer tijden en interval");
+                return;
+            }
+        }
+
+        // Waarden doorgeven aan de bestaande registratie
+        document.getElementById("blokType").value =
+            categorie.categorie_type;
+
+        document.getElementById("blokStartDatum").value =
+            startDatum;
+
+        document.getElementById("blokEindDatum").value =
+            eindDatum;
+
+        if (!isVakantie) {
+
+            document.getElementById("blokStart").value =
+                document.getElementById("popupBlokStart").value;
+
+            document.getElementById("blokEinde").value =
+                document.getElementById("popupBlokEinde").value;
+
+            document.getElementById("blokInterval").value =
+                document.getElementById("popupBlokInterval").value;
+        }
+
+        const gelukt = await registreerBlok(categorie.id);
+
+        if (gelukt) {
+            closePopup();
+        }
+
+    } finally {
+
+        blokRegistratieBezig = false;
     }
-
-    // Waarden doorgeven aan de bestaande registratie
-    document.getElementById("blokType").value = type;
-
-    document.getElementById("blokStartDatum").value = startDatum;
-    document.getElementById("blokEindDatum").value = eindDatum;
-
-    if (type !== "vakantie") {
-
-        document.getElementById("blokStart").value =
-            document.getElementById("popupBlokStart").value;
-
-        document.getElementById("blokEinde").value =
-            document.getElementById("popupBlokEinde").value;
-
-        document.getElementById("blokInterval").value =
-            document.getElementById("popupBlokInterval").value;
-    }
-
-    const gelukt = await registreerBlok();
-
-if (gelukt) {
-    closePopup();
 }
-
-} finally {
-    blokRegistratieBezig = false;
-    }
-} 
 
 function openLesToevoegen() {
 
@@ -1791,12 +1812,16 @@ async function registreerUitval() {
     );
 }
 
+async function registreerBlok(categorieId) {
 
+    const categorie = categorieen.find(
+        item => Number(item.id) === Number(categorieId)
+    );
 
-async function registreerBlok() {
-
-    const type =
-        document.getElementById("blokType").value;
+    if (!categorie || !categorie.actief) {
+        toonMelding("Ongeldige of inactieve categorie.");
+        return false;
+    }
 
     const startDatum =
         document.getElementById("blokStartDatum").value;
@@ -1813,28 +1838,39 @@ async function registreerBlok() {
     const interval =
         Number(document.getElementById("blokInterval").value);
 
-    const toegestaneTypes = [
-        "prive",
-        "groep",
-        "weersomstandigheden",
-        "vakantie",
-        "trainer_afwezig"
-    ];
+    const isVakantie =
+        categorie.categorie_type === "uitval" &&
+        categorie.naam.trim().toLowerCase() === "vakantie";
 
-    if (!toegestaneTypes.includes(type)) {
-        toonMelding("Ongeldig bloktype.");
-        return false;
-    }
+    const isLes =
+        categorie.categorie_type === "les";
+
+    // Bestaande type-indeling behouden
+    const naam = categorie.naam.trim().toLowerCase();
+
+    const type = isVakantie
+        ? "vakantie"
+        : isLes
+        ? naam === "privéles"
+            ? "prive"
+            : naam === "groepsles"
+            ? "groep"
+            : "categorie"
+        : "uitval";
 
     if (!startDatum || !eindDatum || startDatum > eindDatum) {
         toonMelding("Vul geldige start- en einddatums in.");
         return false;
     }
 
-    if (type !== "vakantie") {
+    if (!isVakantie) {
 
-        if (!start || !einde ||
-            !Number.isFinite(interval) || interval <= 0) {
+        if (
+            !start ||
+            !einde ||
+            !Number.isFinite(interval) ||
+            interval <= 0
+        ) {
             toonMelding("Vul geldige tijden en een positief interval in.");
             return false;
         }
@@ -1847,7 +1883,6 @@ async function registreerBlok() {
 
     try {
 
-        // Gebruiker ophalen
         const { data: { user }, error: userError } =
             await supabaseClient.auth.getUser();
 
@@ -1856,7 +1891,6 @@ async function registreerBlok() {
             return false;
         }
 
-        // Seizoenen één keer ophalen
         const { data: seizoenen, error: seizoenError } =
             await supabaseClient
                 .from("Seizoenen")
@@ -1870,7 +1904,6 @@ async function registreerBlok() {
             return false;
         }
 
-        // Alle registraties opbouwen
         const rijen = [];
         const betrokkenSeizoenen = new Map();
 
@@ -1884,7 +1917,6 @@ async function registreerBlok() {
                 String(dag.getMonth() + 1).padStart(2, "0") + "-" +
                 String(dag.getDate()).padStart(2, "0");
 
-            // Passend seizoen zoeken
             const passendeSeizoenen = (seizoenen || [])
                 .filter(seizoen =>
                     seizoen.startdatum <= datumString &&
@@ -1909,21 +1941,25 @@ async function registreerBlok() {
                 gekozenSeizoen
             );
 
-            const voegRijToe = (tijdstip, tarief = 0) => {
+            const voegRijToe = tijdstip => {
 
                 rijen.push({
                     datum: datumString,
                     tijdstip: tijdstip,
                     type: type,
-                    tarief: tarief,
-                    vast_moment: ["prive", "groep"].includes(type),
+                    categorie_id: categorie.id,
+                    categorie_naam: categorie.naam,
+                    tarief: isLes ? Number(categorie.tarief) : 0,
+                    vast_moment: isLes,
                     user_id: user.id,
                     seizoen_id: gekozenSeizoen.id,
-                    btw_percentage: gekozenSeizoen.btw_percentage
+                    btw_percentage: isLes
+                        ? Number(categorie.btw_percentage)
+                        : 0
                 });
             };
 
-            if (type === "vakantie") {
+            if (isVakantie) {
 
                 voegRijToe("Vakantie");
 
@@ -1942,14 +1978,7 @@ async function registreerBlok() {
                         ":" +
                         String(huidige.getMinutes()).padStart(2, "0");
 
-                    const tarief =
-                        type === "prive"
-                            ? priveTarief
-                            : type === "groep"
-                            ? groepTarief
-                            : 0;
-
-                    voegRijToe(tijdstip, tarief);
+                    voegRijToe(tijdstip);
 
                     huidige.setMinutes(
                         huidige.getMinutes() + interval
@@ -1965,7 +1994,6 @@ async function registreerBlok() {
             return false;
         }
 
-        // Afgesloten seizoenen controleren
         const afgeslotenSeizoenen = [
             ...betrokkenSeizoenen.values()
         ].filter(seizoen => seizoen.status === "afgesloten");
@@ -1985,7 +2013,6 @@ async function registreerBlok() {
             }
         }
 
-        // Alle registraties in één keer opslaan
         const { data: opgeslagen, error: insertError } =
             await supabaseClient
                 .from("Lessen")
@@ -1998,18 +2025,17 @@ async function registreerBlok() {
             return false;
         }
 
-        // Lokale lessenlijst bijwerken
         lessen.push(...opgeslagen);
 
         opslaan();
         updateDashboard();
 
-        // Betrokken roosters bijwerken
         const roosterSeizoenen = new Set(
             opgeslagen
                 .filter(les =>
                     les.vast_moment === true &&
-                    ["prive", "groep"].includes(les.type)
+                    ["prive", "groep", "categorie"].includes(les.type) &&
+                    categorie.telt_mee_seizoen === true
                 )
                 .map(les => Number(les.seizoen_id))
         );
@@ -2036,7 +2062,7 @@ async function registreerBlok() {
             );
         } else {
             toonMelding(
-                `${opgeslagen.length} ${type === "vakantie" ? "dagen" : "lessen"} toegevoegd`
+                `${opgeslagen.length} ${isVakantie ? "dagen" : "registraties"} toegevoegd`
             );
         }
 
@@ -3136,17 +3162,19 @@ let vandaagHtml = "";
     .forEach((les) => {
 
     const naam =
-        les.type === "prive"
-            ? "🎾 Privéles"
-            : les.type === "groep"
-            ? "👥 Groepsles"
-            : les.type === "weersomstandigheden"
-            ? "🌧️ Weer"
-            : les.type === "vakantie"
-            ? "🏖️ Vakantie"
-            : les.type === "trainer_afwezig"
-            ? "🚫 Trainer afwezig"
-            : "🙃 Leerling afwezig";
+    les.categorie_naam
+        ? les.categorie_naam
+        : les.type === "prive"
+        ? "🎾 Privéles"
+        : les.type === "groep"
+        ? "👥 Groepsles"
+        : les.type === "weersomstandigheden"
+        ? "🌧️ Weer"
+        : les.type === "vakantie"
+        ? "🏖️ Vakantie"
+        : les.type === "trainer_afwezig"
+        ? "🚫 Trainer afwezig"
+        : "🙃 Leerling afwezig";
 
     vandaagHtml += `
         <div class="les-item-compact">
@@ -3437,7 +3465,9 @@ if (!openDatums[les.datum]) {
 }
         
 const naam =
-    les.type === "prive"
+    les.categorie_naam
+        ? les.categorie_naam
+        : les.type === "prive"
         ? "🎾 Privéles"
         : les.type === "groep"
         ? "👥 Groepsles"
