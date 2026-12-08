@@ -2269,19 +2269,33 @@ function tekenKalender() {
         const dagLessen = lessen.filter(les => les.datum === datumString);
 
         const heeftLessen = dagLessen.some(les =>
-            ["prive", "groep"].includes(les.type)
-        );
+    ["prive", "groep"].includes(les.type) ||
+    (
+        les.type === "categorie" &&
+        categorieen.some(categorie =>
+            Number(categorie.id) === Number(les.categorie_id) &&
+            categorie.categorie_type === "les"
+        )
+    )
+);
 
-        const heeftAfwezigheid = dagLessen.some(les =>
-            [
-                "weersomstandigheden",
-                "vakantie",
-                "afwezig",
-                "trainer_afwezig",
-                "uitgevallen",
-                "uitval"
-            ].includes(les.type)
-        );
+const heeftAfwezigheid = dagLessen.some(les =>
+    [
+        "weersomstandigheden",
+        "vakantie",
+        "afwezig",
+        "trainer_afwezig",
+        "uitgevallen",
+        "uitval"
+    ].includes(les.type) ||
+    (
+        les.type === "categorie" &&
+        categorieen.some(categorie =>
+            Number(categorie.id) === Number(les.categorie_id) &&
+            categorie.categorie_type === "uitval"
+        )
+    )
+);
 const heeftActiviteiten = activiteiten.some(
     activiteit => activiteit.datum === datumString
 );
@@ -2610,9 +2624,18 @@ function tekenKalenderDagoverzicht() {
 
             html += `
                 <div class="kalender-les-regel ${
-                    les.type === "prive" || les.type === "groep"
-                        ? "kalender-les-regel-gegeven"
-                        : "kalender-les-regel-uitval"
+                    (
+    ["prive", "groep"].includes(les.type) ||
+    (
+        les.type === "categorie" &&
+        categorieen.some(categorie =>
+            Number(categorie.id) === Number(les.categorie_id) &&
+            categorie.categorie_type === "les"
+        )
+    )
+)
+    ? "kalender-les-regel-gegeven"
+    : "kalender-les-regel-uitval"
                 }">
                     <div class="kalender-les-info">
                         <span class="kalender-les-tijd">${les.tijdstip || ""}</span>
