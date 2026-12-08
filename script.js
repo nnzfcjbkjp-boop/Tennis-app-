@@ -4105,10 +4105,10 @@ if (eersteCategorie) {
     let tarief = standaardTarief;
 
     if (
-        ["prive", "groep"].includes(type) &&
-        afwijkendContainer.style.display !== "none" &&
-        afwijkendVeld.value.trim() !== ""
-    ) {
+    (["prive", "groep"].includes(type) || isCategorie) &&
+    afwijkendContainer.style.display !== "none" &&
+    afwijkendVeld.value.trim() !== ""
+) {
         tarief = Number(afwijkendVeld.value);
 
         if (!Number.isFinite(tarief) || tarief < 0) {
@@ -4400,9 +4400,9 @@ function updatePopupTarief() {
     afwijkendContainer.style.display = "none";
 
     if (afwijkendKnop) {
-        afwijkendKnop.style.display =
-            isNormaleLes ? "inline-flex" : "none";
-    }
+    afwijkendKnop.style.display =
+        (isNormaleLes || isCategorie) ? "inline-flex" : "none";
+}
 
     if (afwijkendBedrag) {
         afwijkendBedrag.textContent = "";
@@ -4454,10 +4454,17 @@ function updateAfwijkendPreview() {
         return;
     }
 
-    if (!["prive", "groep"].includes(type)) {
-        afwijkendBedragElement.textContent = "";
-        return;
-    }
+    const isBetaaldeCategorie =
+    type === "categorie" &&
+    geselecteerdeCategorie !== null;
+
+if (
+    !["prive", "groep"].includes(type) &&
+    !isBetaaldeCategorie
+) {
+    afwijkendBedragElement.textContent = "";
+    return;
+}
 
     afwijkendBedragElement.textContent = euro(bedrag);
 }
