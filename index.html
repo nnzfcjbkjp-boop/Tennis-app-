@@ -942,26 +942,43 @@
         </div>
     </div>
 
-    <div class="card">
-        <div class="seizoen-kop">
-            <h2>Mijn categorieën</h2>
-        </div>
+    <div class="card categorieen-container">
 
-        <p class="instellingen-uitleg">
-            Voeg eigen lestypes toe en beheer de bijbehorende tarieven.
-        </p>
+    <div class="seizoen-tabs categorie-tabs">
 
-        <div id="categorieenBeheerLijst"></div>
+        <button
+            type="button"
+            class="seizoen-tab actief"
+            onclick="wisselCategorieTab('les')">
+            Lescategorieën
+        </button>
 
-        <button type="button"
+        <button
+            type="button"
+            class="seizoen-tab"
+            onclick="wisselCategorieTab('uitval')">
+            Uitvalcategorieën
+        </button>
+
+    </div>
+
+    <div id="categorieTabLes" class="categorie-tab-inhoud actief">
+        <div id="categorieenLesLijst"></div>
+    </div>
+
+    <div id="categorieTabUitval" class="categorie-tab-inhoud">
+        <div id="categorieenUitvalLijst"></div>
+    </div>
+
+    <button
+        type="button"
         id="nieuweCategorieKnop"
         class="registreren-button"
         onclick="toonNieuwCategorieFormulier()">
-    + Nieuwe categorie
-</button>
+        + Nieuwe categorie
+    </button>
 
-
-<div id="nieuweCategorieFormulier" style="display:none;">
+      <div id="nieuweCategorieFormulier" style="display:none;">
 
     <h3 id="categorieFormulierTitel">Nieuwe categorie toevoegen</h3>
 
