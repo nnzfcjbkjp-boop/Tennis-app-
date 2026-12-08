@@ -2468,7 +2468,7 @@ async function opslaanKalenderActiviteit(index) {
 }
 
 function updateKalenderEditTarief(index) {
-    const type = document.getElementById(
+    const waarde = document.getElementById(
         `kalender-edit-type-${index}`
     ).value;
 
@@ -2476,17 +2476,27 @@ function updateKalenderEditTarief(index) {
         `kalender-edit-tarief-${index}`
     );
 
-    if (type === "prive") {
-        tariefVeld.value = priveTarief;
-    } else if (type === "groep") {
-        tariefVeld.value = groepTarief;
-    } else {
-        tariefVeld.value = 0;
+    if (waarde.startsWith("categorie-")) {
+        const categorieId = waarde.replace("categorie-", "");
+
+        const categorie = categorieen.find(
+            item => Number(item.id) === Number(categorieId)
+        );
+
+        tariefVeld.value =
+            categorie && categorie.categorie_type === "les"
+                ? Number(categorie.tarief) || 0
+                : 0;
+
+        return;
     }
+
+    tariefVeld.value = 0;
 }
 
+
 function updateKalenderEditType(index) {
-    const type = document.getElementById(
+    const waarde = document.getElementById(
         `kalender-edit-type-${index}`
     ).value;
 
@@ -2494,10 +2504,24 @@ function updateKalenderEditType(index) {
         `kalender-edit-vast-${index}`
     );
 
-    const isNormaleLes = ["prive", "groep"].includes(type);
+    let isLesCategorie = false;
 
-    checkbox.disabled = !isNormaleLes;
-    checkbox.checked = isNormaleLes;
+    if (waarde.startsWith("categorie-")) {
+        const categorieId = waarde.replace("categorie-", "");
+
+        const categorie = categorieen.find(
+            item => Number(item.id) === Number(categorieId)
+        );
+
+        isLesCategorie =
+            categorie?.categorie_type === "les";
+    }
+
+    checkbox.disabled = !isLesCategorie;
+
+    if (!isLesCategorie) {
+        checkbox.checked = false;
+    }
 
     updateKalenderEditTarief(index);
 }
@@ -2545,7 +2569,7 @@ async function opslaanKalenderLes(index) {
         return;
     }
 
-    const type = document.getElementById(
+    const selectie = document.getElementById(
         `kalender-edit-type-${index}`
     ).value;
 
@@ -2562,18 +2586,62 @@ async function opslaanKalenderLes(index) {
         return;
     }
 
-    const vastMoment =
-        ["prive", "groep"].includes(type) &&
-        checkbox.checked;
-
-    const gewijzigdeLes = {
-        ...les,
-        type,
-        tarief,
-        vast_moment: vastMoment
+    let gewijzigdeLes = {
+        ...les
     };
 
-    // Les eerst opslaan in Supabase
+    if (selectie.startsWith("categorie-")) {
+        const categorieId = selectie.replace("categorie-", "");
+
+        const categorie = categorieen.find(
+            item =>
+                Number(item.id) === Number(categorieId) &&
+                item.actief
+        );
+
+        if (!categorie) {
+            toonMelding("Categorie niet gevonden of niet actief.");
+            return;
+        }
+
+        const isLesCategorie =
+            categorie.categorie_type === "les";
+
+        const naam = categorie.naam.trim().toLowerCase();
+
+        const registratieType = !isLesCategorie
+            ? "uitval"
+            : naam === "privéles"
+            ? "prive"
+            : naam === "groepsles"
+            ? "groep"
+            : "categorie";
+
+        gewijzigdeLes = {
+            ...les,
+            type: registratieType,
+            categorie_id: categorie.id,
+            categorie_naam: categorie.naam,
+            tarief: isLesCategorie ? tarief : 0,
+            btw_percentage: isLesCategorie
+                ? Number(categorie.btw_percentage)
+                : 0,
+            vast_moment: isLesCategorie && checkbox.checked
+        };
+
+    } else {
+        // Oude registratietypes blijven ondersteund.
+        gewijzigdeLes = {
+            ...les,
+            type: selectie,
+            tarief: tarief,
+            categorie_id: null,
+            categorie_naam: null,
+            btw_percentage: null,
+            vast_moment: false
+        };
+    }
+
     const opgeslagen = await updateLesInSupabase(gewijzigdeLes);
 
     if (!opgeslagen) {
@@ -2581,14 +2649,12 @@ async function opslaanKalenderLes(index) {
         return;
     }
 
-    // Lokale administratie bijwerken
     lessen[index] = gewijzigdeLes;
 
     openKalenderBewerkLes = null;
 
     opslaan();
 
-    // Seizoensrooster opnieuw opbouwen
     let roosterOpgeslagen = true;
 
     if (les.seizoen_id) {
@@ -2608,7 +2674,6 @@ async function opslaanKalenderLes(index) {
 
     toonMelding("Registratie bijgewerkt.");
 }
-
 
 function tekenKalenderDagoverzicht() {
     const overzicht = document.getElementById("kalenderDagoverzicht");
@@ -2757,23 +2822,66 @@ aria-label="Activiteit bewerken">
                 html += `
                     <div class="bewerk-paneel kalender-bewerk-paneel">
                         <label>Type registratie</label>
-                      <select id="kalender-edit-type-${index}"
+                     <select id="kalender-edit-type-${index}"
     onchange="updateKalenderEditType(${index})">
-    
-                            <option value="prive" ${les.type === "prive" ? "selected" : ""}>🎾 Privéles</option>
-                            <option value="groep" ${les.type === "groep" ? "selected" : ""}>👥 Groepsles</option>
-                            <option value="weersomstandigheden" ${les.type === "weersomstandigheden" ? "selected" : ""}>🌧️ Weer</option>
-                            <option value="vakantie" ${les.type === "vakantie" ? "selected" : ""}>🏖️ Vakantie</option>
-                            <option value="afwezig" ${les.type === "afwezig" ? "selected" : ""}>🙃 Leerling afwezig</option>
-                            <option value="trainer_afwezig" ${les.type === "trainer_afwezig" ? "selected" : ""}>🚫 Trainer afwezig</option>
-                        </select>
+
+    ${categorieen
+        .filter(categorie => categorie.actief)
+        .map(categorie => `
+            <option
+                value="categorie-${categorie.id}"
+              ${(
+    Number(les.categorie_id) === Number(categorie.id) ||
+    (
+        !les.categorie_id &&
+        les.categorie_naam &&
+        les.categorie_naam.trim().toLowerCase() ===
+            categorie.naam.trim().toLowerCase()
+    ) ||
+    (
+        !les.categorie_id &&
+        les.type === "prive" &&
+        categorie.categorie_type === "les" &&
+        categorie.naam.trim().toLowerCase() === "privéles"
+    ) ||
+    (
+        !les.categorie_id &&
+        les.type === "groep" &&
+        categorie.categorie_type === "les" &&
+        categorie.naam.trim().toLowerCase() === "groepsles"
+    ) ||
+    (
+        !les.categorie_id &&
+        les.type === "vakantie" &&
+        categorie.categorie_type === "uitval" &&
+        categorie.naam.trim().toLowerCase() === "vakantie"
+    )
+) ? "selected" : ""}
+            >
+                ${categorie.categorie_type === "uitval" ? "🚫" : "🎾"}
+                ${esc(categorie.naam)}
+            </option>
+        `)
+        .join("")}
+
+    <option value="weersomstandigheden" ${les.type === "weersomstandigheden" ? "selected" : ""}>🌧️ Weer (oud)</option>
+    <option value="afwezig" ${les.type === "afwezig" ? "selected" : ""}>🙃 Leerling afwezig (oud)</option>
+    <option value="trainer_afwezig" ${les.type === "trainer_afwezig" ? "selected" : ""}>🚫 Trainer afwezig (oud)</option>
+
+</select>
 
   <label class="checkbox-label">
     <input
         type="checkbox"
         id="kalender-edit-vast-${index}"
         ${les.vast_moment === true ? "checked" : ""}
-        ${["prive", "groep"].includes(les.type) ? "" : "disabled"}
+        ${(
+    ["prive", "groep"].includes(les.type) ||
+    categorieen.some(categorie =>
+        Number(categorie.id) === Number(les.categorie_id) &&
+        categorie.categorie_type === "les"
+    )
+) ? "" : "disabled"}
     >
     Dit is een vast wekelijks lesmoment
 </label>
@@ -5503,11 +5611,15 @@ if (les.vast_moment === true && teltMeeSeizoen) {
 
 
 async function updateLesInSupabase(les) {
+
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
 
     if (userError || !user || !les?.id) {
-        console.error("Les bijwerken: gebruiker of les ontbreekt.", userError);
+        console.error(
+            "Les bijwerken: gebruiker of les ontbreekt.",
+            userError
+        );
         return false;
     }
 
@@ -5517,7 +5629,10 @@ async function updateLesInSupabase(les) {
         type: les.type,
         tarief: les.tarief,
         notitie: les.notitie || "",
-        vast_moment: les.vast_moment
+        vast_moment: les.vast_moment,
+        categorie_id: les.categorie_id ?? null,
+        categorie_naam: les.categorie_naam ?? null,
+        btw_percentage: les.btw_percentage ?? null
     };
 
     const { error } = await supabaseClient
@@ -5533,7 +5648,6 @@ async function updateLesInSupabase(les) {
 
     return true;
 }
-
 
 async function verwijderLesUitSupabase(id) {
     const { data: { user }, error: userError } =
