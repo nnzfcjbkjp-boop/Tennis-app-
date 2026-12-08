@@ -5805,6 +5805,7 @@ async function laadInstellingenUitSupabase() {
     updateTariefPreview();
 }
 
+
 async function maakStandaardCategorieenAan() {
 
     const { data: { user }, error: userError } =
@@ -5818,7 +5819,7 @@ async function maakStandaardCategorieenAan() {
     const { data: bestaandeCategorieen, error: laadError } =
         await supabaseClient
             .from("Categorieen")
-            .select("id")
+            .select("id, naam, categorie_type, volgorde")
             .eq("user_id", user.id);
 
     if (laadError) {
@@ -5826,17 +5827,24 @@ async function maakStandaardCategorieenAan() {
         return false;
     }
 
-    if (bestaandeCategorieen.length > 0) {
-        console.log("Gebruiker heeft al categorieën.");
-        return true;
-    }
+    const categorieenBestaan = bestaandeCategorieen || [];
 
-    const { error: insertError } = await supabaseClient
-        .from("Categorieen")
-        .insert([
+    const hoogsteVolgorde = categorieenBestaan.reduce(
+        (hoogste, categorie) =>
+            Math.max(hoogste, Number(categorie.volgorde) || 0),
+        0
+    );
+
+    const nieuweCategorieen = [];
+
+    // Nieuwe gebruiker: standaard lescategorieën toevoegen.
+    if (categorieenBestaan.length === 0) {
+
+        nieuweCategorieen.push(
             {
                 user_id: user.id,
                 naam: "Privéles",
+                categorie_type: "les",
                 tarief: 63,
                 btw_percentage: 21,
                 actief: true,
@@ -5846,22 +5854,57 @@ async function maakStandaardCategorieenAan() {
             {
                 user_id: user.id,
                 naam: "Groepsles",
+                categorie_type: "les",
                 tarief: 67,
                 btw_percentage: 21,
                 actief: true,
                 telt_mee_seizoen: true,
                 volgorde: 2
             }
-        ]);
-
-    if (insertError) {
-        console.error("Standaardcategorieën aanmaken mislukt:", insertError);
-        return false;
+        );
     }
 
-    console.log("Standaardcategorieën aangemaakt.");
+    // Controleren of Vakantie al bestaat.
+    const vakantieBestaat = categorieenBestaan.some(categorie =>
+        categorie.naam.trim().toLowerCase() === "vakantie" &&
+        categorie.categorie_type === "uitval"
+    );
+
+    if (!vakantieBestaat) {
+
+        nieuweCategorieen.push({
+            user_id: user.id,
+            naam: "Vakantie",
+            categorie_type: "uitval",
+            tarief: 0,
+            btw_percentage: 0,
+            actief: true,
+            telt_mee_seizoen: false,
+            volgorde: hoogsteVolgorde + nieuweCategorieen.length + 1
+        });
+    }
+
+    // Alleen ontbrekende categorieën opslaan.
+    if (nieuweCategorieen.length > 0) {
+
+        const { error: insertError } = await supabaseClient
+            .from("Categorieen")
+            .insert(nieuweCategorieen);
+
+        if (insertError) {
+            console.error(
+                "Standaardcategorieën aanmaken mislukt:",
+                insertError
+            );
+            return false;
+        }
+
+        console.log("Ontbrekende standaardcategorieën aangemaakt.");
+    }
+
     return true;
 }
+
 
 async function laadCategorieenUitSupabase() {
 
