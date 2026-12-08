@@ -6095,9 +6095,14 @@ const teltMeeSeizoen = categorieType === "les"
 }
 
 function toonCategorieenBeheer() {
-    const lijst = document.getElementById("categorieenBeheerLijst");
 
-    if (!lijst) return;
+    const lesLijst = document.getElementById("categorieenLesLijst");
+    const uitvalLijst = document.getElementById("categorieenUitvalLijst");
+
+    if (!lesLijst || !uitvalLijst) {
+        console.error("Categorieënlijsten niet gevonden.");
+        return;
+    }
 
     const lesCategorieen = categorieen.filter(
         categorie => categorie.categorie_type === "les"
@@ -6108,10 +6113,11 @@ function toonCategorieenBeheer() {
     );
 
     function maakCategorieKaarten(items) {
+
         if (items.length === 0) {
             return `
                 <p class="instellingen-uitleg">
-                    Nog geen categorieën toegevoegd.
+                    Je hebt nog geen categorieën in deze groep.
                 </p>
             `;
         }
@@ -6149,36 +6155,42 @@ function toonCategorieenBeheer() {
         `).join("");
     }
 
-    lijst.innerHTML = `
-        <div class="card categorie-groep">
-            <div class="seizoen-kop">
-                <h2>Lescategorieën</h2>
-            </div>
-
-            <p class="instellingen-uitleg">
-                Beheer je lestypes en bijbehorende tarieven.
-            </p>
-
-            <div class="categorie-groep-lijst">
-                ${maakCategorieKaarten(lesCategorieen)}
-            </div>
-        </div>
-
-        <div class="card categorie-groep">
-            <div class="seizoen-kop">
-                <h2>Uitvalcategorieën</h2>
-            </div>
-
-            <p class="instellingen-uitleg">
-                Beheer je registraties voor uitval en afwezigheid.
-            </p>
-
-            <div class="categorie-groep-lijst">
-                ${maakCategorieKaarten(uitvalCategorieen)}
-            </div>
-        </div>
-    `;
+    lesLijst.innerHTML = maakCategorieKaarten(lesCategorieen);
+    uitvalLijst.innerHTML = maakCategorieKaarten(uitvalCategorieen);
 }
+
+function wisselCategorieTab(tab) {
+
+    const les = document.getElementById("categorieTabLes");
+    const uitval = document.getElementById("categorieTabUitval");
+
+    const knoppen = document.querySelectorAll(
+        ".categorie-tabs .seizoen-tab"
+    );
+
+    if (!les || !uitval || knoppen.length !== 2) {
+        console.error("Categorie-tabbladen niet gevonden.");
+        return;
+    }
+
+    les.classList.remove("actief");
+    uitval.classList.remove("actief");
+
+    knoppen.forEach(knop => {
+        knop.classList.remove("actief");
+    });
+
+    if (tab === "les") {
+        les.classList.add("actief");
+        knoppen[0].classList.add("actief");
+    }
+
+    if (tab === "uitval") {
+        uitval.classList.add("actief");
+        knoppen[1].classList.add("actief");
+    }
+}
+
 async function wijzigCategorieStatus(categorieId) {
 
     const categorie = categorieen.find(
