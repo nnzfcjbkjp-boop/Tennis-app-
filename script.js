@@ -3283,7 +3283,7 @@ let vandaagHtml = "";
 
     const naam =
     les.categorie_naam
-        ? les.categorie_naam
+    ? esc(les.categorie_naam)
         : les.type === "prive"
         ? "🎾 Privéles"
         : les.type === "groep"
@@ -3586,7 +3586,7 @@ if (!openDatums[les.datum]) {
         
 const naam =
     les.categorie_naam
-        ? les.categorie_naam
+    ? esc(les.categorie_naam)
         : les.type === "prive"
         ? "🎾 Privéles"
         : les.type === "groep"
