@@ -5360,3 +5360,47 @@ textarea {
     }
 
 }
+
+/* =========================================
+   CATEGORIEËN – GESCHEIDEN BLOKKEN
+========================================= */
+
+#scherm-instellingen-categorieen .categorie-groep {
+    margin-top: 16px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 20px;
+    background: var(--card);
+}
+
+#scherm-instellingen-categorieen .categorie-groep:first-child {
+    margin-top: 0;
+}
+
+#scherm-instellingen-categorieen .categorie-groep .seizoen-kop {
+    margin-bottom: 10px;
+}
+
+#scherm-instellingen-categorieen .categorie-groep .instellingen-uitleg {
+    margin: 0 0 16px;
+}
+
+#scherm-instellingen-categorieen .categorie-groep-lijst {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#scherm-instellingen-categorieen .categorie-groep-lijst .categorie-beheer-item {
+    min-width: 0;
+}
+
+@media screen and (max-width: 480px) {
+    #scherm-instellingen-categorieen .categorie-groep {
+        padding: 14px;
+    }
+
+    #scherm-instellingen-categorieen .categorie-groep-lijst {
+        grid-template-columns: 1fr;
+    }
+}
