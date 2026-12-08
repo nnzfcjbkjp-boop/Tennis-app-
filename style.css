@@ -5404,3 +5404,64 @@ textarea {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   CATEGORIEËN – TABS
+========================================= */
+
+#scherm-instellingen-categorieen .categorie-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    margin-bottom: 16px;
+    background: var(--card);
+    border-radius: 12px;
+}
+
+#scherm-instellingen-categorieen .categorie-tabs .seizoen-tab {
+    flex: 1;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#scherm-instellingen-categorieen .categorie-tabs .seizoen-tab.actief {
+    background: var(--lime);
+    color: #0B1230;
+}
+
+/* Inhoud wisselen */
+
+#scherm-instellingen-categorieen .categorie-tab-inhoud {
+    display: none;
+}
+
+#scherm-instellingen-categorieen .categorie-tab-inhoud.actief {
+    display: block;
+}
+
+/* Categoriekaarten */
+
+#scherm-instellingen-categorieen #categorieenLesLijst,
+#scherm-instellingen-categorieen #categorieenUitvalLijst {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#scherm-instellingen-categorieen .categorie-beheer-item {
+    min-width: 0;
+}
+
+@media screen and (max-width: 480px) {
+    #scherm-instellingen-categorieen #categorieenLesLijst,
+    #scherm-instellingen-categorieen #categorieenUitvalLijst {
+        grid-template-columns: 1fr;
+    }
+}
