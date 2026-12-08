@@ -534,25 +534,6 @@ if (type === "les") {
 `).join("")}
                 </div>
 
-        <div class="popup-title">Uitval registreren</div>
-
-        <div class="les-type-grid">
-            ${categorieen.filter(categorie =>
-                categorie.actief && categorie.categorie_type === "uitval"
-            ).map(categorie => `
-                <button
-                    type="button"
-                    class="les-type-knop"
-                    data-uitval-categorie-id="${categorie.id}"
-                    onclick="selecteerPopupUitvalCategorie(${categorie.id})">
-
-                    <i data-lucide="calendar-x"></i>
-
-                    <span>${esc(categorie.naam)}</span>
-                </button>
-            `).join("")}
-        </div>
-
         <input type="hidden" id="popupType" value="prive">
 
        <div class="les-datum-tijd-rij">
