@@ -5349,7 +5349,7 @@ textarea {
 
     /* Lesomschrijving kleiner */
     .kalender-les-info > span:nth-child(2) {
-        font-size: 15px !important;
+        font-size: 10px !important;
         line-height: 1.3;
     }
 
