@@ -2601,9 +2601,7 @@ function tekenKalenderDagoverzicht() {
         if (item.soort === "les") {
 
             const les = gegevens;
-            const typeNaam = les.type === "uitval"
-    ? (les.categorie_naam || "Uitval")
-    : (typeNamen[les.type] || les.type || "Registratie");
+            const typeNaam = les.categorie_naam || typeNamen[les.type] || les.type || "Registratie";
             const bedrag = Number(les.tarief) || 0;
 
             if (les.type === "prive" || les.type === "groep") {
