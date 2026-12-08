@@ -2592,10 +2592,13 @@ async function opslaanKalenderLes(index) {
         const categorieId = selectie.replace("categorie-", "");
 
         const categorie = categorieen.find(
-            item =>
-                Number(item.id) === Number(categorieId) &&
-                item.actief
-        );
+    item =>
+        Number(item.id) === Number(categorieId) &&
+        (
+            item.actief ||
+            Number(item.id) === Number(les.categorie_id)
+        )
+);
 
         if (!categorie) {
             toonMelding("Categorie niet gevonden of niet actief.");
@@ -2615,17 +2618,24 @@ async function opslaanKalenderLes(index) {
             ? "groep"
             : "categorie";
 
-        gewijzigdeLes = {
-            ...les,
-            type: registratieType,
-            categorie_id: categorie.id,
-            categorie_naam: categorie.naam,
-            tarief: isLesCategorie ? tarief : 0,
-            btw_percentage: isLesCategorie
-                ? Number(categorie.btw_percentage)
-                : 0,
-            vast_moment: isLesCategorie && checkbox.checked
-        };
+        // Btw van de les blijft staan, tenzij de categorie echt wisselt
+const blijftGelijk =
+    Number(les.categorie_id) === Number(categorie.id) ||
+    (les.categorie_id == null && les.type === registratieType);
+
+gewijzigdeLes = {
+    ...les,
+    type: registratieType,
+    categorie_id: categorie.id,
+    categorie_naam: categorie.naam,
+    tarief: isLesCategorie ? tarief : 0,
+    btw_percentage: !isLesCategorie
+        ? 0
+        : blijftGelijk && les.btw_percentage != null
+        ? Number(les.btw_percentage)
+        : Number(categorie.btw_percentage),
+    vast_moment: isLesCategorie && checkbox.checked
+};
 
     } else {
         // Oude registratietypes blijven ondersteund.
@@ -2751,7 +2761,7 @@ function tekenKalenderDagoverzicht() {
         if (item.soort === "les") {
 
             const les = gegevens;
-            const typeNaam = les.categorie_naam || typeNamen[les.type] || les.type || "Registratie";
+            const typeNaam = esc(les.categorie_naam || typeNamen[les.type] || les.type || "Registratie");
             const bedrag = Number(les.tarief) || 0;
 
             if (isBetaaldeLes(les)) {
@@ -2824,8 +2834,11 @@ aria-label="Activiteit bewerken">
     onchange="updateKalenderEditType(${index})">
 
     ${categorieen
-        .filter(categorie => categorie.actief)
-        .map(categorie => `
+    .filter(categorie =>
+        categorie.actief ||
+        Number(categorie.id) === Number(les.categorie_id)
+    )
+    .map(categorie => `
             <option
                 value="categorie-${categorie.id}"
               ${(
