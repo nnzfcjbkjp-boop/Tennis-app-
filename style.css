@@ -5465,3 +5465,104 @@ textarea {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================
+   COMPACTE POPUPS – LES TOEVOEGEN EN LESBLOK
+========================================= */
+
+/* Titel */
+#fabSubMenu .popup-title {
+    margin-bottom: 10px;
+}
+
+/* Categorieën */
+#fabSubMenu .les-type-grid {
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+#fabSubMenu .les-type-knop {
+    min-height: 58px;
+    padding: 6px;
+    gap: 4px;
+    font-size: 11px;
+    border-radius: 11px;
+}
+
+#fabSubMenu .les-type-knop svg {
+    width: 17px;
+    height: 17px;
+}
+
+#fabSubMenu .les-type-knop small {
+    font-size: 10px;
+}
+
+/* Datum en tijd */
+#fabSubMenu .les-datum-tijd-rij {
+    width: 90%;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+#fabSubMenu .les-datum-tijd-veld label {
+    margin-bottom: 4px;
+}
+
+#fabSubMenu .les-datum-tijd-veld input {
+    height: 36px !important;
+}
+
+/* Vast wekelijks lesmoment */
+#fabSubMenu #popupVastMomentContainer {
+    margin: 4px 0;
+}
+
+#fabSubMenu #popupVastMomentContainer label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 12px;
+}
+
+/* Afwijkend tarief */
+#fabSubMenu .afwijkend-tarief-rij {
+    margin: 2px 0 6px;
+}
+
+/* Lesblokformulier */
+#fabSubMenu .blok-form {
+    gap: 5px;
+}
+
+#fabSubMenu .blok-field {
+    gap: 2px;
+}
+
+#fabSubMenu .blok-field label {
+    font-size: 12px;
+}
+
+#fabSubMenu .blok-field input,
+#fabSubMenu .blok-field select {
+    height: 35px;
+}
+
+/* Lesblokknoppen */
+#fabSubMenu .blok-actions {
+    gap: 5px;
+    margin-top: 2px;
+}
+
+#fabSubMenu .blok-actions button {
+    min-height: 36px;
+    padding: 5px 10px;
+}
+
+/* Toevoegen en sluiten */
+#fabSubMenu .actie-toevoegen-button {
+    margin-top: 8px !important;
+    margin-bottom: 6px !important;
+}
