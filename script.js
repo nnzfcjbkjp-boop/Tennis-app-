@@ -4068,7 +4068,14 @@ if (isUitvalCategorie) {
         notitieVeld.value = "";
     }
 
-    selecteerPopupLesType("prive");
+   const eersteCategorie = categorieen.find(categorie =>
+    categorie.actief &&
+    categorie.categorie_type === "les"
+);
+
+if (eersteCategorie) {
+    selecteerPopupCategorie(eersteCategorie.id);
+}
 
     toonMelding("Uitval geregistreerd");
 
@@ -4168,7 +4175,14 @@ if (isUitvalCategorie) {
     document.getElementById("popupAfwijkendTarief").value = "";
     document.getElementById("popupVastMoment").checked = true;
 
-    selecteerPopupLesType("prive");
+    const eersteCategorie = categorieen.find(categorie =>
+    categorie.actief &&
+    categorie.categorie_type === "les"
+);
+
+if (eersteCategorie) {
+    selecteerPopupCategorie(eersteCategorie.id);
+}
 
     toonMelding(
         isNormaleLes
