@@ -2519,9 +2519,7 @@ function updateKalenderEditType(index) {
 
     checkbox.disabled = !isLesCategorie;
 
-    if (!isLesCategorie) {
-        checkbox.checked = false;
-    }
+    checkbox.checked = isLesCategorie;
 
     updateKalenderEditTarief(index);
 }
