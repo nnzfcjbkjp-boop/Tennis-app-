@@ -665,13 +665,16 @@ if (eersteLesCategorie) {
 else if (type === "blok") {
 
     const lesCategorieen = categorieen.filter(categorie =>
-        categorie.actief && categorie.categorie_type === "les"
-    );
+    categorie.actief &&
+    categorie.categorie_type === "les" &&
+    categorie.toon_in_lesblok !== false
+);
 
     const uitvalCategorieen = categorieen.filter(categorie =>
-        categorie.actief && categorie.categorie_type === "uitval"
-    );
-
+    categorie.actief &&
+    categorie.categorie_type === "uitval" &&
+    categorie.toon_in_lesblok !== false
+);
     popup.innerHTML = `
         <div class="popup-title">Lesblok registreren</div>
 
@@ -5999,6 +6002,9 @@ const teltMeeSeizoen = categorieType === "les"
     ? document.getElementById("categorieTeltMeeSeizoen").checked
     : false;
 
+const toonInLesblok =
+    document.getElementById("categorieToonInLesblok").checked;
+    
     if (!naam) {
         toonMelding("Vul een categorienaam in.");
         return;
@@ -6041,12 +6047,13 @@ const teltMeeSeizoen = categorieType === "les"
 
         const { error } = await supabaseClient
             .from("Categorieen")
-            .update({
+           .update({
     naam: naam,
     categorie_type: categorieType,
     tarief: tarief,
     btw_percentage: btw,
-    telt_mee_seizoen: teltMeeSeizoen
+    telt_mee_seizoen: teltMeeSeizoen,
+    toon_in_lesblok: toonInLesblok
 })
             .eq("id", teBewerkenCategorieId)
             .eq("user_id", user.id);
@@ -6071,6 +6078,7 @@ const teltMeeSeizoen = categorieType === "les"
     btw_percentage: btw,
     actief: true,
     telt_mee_seizoen: teltMeeSeizoen,
+    toon_in_lesblok: toonInLesblok,
     volgorde: hoogsteVolgorde + 1
 }]);
 
@@ -6090,6 +6098,7 @@ const teltMeeSeizoen = categorieType === "les"
     document.getElementById("categorieTarief").value = "";
     document.getElementById("categorieBtw").value = "21";
     document.getElementById("categorieTeltMeeSeizoen").checked = true;
+    document.getElementById("categorieToonInLesblok").checked = true;
 
     teBewerkenCategorieId = null;
 }
@@ -6266,6 +6275,8 @@ document.getElementById("categorieTarief").value = categorie.tarief;
 document.getElementById("categorieBtw").value = categorie.btw_percentage;
 document.getElementById("categorieTeltMeeSeizoen").checked =
     categorie.telt_mee_seizoen;
+document.getElementById("categorieToonInLesblok").checked =
+    categorie.toon_in_lesblok !== false;    
 
     document.getElementById("nieuweCategorieFormulier").style.display = "block";
     document.getElementById("nieuweCategorieKnop").style.display = "none";
@@ -6282,6 +6293,7 @@ function toonNieuwCategorieFormulier() {
     document.getElementById("categorieTarief").value = "";
     document.getElementById("categorieBtw").value = "21";
     document.getElementById("categorieTeltMeeSeizoen").checked = true;
+    document.getElementById("categorieToonInLesblok").checked = true;
 
     updateCategorieFormulier();
 
