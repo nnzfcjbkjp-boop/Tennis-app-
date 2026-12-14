@@ -3440,13 +3440,16 @@ lessen.forEach(les => {
 });
 
 const totaalOmzetExcl = totaalOmzet - totaalBTW;
-    // Dashboard cijfers
+   // Dashboard cijfers
 
-    document.getElementById("priveAantal").innerText =
-    priveAantal;
+document.getElementById("aantalLessenVandaag").innerText =
+    aantalLessenVandaag;
 
-    document.getElementById("groepAantal").innerText =
-    groepAantal;
+document.getElementById("aantalLessenDezeWeek").innerText =
+    aantalLessenDezeWeek;
+
+document.getElementById("aantalLessenDezeMaand").innerText =
+    aantalLessenDezeMaand;
     
     // Maandstatistieken dashboard
 
