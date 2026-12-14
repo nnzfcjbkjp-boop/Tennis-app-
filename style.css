@@ -5721,3 +5721,28 @@ textarea {
         grid-column: 2;
     }
 }
+
+@media screen and (max-width: 480px) {
+
+    .kalender-les-regel {
+        grid-template-columns: minmax(0, 1fr) 76px 106px !important;
+    }
+
+    .kalender-les-regel .kalender-activiteit-acties {
+        grid-column: 3 !important;
+        grid-row: 1 !important;
+        width: 106px;
+        margin: 0;
+        align-self: center;
+    }
+
+    .kalender-les-regel .kalender-les-info {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+    }
+
+    .kalender-les-regel .kalender-les-bedrag {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+    }
+}
