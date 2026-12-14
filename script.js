@@ -3288,6 +3288,10 @@ const zondagString = datumNaarString(zondag);
 const beginGeselecteerdeMaand =
     `${dashboardJaar}-${String(dashboardMaand + 1).padStart(2, "0")}-01`;
 
+const beginMaand = vandaagDatum.getFullYear() + "-" +
+    String(vandaagDatum.getMonth() + 1).padStart(2, "0") +
+    "-01";
+    
 const eindeGeselecteerdeMaand =
     datumNaarString(
         new Date(dashboardJaar, dashboardMaand + 1, 0)
