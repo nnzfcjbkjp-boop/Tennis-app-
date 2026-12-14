@@ -1138,12 +1138,33 @@
     </div>
 
     <div class="instellingen-sectie">
+
+    <div class="account-info">
+        <label>E-mailadres</label>
+        <p id="accountEmail">Laden...</p>
+    </div>
+
+    <button type="button"
+            class="uitloggen-button"
+            onclick="logUit()">
+        Uitloggen
+    </button>
+
+    <div class="account-verwijderen">
+        <h3>Account verwijderen</h3>
+        <p>
+            Hiermee verwijder je definitief je account
+            en alle bijbehorende administratie.
+        </p>
+
         <button type="button"
-                class="uitloggen-button"
-                onclick="logUit()">
-            Uitloggen
+                class="account-verwijderen-button"
+                onclick="verwijderAccount()">
+            Account definitief verwijderen
         </button>
     </div>
+
+</div>
 
 </div>
 
