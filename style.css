@@ -5746,3 +5746,26 @@ textarea {
         grid-row: 1 !important;
     }
 }
+
+@media screen and (max-width: 480px) {
+
+    .kalender-activiteit-regel .kalender-activiteit-acties {
+        width: 106px !important;
+        min-width: 106px;
+        grid-template-columns: 34px 34px 34px !important;
+        justify-self: end;
+        margin-right: -10px !important;
+    }
+
+    .kalender-activiteit-regel .kalender-actie-placeholder {
+        grid-column: 1;
+    }
+
+    .kalender-activiteit-regel .kalender-bewerk-knop {
+        grid-column: 2;
+    }
+
+    .kalender-activiteit-regel .kalender-verwijder-knop {
+        grid-column: 3;
+    }
+}
