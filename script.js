@@ -3284,14 +3284,16 @@ const datumNaarString = datum =>
 const maandagString = datumNaarString(maandag);
 const zondagString = datumNaarString(zondag);
 
-// Geselecteerde maand bepalen
-const beginGeselecteerdeMaand =
-    `${dashboardJaar}-${String(dashboardMaand + 1).padStart(2, "0")}-01`;
+// Maandselectie bijwerken
+vulDashboardMaandKeuze();
+
+const maandSleutel =
+    `${dashboardJaar}-${String(dashboardMaand + 1).padStart(2, "0")}`;
+
+const beginGeselecteerdeMaand = `${maandSleutel}-01`;
 
 const eindeGeselecteerdeMaand =
-    datumNaarString(
-        new Date(dashboardJaar, dashboardMaand + 1, 0)
-    );
+    datumNaarString(new Date(dashboardJaar, dashboardMaand + 1, 0));
 
 // Alleen echte lessen tellen mee
 const isEchteLes = les => {
@@ -3316,10 +3318,10 @@ const lessenDezeWeek = lessen.filter(les =>
     isEchteLes(les)
 );
 
-const lessenDezeMaand = lessen.filter(les =>
-    les.datum &&
-    les.datum.startsWith(maandSleutel) &&
-    isBetaaldeLes(les)
+const lessenGeselecteerdeMaand = lessen.filter(les =>
+    les.datum >= beginGeselecteerdeMaand &&
+    les.datum <= eindeGeselecteerdeMaand &&
+    isEchteLes(les)
 );
 
 const aantalLessenVandaag = lessenVandaag.filter(isEchteLes).length;
@@ -3455,19 +3457,6 @@ document.getElementById("aantalLessenDezeWeek").innerText =
 
 document.getElementById("aantalLessenDezeMaand").innerText =
     aantalLessenDezeMaand;
-    
-    // Maandstatistieken dashboard
-
-vulDashboardMaandKeuze();
-
-const maandSleutel =
-    `${dashboardJaar}-${String(dashboardMaand + 1).padStart(2, "0")}`;
-
-const lessenGeselecteerdeMaand = lessen.filter(les =>
-    les.datum >= beginGeselecteerdeMaand &&
-    les.datum <= eindeGeselecteerdeMaand &&
-    isEchteLes(les)
-);
 
 const maandOmzetIncl = lessenDezeMaand.reduce(
     (totaal, les) => totaal + (Number(les.tarief) || 0),
