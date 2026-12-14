@@ -5632,10 +5632,14 @@ textarea {
 
    .kalender-activiteit-acties {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    justify-content: flex-end;
+    gap: 12px;
+    width: 76px;
+    min-width: 76px;
+    flex-shrink: 0;
+    margin-left: auto;
     }
 
     .kalender-activiteit-regel .kalender-bewerk-knop {
