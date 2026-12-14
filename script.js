@@ -3311,7 +3311,7 @@ const lessenDezeWeek = lessen.filter(les =>
     isEchteLes(les)
 );
 
-const lessenDezeMaand = lessen.filter(les =>
+const lessenBinnenHuidigeMaand = lessen.filter(les =>
     les.datum >= beginMaand &&
     les.datum <= datumNaarString(vandaagDatum) &&
     isEchteLes(les)
@@ -3319,8 +3319,8 @@ const lessenDezeMaand = lessen.filter(les =>
 
 const aantalLessenVandaag = lessenVandaag.filter(isEchteLes).length;
 const aantalLessenDezeWeek = lessenDezeWeek.length;
-const aantalLessenDezeMaand = lessenDezeMaand.length;
-
+const aantalLessenDezeMaand = lessenBinnenHuidigeMaand.length;
+    
    const priveAantal =
     lessenVandaag.filter(les => {
         if (les.type === "prive") return true;
