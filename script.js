@@ -6034,6 +6034,86 @@ async function logUit() {
     location.reload();
 }
 
+async function verwijderAccount() {
+
+    // Huidige gebruiker controleren
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        toonMelding("Je bent niet ingelogd.");
+        return;
+    }
+
+    // Eerste bevestiging
+    const bevestiging = confirm(
+        "LET OP!\n\n" +
+        "Je staat op het punt je account definitief te verwijderen.\n\n" +
+        "Al je lessen, activiteiten, seizoenen, instellingen en back-ups worden verwijderd.\n\n" +
+        "Deze actie kan niet ongedaan worden gemaakt.\n\n" +
+        "Wil je doorgaan?"
+    );
+
+    if (!bevestiging) return;
+
+    // Tweede bevestiging via e-mailadres
+    const invoer = prompt(
+        "Typ je e-mailadres om de verwijdering te bevestigen:\n\n" +
+        user.email
+    );
+
+    if (invoer === null) return;
+
+    if (invoer.trim().toLowerCase() !== user.email.toLowerCase()) {
+        alert("Het e-mailadres komt niet overeen. Er is niets verwijderd.");
+        return;
+    }
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.functions.invoke(
+                "verwijder-account",
+                {
+                    method: "POST"
+                }
+            );
+
+        if (error) {
+            console.error("Account verwijderen mislukt:", error);
+            alert(
+                "Account verwijderen is mislukt.\n\n" +
+                "Controleer de foutmelding in de console."
+            );
+            return;
+        }
+
+        if (!data?.success) {
+            alert("Het account kon niet worden verwijderd.");
+            return;
+        }
+
+        // Lokale gegevens opruimen
+        localStorage.removeItem("lessen");
+        localStorage.removeItem("activiteiten");
+
+        await supabaseClient.auth.signOut({ scope: "local" });
+
+        alert("Je account is definitief verwijderd.");
+
+        location.reload();
+
+    } catch (error) {
+
+        console.error("Onverwachte fout bij accountverwijdering:", error);
+
+        alert(
+            "Er is een onverwachte fout opgetreden.\n" +
+            "Controleer de status van je account voordat je opnieuw probeert."
+        );
+    }
+}
+
 // =========================
 // Instellingen laden uit Supabase
 // =========================
