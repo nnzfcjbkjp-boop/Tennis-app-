@@ -3324,6 +3324,12 @@ const lessenGeselecteerdeMaand = lessen.filter(les =>
     isEchteLes(les)
 );
 
+const lessenDezeMaand = lessen.filter(les =>
+    les.datum &&
+    les.datum.startsWith(maandSleutel) &&
+    isBetaaldeLes(les)
+);
+    
 const aantalLessenVandaag = lessenVandaag.filter(isEchteLes).length;
 const aantalLessenDezeWeek = lessenDezeWeek.length;
 const aantalLessenDezeMaand = lessenGeselecteerdeMaand.length;
