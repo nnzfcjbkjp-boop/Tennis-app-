@@ -5605,54 +5605,59 @@ textarea {
     transform: scale(.97);
 }
 
-/* Kalender: vaste kolommen voor lessen en activiteiten */
+/* Mobiele kalender: vaste kolommen en uitgelijnde acties */
 @media screen and (max-width: 480px) {
 
     .kalender-les-regel,
     .kalender-activiteit-regel {
         display: grid;
-        grid-template-columns: 50px minmax(0, 1fr) 66px 106px;
+        grid-template-columns: minmax(0, 1fr) 76px 106px;
         align-items: center;
         column-gap: 6px;
         box-sizing: border-box;
     }
 
-    /* Tijd en omschrijving worden losse gridkolommen */
+    /* Tijd en omschrijving blijven samen in één kolom */
     .kalender-les-info,
     .kalender-activiteit-info {
-        display: contents;
+        grid-column: 1;
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        width: 100%;
     }
 
     .kalender-les-tijd,
     .kalender-activiteit-tijd {
-        grid-column: 1;
-        font-size: 11px !important;
         white-space: nowrap;
+        font-size: 11px !important;
+        color: var(--text-secondary);
     }
 
     .kalender-les-info > span:nth-child(2),
     .kalender-activiteit-omschrijving {
-        grid-column: 2;
         min-width: 0;
         font-size: 12px !important;
         line-height: 1.35;
         overflow-wrap: anywhere;
     }
 
-    /* Tarieven altijd op dezelfde positie */
+    /* Bedrag op vaste positie */
     .kalender-les-bedrag,
     .kalender-activiteit-bedrag {
-        grid-column: 3;
+        grid-column: 2;
         width: 100%;
         min-width: 0;
         text-align: right;
         white-space: nowrap;
-        font-size: 12px;
+        font-size: 12px !important;
     }
 
-    /* Drie vaste posities voor de actieknoppen */
+    /* Drie vaste actieposities */
     .kalender-activiteit-acties {
-        grid-column: 4;
+        grid-column: 3;
         display: grid;
         grid-template-columns: repeat(3, 34px);
         justify-content: end;
