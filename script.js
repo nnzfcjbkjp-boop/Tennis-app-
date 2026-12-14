@@ -3262,15 +3262,31 @@ function updateDashboard() {
             les => les.datum === vandaag()
         );
 
-    const priveAantal =
-        lessenVandaag.filter(
-            les => les.type === "prive"
-        ).length;
+   const priveAantal =
+    lessenVandaag.filter(les => {
+        if (les.type === "prive") return true;
 
-    const groepAantal =
-        lessenVandaag.filter(
-            les => les.type === "groep"
-        ).length;
+        const categorie = categorieen.find(
+            c => Number(c.id) === Number(les.categorie_id)
+        );
+
+        return categorie &&
+            categorie.categorie_type === "les" &&
+            categorie.naam.trim().toLowerCase() === "privéles";
+    }).length;
+
+const groepAantal =
+    lessenVandaag.filter(les => {
+        if (les.type === "groep") return true;
+
+        const categorie = categorieen.find(
+            c => Number(c.id) === Number(les.categorie_id)
+        );
+
+        return categorie &&
+            categorie.categorie_type === "les" &&
+            categorie.naam.trim().toLowerCase() === "groepsles";
+    }).length;
 
     let omzetIncl = 0;
 
