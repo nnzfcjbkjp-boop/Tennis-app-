@@ -2784,6 +2784,46 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     background: rgba(239, 83, 80, .18);
 }
 
+/* ACCOUNT VERWIJDEREN */
+
+.account-verwijderen {
+    margin-top: 20px;
+    padding-top: 4px;
+}
+
+.account-verwijderen h3 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.account-verwijderen p {
+    margin: 0 0 16px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.account-verwijderen-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 1px solid rgba(239, 83, 80, .55);
+    border-radius: 15px;
+    background: rgba(239, 83, 80, .10);
+    color: #FF7777;
+    font-size: 15px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+}
+
+.account-verwijderen-button:active {
+    transform: scale(.98);
+    background: rgba(239, 83, 80, .18);
+}
+
 /* BACK-UP & HERSTEL */
 
 .backup-acties {
