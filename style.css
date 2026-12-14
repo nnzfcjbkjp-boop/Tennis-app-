@@ -5630,8 +5630,12 @@ textarea {
         line-height: 1.35;
     }
 
-    .kalender-activiteit-acties {
-        gap: 2px;
+   .kalender-activiteit-acties {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     }
 
     .kalender-activiteit-regel .kalender-bewerk-knop {
