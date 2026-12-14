@@ -5604,3 +5604,38 @@ textarea {
 #scherm-instellingen-categorieen .categorie-beheer-acties button:active {
     transform: scale(.97);
 }
+
+/* Mobiele weergave kalenderactiviteiten */
+@media screen and (max-width: 480px) {
+
+    .kalender-activiteit-regel {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .kalender-activiteit-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        min-width: 0;
+    }
+
+    .kalender-activiteit-tijd {
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .kalender-activiteit-omschrijving {
+        font-size: 12px;
+        line-height: 1.35;
+    }
+
+    .kalender-activiteit-acties {
+        gap: 2px;
+    }
+
+    .kalender-activiteit-regel .kalender-bewerk-knop {
+        transform: none;
+    }
+}
