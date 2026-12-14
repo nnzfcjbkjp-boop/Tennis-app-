@@ -2951,40 +2951,47 @@ aria-label="Activiteit bewerken">
                 ? `${activiteit.starttijd} - ${activiteit.eindtijd}`
                 : activiteit.starttijd;
 
-            html += `
-                <div class="kalender-activiteit-regel">
-                    <div class="kalender-activiteit-info">
-                        <span class="kalender-activiteit-tijd">
-                            ${tijdTekst || ""}
-                        </span>
+html += `
+    <div class="kalender-activiteit-regel">
 
-                        <span class="kalender-activiteit-omschrijving">
-                            ${esc(activiteit.omschrijving)}
-                        </span>
-                    </div>
+        <div class="kalender-activiteit-info">
+            <span class="kalender-activiteit-tijd">
+                ${tijdTekst || ""}
+            </span>
 
-                    <div class="kalender-activiteit-acties">
-                    
-                        <button
-    type="button"
-    class="kalender-bewerk-knop"
-    onclick="toggleKalenderBewerkActiviteit(${index})"
-    aria-label="Les bewerken">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 20h9"/>
-        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
-    </svg>
-</button>
-                        <button
-                            type="button"
-                            class="kalender-verwijder-knop"
-                            onclick="verwijderActiviteitUitKalender(${index})"
-                            aria-label="Activiteit verwijderen">
-                            ×
-                        </button>
-                    </div>
-                </div>
-            `;
+            <span class="kalender-activiteit-omschrijving">
+                ${esc(activiteit.omschrijving)}
+            </span>
+        </div>
+
+        <span class="kalender-activiteit-bedrag"></span>
+
+        <div class="kalender-activiteit-acties">
+
+            <span class="kalender-actie-placeholder"></span>
+
+            <button
+                type="button"
+                class="kalender-bewerk-knop"
+                onclick="toggleKalenderBewerkActiviteit(${index})"
+                aria-label="Activiteit bewerken">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+                </svg>
+            </button>
+
+            <button
+                type="button"
+                class="kalender-verwijder-knop"
+                onclick="verwijderActiviteitUitKalender(${index})"
+                aria-label="Activiteit verwijderen">
+                ×
+            </button>
+
+        </div>
+    </div>
+`;
 
             if (openKalenderBewerkActiviteit === index) {
                 html += `
