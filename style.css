@@ -5605,44 +5605,79 @@ textarea {
     transform: scale(.97);
 }
 
-/* Mobiele weergave kalenderactiviteiten */
+/* Kalender: vaste kolommen voor lessen en activiteiten */
 @media screen and (max-width: 480px) {
+
+    .kalender-les-regel,
     .kalender-activiteit-regel {
-        gap: 6px;
-        padding: 8px;
-    }
-
-    .kalender-activiteit-info {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-columns: 50px minmax(0, 1fr) 66px 106px;
         align-items: center;
-        gap: 7px;
-        min-width: 0;
+        column-gap: 6px;
+        box-sizing: border-box;
     }
 
+    /* Tijd en omschrijving worden losse gridkolommen */
+    .kalender-les-info,
+    .kalender-activiteit-info {
+        display: contents;
+    }
+
+    .kalender-les-tijd,
     .kalender-activiteit-tijd {
-        font-size: 10px;
-        line-height: 1.3;
+        grid-column: 1;
+        font-size: 11px !important;
+        white-space: nowrap;
     }
 
+    .kalender-les-info > span:nth-child(2),
     .kalender-activiteit-omschrijving {
-        font-size: 12px;
+        grid-column: 2;
+        min-width: 0;
+        font-size: 12px !important;
         line-height: 1.35;
+        overflow-wrap: anywhere;
     }
 
-   .kalender-activiteit-acties {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 12px;
-    width: 76px;
-    min-width: 76px;
-    flex-shrink: 0;
-    margin-left: auto;
+    /* Tarieven altijd op dezelfde positie */
+    .kalender-les-bedrag,
+    .kalender-activiteit-bedrag {
+        grid-column: 3;
+        width: 100%;
+        min-width: 0;
+        text-align: right;
+        white-space: nowrap;
+        font-size: 12px;
     }
 
-    .kalender-activiteit-regel .kalender-bewerk-knop {
-        transform: none;
+    /* Drie vaste posities voor de actieknoppen */
+    .kalender-activiteit-acties {
+        grid-column: 4;
+        display: grid;
+        grid-template-columns: repeat(3, 34px);
+        justify-content: end;
+        align-items: center;
+        gap: 2px;
+        width: 106px;
+        margin: 0;
+    }
+
+    .kalender-actie-placeholder {
+        display: block;
+        width: 34px;
+        height: 34px;
+    }
+
+    .kalender-notitie-knop,
+    .kalender-bewerk-knop,
+    .kalender-verwijder-knop {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px;
+        min-height: 34px;
+        margin: 0;
+        padding: 5px !important;
+        box-sizing: border-box;
+        transform: none !important;
     }
 }
