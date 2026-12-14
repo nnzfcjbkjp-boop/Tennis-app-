@@ -3488,8 +3488,13 @@ lessenDezeMaand.forEach(les => {
 
 const maandOmzetExcl = maandOmzetIncl - maandBtw;
 
-document.getElementById("dashboardLessen").innerText =
-    lessenDezeMaand.length;
+const dashboardLessenElement =
+    document.getElementById("dashboardLessen");
+
+if (dashboardLessenElement) {
+    dashboardLessenElement.innerText =
+        lessenDezeMaand.length;
+}
 
 document.getElementById("dashboardOmzetIncl").innerText =
     euro(maandOmzetIncl);
