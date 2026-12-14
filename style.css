@@ -5686,3 +5686,38 @@ textarea {
         transform: none !important;
     }
 }
+
+/* Mobiele activiteiten: tijd boven omschrijving */
+@media screen and (max-width: 480px) {
+
+    .kalender-activiteit-regel {
+        grid-template-columns: minmax(0, 1fr) 106px;
+    }
+
+    .kalender-activiteit-info {
+        grid-column: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        min-width: 0;
+    }
+
+    .kalender-activiteit-tijd {
+        white-space: nowrap;
+    }
+
+    .kalender-activiteit-omschrijving {
+        width: 100%;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    .kalender-activiteit-bedrag {
+        display: none;
+    }
+
+    .kalender-activiteit-acties {
+        grid-column: 2;
+    }
+}
