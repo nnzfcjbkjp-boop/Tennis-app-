@@ -3288,10 +3288,6 @@ const zondagString = datumNaarString(zondag);
 const beginGeselecteerdeMaand =
     `${dashboardJaar}-${String(dashboardMaand + 1).padStart(2, "0")}-01`;
 
-const beginMaand = vandaagDatum.getFullYear() + "-" +
-    String(vandaagDatum.getMonth() + 1).padStart(2, "0") +
-    "-01";
-    
 const eindeGeselecteerdeMaand =
     datumNaarString(
         new Date(dashboardJaar, dashboardMaand + 1, 0)
@@ -3320,10 +3316,10 @@ const lessenDezeWeek = lessen.filter(les =>
     isEchteLes(les)
 );
 
-const lessenBinnenHuidigeMaand = lessen.filter(les =>
-    les.datum >= beginMaand &&
-    les.datum <= datumNaarString(vandaagDatum) &&
-    isEchteLes(les)
+const lessenDezeMaand = lessen.filter(les =>
+    les.datum &&
+    les.datum.startsWith(maandSleutel) &&
+    isBetaaldeLes(les)
 );
 
 const aantalLessenVandaag = lessenVandaag.filter(isEchteLes).length;
