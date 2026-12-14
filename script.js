@@ -4846,11 +4846,29 @@ function openInstellingenOnderdeel(onderdeel) {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
 
-    if (onderdeel === "categorieen") {
+   if (onderdeel === "categorieen") {
     toonCategorieenBeheer();
+}
+
+if (onderdeel === "account") {
+    laadAccountGegevens();
 }
 }
 
+async function laadAccountGegevens() {
+    const { data: { user }, error } =
+        await supabaseClient.auth.getUser();
+
+    const emailElement = document.getElementById("accountEmail");
+
+    if (error || !user) {
+        console.error("Accountgegevens ophalen mislukt:", error);
+        emailElement.textContent = "Niet beschikbaar";
+        return;
+    }
+
+    emailElement.textContent = user.email || "Geen e-mailadres bekend";
+}
 
 function openInstellingenOverzicht() {
 
