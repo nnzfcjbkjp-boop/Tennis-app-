@@ -3256,11 +3256,70 @@ function isBetaaldeLes(les) {
 function updateDashboard() {
 
     // Vandaag
-
+    
     const lessenVandaag =
         lessen.filter(
             les => les.datum === vandaag()
         );
+
+    // Begin en einde van deze week (maandag t/m zondag)
+const vandaagDatum = new Date();
+vandaagDatum.setHours(0, 0, 0, 0);
+
+const maandag = new Date(vandaagDatum);
+const dagVanDeWeek = maandag.getDay();
+
+maandag.setDate(
+    maandag.getDate() - (dagVanDeWeek === 0 ? 6 : dagVanDeWeek - 1)
+);
+
+const zondag = new Date(maandag);
+zondag.setDate(maandag.getDate() + 6);
+
+const datumNaarString = datum =>
+    datum.getFullYear() + "-" +
+    String(datum.getMonth() + 1).padStart(2, "0") + "-" +
+    String(datum.getDate()).padStart(2, "0");
+
+const maandagString = datumNaarString(maandag);
+const zondagString = datumNaarString(zondag);
+
+const beginMaand = vandaagDatum.getFullYear() + "-" +
+    String(vandaagDatum.getMonth() + 1).padStart(2, "0") +
+    "-01";
+
+// Alleen echte lessen tellen mee
+const isEchteLes = les => {
+    if (["prive", "groep"].includes(les.type)) {
+        return true;
+    }
+
+    if (les.type !== "categorie") {
+        return false;
+    }
+
+    const categorie = categorieen.find(
+        c => Number(c.id) === Number(les.categorie_id)
+    );
+
+    return categorie?.categorie_type === "les";
+};
+
+const lessenDezeWeek = lessen.filter(les =>
+    les.datum >= maandagString &&
+    les.datum <= zondagString &&
+    isEchteLes(les)
+);
+
+const lessenDezeMaand = lessen.filter(les =>
+    les.datum >= beginMaand &&
+    les.datum <= datumNaarString(vandaagDatum) &&
+    isEchteLes(les)
+);
+
+const aantalLessenVandaag = lessenVandaag.filter(isEchteLes).length;
+const aantalLessenDezeWeek = lessenDezeWeek.length;
+const aantalLessenDezeMaand = lessenDezeMaand.length;
 
    const priveAantal =
     lessenVandaag.filter(les => {
