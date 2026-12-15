@@ -128,7 +128,6 @@ window.onload = async function () {
     document.getElementById("lesDatum").value = vandaag();
     document.getElementById("lesTijd").value = huidigeTijd();
 
-    updateTariefPreview();
     updateBlokType();
     
 // Controleren of een gepland seizoen geactiveerd moet worden
@@ -4866,7 +4865,6 @@ async function laadActiefSeizoenUitSupabase() {
 
     document.getElementById("seizoenWeken").value = seizoenWeken;
 
-updateTariefPreview();
 toonHuidigSeizoen();
 }
 
@@ -5906,8 +5904,6 @@ async function laadInstellingenUitSupabase() {
     document.getElementById("appNaamTitel").textContent = appNaam;
 
     document.title = appNaam;
-
-    updateTariefPreview();
 }
 
 
