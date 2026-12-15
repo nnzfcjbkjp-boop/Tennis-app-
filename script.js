@@ -300,52 +300,6 @@ function toggleAlleLessen() {
     updateDashboard();
 }
 
-async function opslaanLes(index) {
-
-    const datum = document.getElementById(
-        `edit-datum-${index}`
-    ).value;
-
-    const tijdstip = document.getElementById(
-        `edit-tijd-${index}`
-    ).value;
-
-    const type = document.getElementById(
-        `edit-type-${index}`
-    ).value;
-
-    const tarief = Number(
-        document.getElementById(
-            `edit-tarief-${index}`
-        ).value
-    );
-
-    if (!datum) {
-        toonMelding("⚠️ Vul een datum in");
-        return;
-    }
-
-    if (!Number.isFinite(tarief) || tarief < 0) {
-        toonMelding("⚠️ Controleer het tarief");
-        return;
-    }
-
-    lessen[index].datum = datum;
-    lessen[index].tijdstip = tijdstip || "Uitval";
-    lessen[index].type = type;
-    lessen[index].tarief = tarief;
-
-    openBewerkLes = null;
-
-    opslaan();
-
-await updateLesInSupabase(lessen[index]);
-
-updateDashboard();
-
-toonMelding("✅ Les bijgewerkt");
-}
-
 function updateEditTarief(index) {
 
     const type = document.getElementById(
