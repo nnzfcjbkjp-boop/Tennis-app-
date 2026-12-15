@@ -1516,34 +1516,6 @@ function volgendeWeek() {
     updateDashboard();
 }
 
-function updateTariefPreview() {
-
-    const type =
-        document.getElementById(
-            "lesType"
-        ).value;
-
-    let tekst = "";
-
-    if (type === "prive") {
-
-        tekst = euro(priveTarief);
-
-    } else if (type === "groep") {
-
-        tekst = euro(groepTarief);
-
-    } else {
-
-        tekst = "-";
-    }
-
-    document.getElementById(
-        "tariefPreview"
-    ).innerText =
-        tekst;
-}
-
 function updateBlokType() {
 
     const type =
