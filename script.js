@@ -631,36 +631,6 @@ if (eersteLesCategorie) {
     }
 }
 
-    // 2. INSTELLINGEN
-    else if (type === "instellingen") {
-
-        popup.innerHTML = `
-            <div class="popup-title">⚙️ Instellingen</div>
-
-            <label>Privéles tarief (€)</label>
-            <input type="number" id="popupPriveTarief"
-                min="0" step="0.01" value="${priveTarief}">
-
-            <label>Groepsles tarief (€)</label>
-            <input type="number" id="popupGroepTarief"
-                min="0" step="0.01" value="${groepTarief}">
-
-            <label>BTW percentage (%)</label>
-            <input type="number" id="popupBtw"
-                min="0" step="0.1" value="${btwPercentage}">
-
-           <button class="registreren-button actie-toevoegen-button" onclick="slaPopupInstellingenOp()">
-                💾 Instellingen opslaan
-            </button>
-
-            <button class="popup-close" onclick="closePopup()">
-                Sluiten
-            </button>
-        `;
-    }
-
-  
-
 // 3. LESBLOK
 else if (type === "blok") {
 
