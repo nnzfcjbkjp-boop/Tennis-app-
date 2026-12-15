@@ -5029,9 +5029,6 @@ async function laadActiefSeizoenUitSupabase() {
     btwPercentage = Number(data.btw_percentage);
     seizoenWeken = Number(data.seizoen_weken);
 
-    document.getElementById("priveTarief").value = priveTarief;
-    document.getElementById("groepTarief").value = groepTarief;
-    document.getElementById("btwPercentage").value = btwPercentage;
     document.getElementById("seizoenWeken").value = seizoenWeken;
 
 updateTariefPreview();
