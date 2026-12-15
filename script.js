@@ -61,8 +61,6 @@ const dashboardNu = new Date();
 let dashboardJaar = dashboardNu.getFullYear();
 let dashboardMaand = dashboardNu.getMonth();
 
-const seizoenTotaal = 16;
-
 let alleLessenOpen = false;
 
 let openDagen = {
