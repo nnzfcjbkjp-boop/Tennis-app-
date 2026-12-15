@@ -1477,18 +1477,6 @@ function openLesToevoegen() {
 
 }
 
-function openTarieven() {
-
-    document
-        .getElementById(
-            "priveTarief"
-        )
-        .scrollIntoView({
-            behavior: "smooth"
-        });
-
-}
-
 function openLesblok() {
 
     document
