@@ -1464,18 +1464,6 @@ async function registreerPopupBlok() {
     }
 }
 
-function openLesblok() {
-
-    document
-        .getElementById(
-            "blokType"
-        )
-        .scrollIntoView({
-            behavior: "smooth"
-        });
-
-}
-
 function toggleDatum(datum) {
 
     openDatums[datum] =
