@@ -85,10 +85,6 @@ let openSeizoensDagen = {
     zondag: false
 };
 
-let bewerkIndex = null;
-
-let openBewerkLes = null;
-
 let openKalenderBewerkLes = null;
 let openKalenderBewerkActiviteit = null;
 let openKalenderNotitie = null;
