@@ -6067,9 +6067,6 @@ async function laadInstellingenUitSupabase() {
     appNaam = data.app_naam || "Mijn lesadministratie";
     localStorage.setItem("appNaam", appNaam);
 
-    document.getElementById("priveTarief").value = priveTarief;
-    document.getElementById("groepTarief").value = groepTarief;
-    document.getElementById("btwPercentage").value = btwPercentage;
     document.getElementById("seizoenWeken").value = seizoenWeken;
     document.getElementById("appNaamTitel").textContent = appNaam;
 
