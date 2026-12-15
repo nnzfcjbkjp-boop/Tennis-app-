@@ -2625,6 +2625,11 @@ gewijzigdeLes = {
         : blijftGelijk && les.btw_percentage != null
         ? Number(les.btw_percentage)
         : Number(categorie.btw_percentage),
+    telt_mee_seizoen: !isLesCategorie
+        ? false
+        : blijftGelijk
+        ? les.telt_mee_seizoen === true
+        : categorie.telt_mee_seizoen === true,
     vast_moment: isLesCategorie && checkbox.checked
 };
 
@@ -5773,6 +5778,7 @@ async function updateLesInSupabase(les) {
         categorie_id: les.categorie_id ?? null,
         categorie_naam: les.categorie_naam ?? null,
         btw_percentage: les.btw_percentage ?? null
+        telt_mee_seizoen: les.telt_mee_seizoen === true
     };
 
     const { error } = await supabaseClient
