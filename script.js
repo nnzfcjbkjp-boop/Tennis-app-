@@ -128,8 +128,6 @@ window.onload = async function () {
     document.getElementById("lesDatum").value = vandaag();
     document.getElementById("lesTijd").value = huidigeTijd();
 
-    updateBlokType();
-    
 // Controleren of een gepland seizoen geactiveerd moet worden
 const { data: overgangData, error: overgangError } =
     await supabaseClient.rpc("activeer_gepland_seizoen");
