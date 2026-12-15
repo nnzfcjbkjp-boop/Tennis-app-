@@ -2148,7 +2148,7 @@ function tekenKalenderDagoverzicht() {
                 }">
                     <div class="kalender-les-info">
                         <span class="kalender-les-tijd">${les.tijdstip || ""}</span>
-                        <span>${typeNaam}</span>
+                        ${les.tijdstip === "Vakantie" ? "" : `<span>${typeNaam}</span>`}
                     </div>
 
                     <span class="kalender-les-bedrag">
