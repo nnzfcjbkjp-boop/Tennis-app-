@@ -1664,26 +1664,6 @@ async function registreerBlok(categorieId) {
 // Reset vandaag
 // =========================
 
-function resetVandaag() {
-
-    const bevestiging =
-        confirm(
-            "Weet je zeker dat je alle lessen van vandaag wilt verwijderen?"
-        );
-
-    if (!bevestiging) return;
-
-    lessen =
-        lessen.filter(
-            les => les.datum !== vandaag()
-        );
-
-    opslaan();
-
-    updateDashboard();
-}
-
-
 async function resetAlleLessen() {
 
     const bevestiging = confirm(
