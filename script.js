@@ -1514,33 +1514,6 @@ function volgendeWeek() {
     updateDashboard();
 }
 
-function updateBlokType() {
-
-    const type =
-        document.getElementById(
-            "blokType"
-        ).value;
-
-    const tijdBlok =
-        document.getElementById(
-            "tijdBlok"
-        );
-
-   if (
-    type === "vakantie"
-) {
-
-        tijdBlok.style.display =
-            "none";
-
-    } else {
-
-        tijdBlok.style.display =
-            "block";
-    }
-}
-
-
 async function registreerUitval() {
 
     const type =
