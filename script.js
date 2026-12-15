@@ -5510,7 +5510,7 @@ async function slaRoosterSeizoenOp(seizoenId) {
     const { data: seizoenLessen, error: lessenError } =
         await supabaseClient
             .from("Lessen")
-            .select("datum, tijdstip, type, vast_moment, categorie_id")
+            .select("datum, tijdstip, type, vast_moment, categorie_id, telt_mee_seizoen")
             .eq("user_id", user.id)
             .eq("seizoen_id", seizoenId);
 
@@ -5522,15 +5522,7 @@ async function slaRoosterSeizoenOp(seizoenId) {
     // Alleen bestaande vaste lessen toevoegen
     seizoenLessen.forEach(les => {
 
-       const teltMeeSeizoen =
-    ["prive", "groep"].includes(les.type) ||
-    (
-        les.type === "categorie" &&
-        categorieen.some(categorie =>
-            Number(categorie.id) === Number(les.categorie_id) &&
-            categorie.telt_mee_seizoen === true
-        )
-    );
+       const teltMeeSeizoen = les.telt_mee_seizoen === true;
 
 if (
     les.vast_moment !== true ||
