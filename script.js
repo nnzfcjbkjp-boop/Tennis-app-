@@ -4508,17 +4508,6 @@ async function resetAdministratie() {
     window.location.reload();
 }
 
-async function testSupabase() {
-
- const { data, error } =
- await supabaseClient
- .from("Lessen")
- .select("*");
-
- console.log("Data:", data);
- console.log("Error:", error);
-}
-
 async function uploadBestaandeLessen() {
 
     console.log("Aantal lessen:", lessen.length);
