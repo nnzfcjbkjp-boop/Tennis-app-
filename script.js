@@ -6001,6 +6001,10 @@ document.getElementById("categorieToonInLesblok").checked =
 
     document.getElementById("nieuweCategorieFormulier").style.display = "block";
     document.getElementById("nieuweCategorieKnop").style.display = "none";
+    document.getElementById("nieuweCategorieFormulier").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+});
 
 }
 
