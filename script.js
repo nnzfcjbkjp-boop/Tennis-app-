@@ -165,56 +165,6 @@ if (resetKnop) {
 };
 
 // =========================
-// Les toevoegen
-// =========================
-
-
-async function voegLesToe(type) {
-
-    const tarief =
-        type === "prive"
-            ? priveTarief
-            : type === "groep"
-            ? groepTarief
-            : 0;
-
-    const vastMoment =
-        ["prive", "groep"].includes(type) &&
-        document.getElementById("vastMoment").checked;
-
-    const nieuweLes = {
-        datum: document.getElementById("lesDatum").value,
-        tijdstip: document.getElementById("lesTijd").value,
-        type: type,
-        tarief: tarief,
-        vast_moment: vastMoment
-    };
-
-    const opgeslagenLes = await voegLesToeAanSupabase(nieuweLes);
-
-    if (!opgeslagenLes) {
-        return;
-    }
-
-    lessen.push(opgeslagenLes);
-
-    opslaan();
-    updateDashboard();
-
-    if (type === "prive") {
-        toonMelding("Privéles toegevoegd");
-    } else if (type === "groep") {
-        toonMelding("Groepsles toegevoegd");
-    } else if (type === "weersomstandigheden") {
-        toonMelding("Weer geregistreerd");
-    } else if (type === "vakantie") {
-        toonMelding("Vakantie geregistreerd");
-    } else {
-        toonMelding("Leerling afwezig");
-    }
-}
-
-// =========================
 // Les verwijderen
 // =========================
 async function verwijderLes(index) {
