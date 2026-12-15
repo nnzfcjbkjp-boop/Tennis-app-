@@ -1417,28 +1417,6 @@ function toggleDatum(datum) {
 
 }
 
-let lesblokOpen = false;
-
-function toggleLesblok() {
-
-    lesblokOpen =
-        !lesblokOpen;
-
-    document.getElementById(
-        "lesblokInhoud"
-    ).style.display =
-        lesblokOpen
-            ? "block"
-            : "none";
-
-    document.getElementById(
-        "lesblokPijl"
-    ).innerText =
-        lesblokOpen
-            ? "▼"
-            : "▶";
-}
-
 function toggleSeizoensDag(dag) {
 
     openSeizoensDagen[dag] =
