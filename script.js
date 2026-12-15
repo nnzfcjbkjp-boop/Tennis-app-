@@ -1295,43 +1295,6 @@ if (kpiPercentage) {
             : `${resterend} lessen resterend`;
 }
 
-// Instellingen opslaan vanuit popup
-function slaPopupInstellingenOp() {
-
-    const prive = Number(
-        document.getElementById("popupPriveTarief").value
-    );
-
-    const groep = Number(
-        document.getElementById("popupGroepTarief").value
-    );
-
-    const btw = Number(
-        document.getElementById("popupBtw").value
-    );
-
-    if (
-        !Number.isFinite(prive) || prive < 0 ||
-        !Number.isFinite(groep) || groep < 0 ||
-        !Number.isFinite(btw) || btw < 0
-    ) {
-        toonMelding("⚠️ Controleer de ingevulde bedragen");
-        return;
-    }
-
-    // Bestaande instellingen bijwerken
-    document.getElementById("priveTarief").value = prive;
-    document.getElementById("groepTarief").value = groep;
-    document.getElementById("btwPercentage").value = btw;
-
-    slaInstellingenOp();
-
-    closePopup();
-
-    toonMelding("✅ Instellingen opgeslagen");
-}
-
-
 function selecteerPopupBlokCategorie(categorieId) {
 
     const categorie = categorieen.find(
