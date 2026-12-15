@@ -965,15 +965,6 @@ function terugNaarNieuwSeizoen() {
     document.getElementById("nieuwSeizoenOverlay").style.display = "flex";
 }
 
-function sluitBevestigingNieuwSeizoen() {
-    document.getElementById("bevestigNieuwSeizoenOverlay")?.remove();
-
-    document.getElementById("nieuwSeizoenOverlay")?.remove();
-
-    toonMelding("Bevestigingsscherm gesloten. Er is nog niets opgeslagen.");
-}
-
-
 async function slaNieuwSeizoenOp() {
 
     const naam = document.getElementById("nieuwSeizoenNaam").value.trim();
