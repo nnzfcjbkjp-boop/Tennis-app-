@@ -4247,13 +4247,17 @@ if (eersteCategorie) {
         vast_moment: vastMoment
     };
 
-    if (isCategorie) {
-        nieuweLes.categorie_id = geselecteerdeCategorie.id;
-        nieuweLes.categorie_naam = geselecteerdeCategorie.naam;
-        nieuweLes.btw_percentage = Number(
-            geselecteerdeCategorie.btw_percentage
-        );
-    }
+   if (isCategorie) {
+    nieuweLes.categorie_id = geselecteerdeCategorie.id;
+    nieuweLes.categorie_naam = geselecteerdeCategorie.naam;
+    nieuweLes.btw_percentage = Number(
+        geselecteerdeCategorie.btw_percentage
+    );
+    nieuweLes.telt_mee_seizoen =
+        geselecteerdeCategorie.telt_mee_seizoen === true;
+} else {
+    nieuweLes.telt_mee_seizoen = true;
+}
 
     const opgeslagenLes =
         await voegLesToeAanSupabase(nieuweLes);
