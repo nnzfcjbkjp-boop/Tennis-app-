@@ -300,27 +300,6 @@ function toggleAlleLessen() {
     updateDashboard();
 }
 
-function updateEditTarief(index) {
-
-    const type = document.getElementById(
-        `edit-type-${index}`
-    ).value;
-
-    const tariefVeld = document.getElementById(
-        `edit-tarief-${index}`
-    );
-
-    if (type === "prive") {
-        tariefVeld.value = priveTarief;
-
-    } else if (type === "groep") {
-        tariefVeld.value = groepTarief;
-
-    } else {
-        tariefVeld.value = 0;
-    }
-}
-
 function toggleDag(dag) {
 
     openDagen[dag] =
