@@ -300,20 +300,6 @@ function toggleAlleLessen() {
     updateDashboard();
 }
 
-function toggleBewerken(index) {
-
-    if (openBewerkLes === index) {
-
-        openBewerkLes = null;
-
-    } else {
-
-        openBewerkLes = index;
-    }
-
-    updateDashboard();
-}
-
 async function opslaanLes(index) {
 
     const datum = document.getElementById(
