@@ -126,10 +126,6 @@ window.onload = async function () {
 
     toonDatum();
 
-    document.getElementById("priveTarief").value = priveTarief;
-    document.getElementById("groepTarief").value = groepTarief;
-    document.getElementById("btwPercentage").value = btwPercentage;
-
     document.getElementById("lesDatum").value = vandaag();
     document.getElementById("lesTijd").value = huidigeTijd();
 
