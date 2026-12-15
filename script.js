@@ -23,11 +23,10 @@ window.supabase.createClient(
 // =========================
 
 let priveTarief =
-    Number(localStorage.getItem("priveTarief")) || 63;
+    Number(localStorage.getItem("priveTarief") ?? 0);
 
 let groepTarief =
-    Number(localStorage.getItem("groepTarief")) || 67;
-
+    Number(localStorage.getItem("groepTarief") ?? 0);
 let btwPercentage =
     Number(localStorage.getItem("btwPercentage")) || 21;
 let appNaam =
