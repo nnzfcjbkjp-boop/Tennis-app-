@@ -5777,7 +5777,7 @@ async function updateLesInSupabase(les) {
         vast_moment: les.vast_moment,
         categorie_id: les.categorie_id ?? null,
         categorie_naam: les.categorie_naam ?? null,
-        btw_percentage: les.btw_percentage ?? null
+        btw_percentage: les.btw_percentage ?? null,
         telt_mee_seizoen: les.telt_mee_seizoen === true
     };
 
