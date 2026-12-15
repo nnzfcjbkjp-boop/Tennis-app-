@@ -1277,49 +1277,6 @@ function selecteerPopupBlokCategorie(categorieId) {
         isVakantie ? "none" : "block";
 }
 
-
-// Tijdvelden tonen/verbergen bij lesblok
-function updatePopupBlokType() {
-
-    const type = document.getElementById("popupBlokType").value;
-
-    document.getElementById("popupTijdBlok").style.display =
-        type === "vakantie" ? "none" : "block";
-}
-
-function updatePopupBlokInterval(waarde) {
-    const weergave = document.getElementById(
-        "popupBlokIntervalWaarde"
-    );
-
-    if (weergave) {
-        weergave.textContent = `${waarde} min`;
-    }
-}
-
-function selecteerPopupBlokType(type) {
-
-    const typeVeld = document.getElementById("popupBlokType");
-
-    if (!typeVeld) return;
-
-    typeVeld.value = type;
-
-    document.querySelectorAll(".blok-type-knop").forEach(knop => {
-        knop.classList.remove("actief");
-    });
-
-    const geselecteerdeKnop = document.querySelector(
-        `.blok-type-knop[onclick="selecteerPopupBlokType('${type}')"]`
-    );
-
-    if (geselecteerdeKnop) {
-        geselecteerdeKnop.classList.add("actief");
-    }
-
-    updatePopupBlokType();
-}
-
 // Lesblok registreren vanuit popup
 async function registreerPopupBlok() {
 
