@@ -1270,20 +1270,6 @@ function toggleSeizoensDag(dag) {
     updateDashboard();
 }
 
-function vorigeWeek() {
-
-    weekOffset--;
-
-    updateDashboard();
-}
-
-function volgendeWeek() {
-
-    weekOffset++;
-
-    updateDashboard();
-}
-
 async function registreerBlok(categorieId) {
 
     const categorie = categorieen.find(
