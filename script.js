@@ -3363,16 +3363,16 @@ const groepAantal =
             categorie.naam.trim().toLowerCase() === "groepsles";
     }).length;
 
-    let omzetIncl = 0;
-
-    lessenVandaag.forEach(les => {
-
-        omzetIncl += Number(
-            les.tarief || 0
-        );
-
-    });
-
+    const omzetIncl = lessenVandaag.reduce(
+    (totaal, les) =>
+        totaal + (
+            isBetaaldeLes(les)
+                ? Number(les.tarief) || 0
+                : 0
+        ),
+    0
+);
+    
 let vandaagHtml = "";
 
 [...lessenVandaag]
@@ -3424,17 +3424,14 @@ if (lessenLijst) {
     lessenLijst.innerHTML = vandaagHtml;
 }
     
-    // Totaal alle lessen
+   // Totale omzet van alle betaalde lessen
 
-    let totaalOmzet = 0;
-
-    lessen.forEach(les => {
-
-        totaalOmzet += Number(
-            les.tarief || 0
-        );
-
-    });
+const totaalOmzet = lessen
+    .filter(les => isBetaaldeLes(les))
+    .reduce(
+        (totaal, les) => totaal + (Number(les.tarief) || 0),
+        0
+    );
 
   // Totale btw berekenen op basis van het percentage per les
 
@@ -3477,6 +3474,8 @@ const maandOmzetIncl = lessenDezeMaand.reduce(
 let maandBtw = 0;
 
 lessenDezeMaand.forEach(les => {
+
+    if (!isBetaaldeLes(les)) return;
 
     const tarief = Number(les.tarief) || 0;
 
