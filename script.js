@@ -5748,6 +5748,8 @@ const toonInLesblok =
     document.getElementById("categorieToonInLesblok").checked = true;
 
     teBewerkenCategorieId = null;
+
+    verbergNieuwCategorieFormulier();
 }
 
 function toonCategorieenBeheer() {
