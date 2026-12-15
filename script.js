@@ -294,26 +294,6 @@ function toonMelding(tekst) {
     }, 1800);
 }
 
-async function verwijderHistorischeLes(index) {
-
-    const bevestiging = confirm(
-        "Deze les verwijderen?"
-    );
-
-    if (!bevestiging) return;
-
-    const les = lessen[index];
-
-if (les?.id) {
-    await verwijderLesUitSupabase(les.id);
-}
-    lessen.splice(index, 1);
-
-    opslaan();
-
-    updateDashboard();
-}
-
 function toggleAlleLessen() {
 
     alleLessenOpen =
