@@ -85,8 +85,6 @@ let openSeizoensDagen = {
     zondag: false
 };
 
-let weekOffset = 0;
-
 let bewerkIndex = null;
 
 let openBewerkLes = null;
