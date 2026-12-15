@@ -1517,63 +1517,6 @@ function volgendeWeek() {
     updateDashboard();
 }
 
-
-async function registreerLes() {
-
-    const type =
-        document.getElementById("lesType").value;
-
-    document.getElementById("lesDatum").value =
-        geselecteerdeKalenderDatum;
-
-    if (bewerkIndex !== null) {
-
-        const les = lessen[bewerkIndex];
-
-        if (!les || !les.id) {
-            toonMelding("Les niet gevonden.");
-            return;
-        }
-
-        const gewijzigdeLes = {
-    ...les,
-    datum: document.getElementById("lesDatum").value,
-    tijdstip: document.getElementById("lesTijd").value,
-    type: type,
-    tarief:
-        type === "prive"
-            ? priveTarief
-            : type === "groep"
-            ? groepTarief
-            : 0,
-    vast_moment:
-        ["prive", "groep"].includes(type) &&
-        document.getElementById("vastMoment").checked
-};
-
-        const opgeslagen =
-            await updateLesInSupabase(gewijzigdeLes);
-
-        if (!opgeslagen) {
-            toonMelding("Les wijzigen mislukt.");
-            return;
-        }
-
-        lessen[bewerkIndex] = gewijzigdeLes;
-
-        bewerkIndex = null;
-
-        opslaan();
-        updateDashboard();
-
-        toonMelding("Les gewijzigd");
-
-        return;
-    }
-
-    await voegLesToe(type);
-}
-
 function updateTariefPreview() {
 
     const type =
