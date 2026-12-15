@@ -1945,6 +1945,7 @@ async function registreerBlok(categorieId) {
                     categorie_naam: categorie.naam,
                     tarief: isLes ? Number(categorie.tarief) : 0,
                     vast_moment: isLes,
+                    telt_mee_seizoen: isLes && categorie.telt_mee_seizoen === true,
                     user_id: user.id,
                     seizoen_id: gekozenSeizoen.id,
                     btw_percentage: isLes
@@ -2027,10 +2028,9 @@ async function registreerBlok(categorieId) {
         const roosterSeizoenen = new Set(
             opgeslagen
                 .filter(les =>
-                    les.vast_moment === true &&
-                    ["prive", "groep", "categorie"].includes(les.type) &&
-                    categorie.telt_mee_seizoen === true
-                )
+    les.vast_moment === true &&
+    les.telt_mee_seizoen === true
+)
                 .map(les => Number(les.seizoen_id))
         );
 
@@ -3800,16 +3800,7 @@ const opgeslagenRooster = Array.isArray(geselecteerdVoortgangSeizoen?.rooster)
 const seizoenLessen = geselecteerdVoortgangSeizoen
     ? lessen.filter(les =>
         Number(les.seizoen_id) === Number(geselecteerdVoortgangSeizoen.id) &&
-        (
-            ["prive", "groep"].includes(les.type) ||
-            (
-                les.type === "categorie" &&
-                categorieen.some(categorie =>
-                    Number(categorie.id) === Number(les.categorie_id) &&
-                    categorie.telt_mee_seizoen === true
-                )
-            )
-        )
+        les.telt_mee_seizoen === true
     )
     : [];
     
@@ -5719,15 +5710,7 @@ async function voegLesToeAanSupabase(les) {
     }
 
     // Rooster bijwerken van het seizoen waaraan de les gekoppeld is
-const teltMeeSeizoen =
-    ["prive", "groep"].includes(les.type) ||
-    (
-        les.type === "categorie" &&
-        categorieen.some(categorie =>
-            Number(categorie.id) === Number(les.categorie_id) &&
-            categorie.telt_mee_seizoen === true
-        )
-    );
+const teltMeeSeizoen = les.telt_mee_seizoen === true;
 
 if (les.vast_moment === true && teltMeeSeizoen) {
 
