@@ -1464,18 +1464,6 @@ async function registreerPopupBlok() {
     }
 }
 
-function openLesToevoegen() {
-
-    document
-        .getElementById(
-            "beheerContainer"
-        )
-        .scrollIntoView({
-            behavior: "smooth"
-        });
-
-}
-
 function openLesblok() {
 
     document
