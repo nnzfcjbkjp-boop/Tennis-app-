@@ -5809,3 +5809,118 @@ textarea {
         grid-column: 3;
     }
 }
+
+
+/* ONBOARDING CHECKLIST */
+
+.onboarding-checklist {
+    background: #1b294d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 22px 24px;
+    margin-top: 20px;
+    color: #ffffff;
+}
+
+.onboarding-checklist-kop h2 {
+    font-size: 19px;
+    margin: 0 0 7px;
+    color: #ffffff;
+}
+
+.onboarding-checklist-kop p {
+    font-size: 13px;
+    color: #b8c5df;
+    margin: 0;
+}
+
+.onboarding-checklist-voortgang {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.onboarding-checklist-balk {
+    flex: 1;
+    height: 7px;
+    background: #344467;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#onboardingVoortgangBalk {
+    height: 100%;
+    width: 0;
+    background: #a8f044;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#onboardingVoortgangTekst {
+    font-size: 12px;
+    color: #b8c5df;
+    white-space: nowrap;
+}
+
+.onboarding-taak {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.onboarding-taak strong {
+    display: block;
+    font-size: 14px;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.onboarding-taak p {
+    font-size: 13px;
+    color: #b8c5df;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.onboarding-taak.afgerond strong {
+    color: #a8f044;
+}
+
+.onboarding-taak button {
+    flex-shrink: 0;
+    border: 1px solid #a8f044;
+    background: transparent;
+    color: #a8f044;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.onboarding-taak button:hover {
+    background: #a8f044;
+    color: #172342;
+}
+
+@media (max-width: 600px) {
+    .onboarding-checklist {
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .onboarding-taak {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .onboarding-taak button {
+        width: 100%;
+    }
+}
