@@ -91,6 +91,65 @@ let openKalenderNotitie = null;
 let blokRegistratieBezig = false;
 
 // =========================
+// Gebruikersonboarding
+// =========================
+
+let gebruikersOnboarding = null;
+
+async function laadGebruikersOnboarding() {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("Gebruiker ophalen voor onboarding mislukt:", userError);
+        return false;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("GebruikersInstellingen")
+        .select("*")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Onboardingstatus ophalen mislukt:", error);
+        return false;
+    }
+
+    if (!data) {
+
+        const { data: nieuweInstelling, error: insertError } =
+            await supabaseClient
+                .from("GebruikersInstellingen")
+                .insert({
+                    user_id: user.id,
+                    intro_gezien: false,
+                    intro_overgeslagen: false,
+                    aangemaakt_op: new Date().toISOString(),
+                    bijgewerkt_op: new Date().toISOString()
+                })
+                .select()
+                .single();
+
+        if (insertError) {
+            console.error("Onboardingstatus aanmaken mislukt:", insertError);
+            return false;
+        }
+
+        gebruikersOnboarding = nieuweInstelling;
+
+    } else {
+
+        gebruikersOnboarding = data;
+    }
+
+    console.log("Gebruikersonboarding geladen:", gebruikersOnboarding);
+
+    return true;
+}
+
+// =========================
 // Opstarten
 // =========================
 
@@ -136,23 +195,14 @@ await laadCategorieenUitSupabase();
 await laadActiefSeizoenUitSupabase();
 await laadEerdereSeizoenen();
 
-// Controleren of er een actief seizoen bestaat
+// Onboarding wordt afzonderlijk gecontroleerd
 const onboarding = document.getElementById("seizoenOnboarding");
 
 if (onboarding) {
-    onboarding.style.display = actiefSeizoen ? "none" : "block";
+    onboarding.style.display = "none";
 }
 
-updateDashboard();
-
-// Resetknop koppelen
-const resetKnop = document.getElementById("beheerResetKnop");
-
-if (resetKnop) {
-    resetKnop.addEventListener("click", resetAdministratie);
-}
-};
-
+await laadGebruikersOnboarding();
 // =========================
 // Les verwijderen
 // =========================
