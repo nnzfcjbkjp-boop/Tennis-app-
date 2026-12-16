@@ -2684,6 +2684,37 @@ function isBetaaldeLes(les) {
     return false;
 }
 
+async function bevestigCategorieenInstellingen() {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        toonMelding("Je moet ingelogd zijn.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("GebruikersInstellingen")
+        .update({
+            categorieen_bevestigd: true,
+            bijgewerkt_op: new Date().toISOString()
+        })
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.error("Categoriebevestiging opslaan mislukt:", error);
+        toonMelding("Opslaan mislukt.");
+        return;
+    }
+
+    gebruikersOnboarding.categorieen_bevestigd = true;
+
+    updateDashboard();
+
+    toonMelding("Lestypes en tarieven bevestigd.");
+}
+
 function updateDashboard() {
 
     // Vandaag
