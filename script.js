@@ -149,6 +149,48 @@ async function laadGebruikersOnboarding() {
     return true;
 }
 
+
+async function rondIntroductieAf(overgeslagen) {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        toonMelding("Je moet ingelogd zijn.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("GebruikersInstellingen")
+        .update({
+            intro_gezien: true,
+            intro_overgeslagen: overgeslagen,
+            bijgewerkt_op: new Date().toISOString()
+        })
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.error("Introductie opslaan mislukt:", error);
+        toonMelding("Introductie kon niet worden opgeslagen.");
+        return;
+    }
+
+    gebruikersOnboarding.intro_gezien = true;
+    gebruikersOnboarding.intro_overgeslagen = overgeslagen;
+
+    const popup = document.getElementById("seizoenOnboarding");
+
+    if (popup) {
+        popup.style.display = "none";
+    }
+
+    toonMelding(
+        overgeslagen
+            ? "Introductie overgeslagen."
+            : "Welkom! Je kunt aan de slag."
+    );
+}
+
 // =========================
 // Opstarten
 // =========================
@@ -195,14 +237,19 @@ await laadCategorieenUitSupabase();
 await laadActiefSeizoenUitSupabase();
 await laadEerdereSeizoenen();
 
-// Onboarding wordt afzonderlijk gecontroleerd
-const onboarding = document.getElementById("seizoenOnboarding");
-
-if (onboarding) {
-    onboarding.style.display = "none";
-}
-
+// Onboardingstatus ophalen
 await laadGebruikersOnboarding();
+
+// Welkomstintroductie alleen tonen bij eerste gebruik
+const introPopup = document.getElementById("seizoenOnboarding");
+
+if (introPopup) {
+    introPopup.style.display =
+        gebruikersOnboarding &&
+        gebruikersOnboarding.intro_gezien === false
+            ? "flex"
+            : "none";
+}
 
 updateDashboard();
 
