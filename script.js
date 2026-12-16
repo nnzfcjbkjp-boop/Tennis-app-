@@ -2715,6 +2715,69 @@ async function bevestigCategorieenInstellingen() {
     toonMelding("Lestypes en tarieven bevestigd.");
 }
 
+function renderOnboardingChecklist() {
+
+    const kaart = document.getElementById("onboardingChecklist");
+    const taken = document.getElementById("onboardingChecklistTaken");
+    const voortgangBalk = document.getElementById("onboardingVoortgangBalk");
+    const voortgangTekst = document.getElementById("onboardingVoortgangTekst");
+
+    if (!kaart || !taken || !voortgangBalk || !voortgangTekst) return;
+
+    const categorieenBevestigd =
+        gebruikersOnboarding?.categorieen_bevestigd === true;
+
+    const seizoenAangemaakt = !!actiefSeizoen;
+
+    const afgerond =
+        Number(categorieenBevestigd) +
+        Number(seizoenAangemaakt);
+
+    const totaal = 2;
+
+    if (afgerond === totaal) {
+        kaart.style.display = "none";
+        return;
+    }
+
+    kaart.style.display = "";
+
+    voortgangBalk.style.width =
+        `${(afgerond / totaal) * 100}%`;
+
+    voortgangTekst.textContent =
+        `${afgerond} van ${totaal} afgerond`;
+
+    taken.innerHTML = `
+        <div class="onboarding-taak ${categorieenBevestigd ? "afgerond" : ""}">
+            <div>
+                <strong>${categorieenBevestigd ? "✓" : "1."} Lestypes en tarieven</strong>
+                <p>Controleer of je categorieën en tarieven goed staan.</p>
+            </div>
+            ${categorieenBevestigd ? "" : `
+                <button onclick="openInstellingenOnderdeel('categorieen')">
+                    Instellen
+                </button>
+                <button onclick="bevestigCategorieenInstellingen()">
+                    Bevestigen
+                </button>
+            `}
+        </div>
+
+        <div class="onboarding-taak ${seizoenAangemaakt ? "afgerond" : ""}">
+            <div>
+                <strong>${seizoenAangemaakt ? "✓" : "2."} Seizoen aanmaken</strong>
+                <p>${seizoenAangemaakt ? "Je actieve seizoen is aangemaakt." : "Maak een seizoen aan en stel je lesweken in."}</p>
+            </div>
+            ${seizoenAangemaakt ? "" : `
+                <button onclick="startNieuwSeizoen()">
+                    Seizoen aanmaken
+                </button>
+            `}
+        </div>
+    `;
+}
+
 function updateDashboard() {
 
     // Vandaag
@@ -3442,7 +3505,9 @@ if (monitor) {
 updateSeizoensTotaal(geselecteerdVoortgangSeizoen);
 
 tekenKalender();
-    
+
+renderOnboardingChecklist();
+
 }
 
 // =========================
