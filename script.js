@@ -2715,6 +2715,42 @@ async function bevestigCategorieenInstellingen() {
     toonMelding("Lestypes en tarieven bevestigd.");
 }
 
+async function bevestigSeizoenRooster() {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        toonMelding("Je moet ingelogd zijn.");
+        return;
+    }
+
+    if (!actiefSeizoen) {
+        toonMelding("Maak eerst een seizoen aan.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("GebruikersInstellingen")
+        .update({
+            seizoen_rooster_bevestigd: true,
+            bijgewerkt_op: new Date().toISOString()
+        })
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.error("Seizoenbevestiging mislukt:", error);
+        toonMelding("Opslaan mislukt.");
+        return;
+    }
+
+    gebruikersOnboarding.seizoen_rooster_bevestigd = true;
+
+    updateDashboard();
+
+    toonMelding("Seizoen en rooster bevestigd.");
+}
+
 function renderOnboardingChecklist() {
 
     const kaart = document.getElementById("onboardingChecklist");
@@ -2727,11 +2763,14 @@ function renderOnboardingChecklist() {
     const categorieenBevestigd =
         gebruikersOnboarding?.categorieen_bevestigd === true;
 
-    const seizoenAangemaakt = !!actiefSeizoen;
+    const seizoenRoosterBevestigd =
+        gebruikersOnboarding?.seizoen_rooster_bevestigd === true;
+
+    const heeftActiefSeizoen = !!actiefSeizoen;
 
     const afgerond =
         Number(categorieenBevestigd) +
-        Number(seizoenAangemaakt);
+        Number(seizoenRoosterBevestigd);
 
     const totaal = 2;
 
@@ -2764,12 +2803,24 @@ function renderOnboardingChecklist() {
             `}
         </div>
 
-        <div class="onboarding-taak ${seizoenAangemaakt ? "afgerond" : ""}">
+        <div class="onboarding-taak ${seizoenRoosterBevestigd ? "afgerond" : ""}">
             <div>
-                <strong>${seizoenAangemaakt ? "✓" : "2."} Seizoen aanmaken</strong>
-                <p>${seizoenAangemaakt ? "Je actieve seizoen is aangemaakt." : "Maak een seizoen aan en stel je lesweken in."}</p>
+                <strong>${seizoenRoosterBevestigd ? "✓" : "2."} Seizoen en rooster</strong>
+                <p>
+                    ${seizoenRoosterBevestigd
+                        ? "Je seizoen en rooster zijn gecontroleerd."
+                        : heeftActiefSeizoen
+                            ? "Controleer je huidige seizoen en het bijbehorende rooster."
+                            : "Maak eerst een seizoen aan en stel je lesweken in."
+                    }
+                </p>
             </div>
-            ${seizoenAangemaakt ? "" : `
+
+            ${seizoenRoosterBevestigd ? "" : heeftActiefSeizoen ? `
+                <button onclick="bevestigSeizoenRooster()">
+                    Seizoen en rooster bevestigen
+                </button>
+            ` : `
                 <button onclick="startNieuwSeizoen()">
                     Seizoen aanmaken
                 </button>
