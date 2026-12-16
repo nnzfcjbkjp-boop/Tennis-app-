@@ -203,6 +203,17 @@ if (onboarding) {
 }
 
 await laadGebruikersOnboarding();
+
+updateDashboard();
+
+// Resetknop koppelen
+const resetKnop = document.getElementById("beheerResetKnop");
+
+if (resetKnop) {
+    resetKnop.addEventListener("click", resetAdministratie);
+}
+};
+
 // =========================
 // Les verwijderen
 // =========================
