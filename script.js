@@ -1735,8 +1735,9 @@ let weekDatumPopupMaand = new Date(
 
 function toggleWeekDatumPopup() {
     const popup = document.getElementById("weekDatumPopup");
+    const periodeKnop = document.getElementById("kalenderWeekPeriode");
 
-    if (!popup) return;
+    if (!popup || !periodeKnop) return;
 
     const openen = popup.style.display === "none";
 
@@ -1752,6 +1753,26 @@ function toggleWeekDatumPopup() {
         );
 
         tekenWeekDatumPopup();
+
+        const knopRect = periodeKnop.getBoundingClientRect();
+        const popupRect = popup.getBoundingClientRect();
+
+        const marge = 12;
+
+        let links = knopRect.left + (knopRect.width / 2) - (popupRect.width / 2);
+        let boven = knopRect.bottom + 8;
+
+        links = Math.max(
+            marge,
+            Math.min(links, window.innerWidth - popupRect.width - marge)
+        );
+
+        if (boven + popupRect.height > window.innerHeight - marge) {
+            boven = knopRect.top - popupRect.height - 8;
+        }
+
+        popup.style.left = `${links}px`;
+        popup.style.top = `${boven}px`;
     }
 }
 
