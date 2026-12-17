@@ -279,55 +279,41 @@
 </div>
 
 <div id="kalenderWeekNavigatie" class="kalender-week-navigatie">
+
     <button type="button" onclick="veranderKalenderWeek(-1)">‹</button>
 
-   <button
-    type="button"
-    id="kalenderWeekPeriode"
-    class="kalender-week-periode"
-    onclick="openWeekDatumKeuze()">
-</button>
-
-<input
-    type="date"
-    id="weekDatumKeuze"
-    class="week-datum-keuze"
-    onchange="selecteerWeekViaDatum(this.value)">
+    <button
+        type="button"
+        id="kalenderWeekPeriode"
+        class="kalender-week-periode"
+        onclick="toggleWeekDatumPopup()">
+    </button>
 
     <button type="button" onclick="veranderKalenderWeek(1)">›</button>
-</div> 
-            
-            <div id="kalenderWeekoverzicht" class="kalender-weekoverzicht"></div>
-            
-            <div class="kalender-navigatie">
-                <button type="button" onclick="veranderKalenderMaand(-1)">‹</button>
 
-                <div class="kalender-keuze">
-                    <select id="kalenderMaandKeuze"
-                            onchange="kiesKalenderMaand()"></select>
-                    <select id="kalenderJaarKeuze"
-                            onchange="kiesKalenderMaand()"></select>
-                </div>
+    <div id="weekDatumPopup" class="week-datum-popup" style="display: none;">
 
-                <button type="button" onclick="veranderKalenderMaand(1)">›</button>
-            </div>
-
-            <div class="kalender-weekdagen">
-                <span>Ma</span><span>Di</span><span>Wo</span>
-                <span>Do</span><span>Vr</span><span>Za</span><span>Zo</span>
-            </div>
-
-            <div id="kalenderGrid" class="kalender-grid"></div>
-
-            <div class="kalender-legenda">
-                <span><i class="kalender-dot kalender-dot-les"></i>Lessen</span>
-                <span><i class="kalender-dot kalender-dot-afwezig"></i>Afwezigheid / uitval</span>
-                <span><i class="kalender-dot kalender-dot-activiteit"></i>Activiteiten</span>
-            </div>
-
-            <div id="kalenderDagoverzicht" class="kalender-dagoverzicht"></div>
+        <div class="week-datum-popup-header">
+            <button type="button" onclick="veranderWeekDatumMaand(-1)">‹</button>
+            <span id="weekDatumMaandLabel"></span>
+            <button type="button" onclick="veranderWeekDatumMaand(1)">›</button>
         </div>
+
+        <div class="week-datum-weekdagen">
+            <span>Ma</span>
+            <span>Di</span>
+            <span>Wo</span>
+            <span>Do</span>
+            <span>Vr</span>
+            <span>Za</span>
+            <span>Zo</span>
+        </div>
+
+        <div id="weekDatumGrid" class="week-datum-grid"></div>
+
     </div>
+
+</div>
 
     <!-- ALLE LESSEN -->
     <div class="card alle-lessen-card">
