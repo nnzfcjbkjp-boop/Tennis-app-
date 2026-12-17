@@ -5942,3 +5942,25 @@ textarea {
 .seizoen-onboarding-skip:hover {
     color: #ffffff;
 }
+
+.onboarding-ontdek-kop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.onboarding-ontdek-sluiten {
+    border: none;
+    background: transparent;
+    color: #888;
+    font-size: 22px;
+    line-height: 1;
+    padding: 2px 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.onboarding-ontdek-sluiten:hover {
+    color: #222;
+}
