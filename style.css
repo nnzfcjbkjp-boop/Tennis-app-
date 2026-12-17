@@ -1560,12 +1560,12 @@ hr {
 
 /* Weeknavigatie */
 .kalender-week-navigatie {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 18px;
-    position: relative;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
 .kalender-week-navigatie button {
@@ -1586,11 +1586,12 @@ hr {
 }
 
 .kalender-week-periode {
-    background: transparent;
-    color: var(--text-primary);
-    border: none;
-    padding: 8px 12px;
-    font-size: 14px;
+    background: #26365F;
+    color: var(--lime);
+    border: 1px solid rgba(168, 240, 68, .10);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 13px;
     font-weight: 600;
     text-align: center;
     white-space: nowrap;
