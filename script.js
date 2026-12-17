@@ -54,6 +54,7 @@ let kalenderJaar = kalenderNu.getFullYear();
 let kalenderMaand = kalenderNu.getMonth();
 let geselecteerdeKalenderDatum = datumNaarString(kalenderNu);
 let kalenderOpen = true;
+let kalenderWeergave = "week";
 
 // Dashboard maandselectie
 const dashboardNu = new Date();
@@ -1753,6 +1754,82 @@ function toggleKalender() {
         kalenderOpen ? "▲" : "▼";
 }
 
+
+function tekenKalenderWeekoverzicht() {
+    const overzicht = document.getElementById("kalenderWeekoverzicht");
+    if (!overzicht) return;
+
+    const geselecteerdeDatum = stringNaarDatum(geselecteerdeKalenderDatum);
+
+    // Bepaal maandag van de geselecteerde week
+    const maandag = new Date(geselecteerdeDatum);
+    maandag.setDate(maandag.getDate() - ((maandag.getDay() + 6) % 7));
+
+    const vandaagString = datumNaarString(new Date());
+
+    overzicht.innerHTML = Array.from({ length: 7 }, (_, index) => {
+        const datum = new Date(maandag);
+        datum.setDate(maandag.getDate() + index);
+
+        const datumString = datumNaarString(datum);
+        const dagLessen = lessen.filter(les => les.datum === datumString);
+
+        const heeftLessen = dagLessen.some(les =>
+            ["prive", "groep"].includes(les.type) ||
+            (
+                les.type === "categorie" &&
+                categorieen.some(categorie =>
+                    Number(categorie.id) === Number(les.categorie_id) &&
+                    categorie.categorie_type === "les"
+                )
+            )
+        );
+
+        const heeftAfwezigheid = dagLessen.some(les =>
+            [
+                "weersomstandigheden", "vakantie", "afwezig",
+                "trainer_afwezig", "uitgevallen", "uitval"
+            ].includes(les.type) ||
+            (
+                les.type === "categorie" &&
+                categorieen.some(categorie =>
+                    Number(categorie.id) === Number(les.categorie_id) &&
+                    categorie.categorie_type === "uitval"
+                )
+            )
+        );
+
+        const heeftActiviteiten = activiteiten.some(
+            activiteit => activiteit.datum === datumString
+        );
+
+        const classes = [
+            "kalender-weekdag",
+            datumString === geselecteerdeKalenderDatum ? "geselecteerd" : "",
+            datumString === vandaagString ? "vandaag" : ""
+        ].filter(Boolean).join(" ");
+
+        const dagNaam = datum.toLocaleDateString("nl-NL", {
+            weekday: "short"
+        });
+
+        return `
+            <button type="button"
+                class="${classes}"
+                onclick="selecteerKalenderDatum('${datumString}')">
+                <span class="weekdag-naam">${dagNaam}</span>
+                <span class="weekdag-nummer">${datum.getDate()}</span>
+                <span class="kalender-indicatoren">
+                    ${heeftLessen ? '<i class="kalender-dot kalender-dot-les"></i>' : ""}
+                    ${heeftAfwezigheid ? '<i class="kalender-dot kalender-dot-afwezig"></i>' : ""}
+                    ${heeftActiviteiten ? '<i class="kalender-dot kalender-dot-activiteit"></i>' : ""}
+                </span>
+            </button>
+        `;
+    }).join("");
+}
+
+
 function tekenKalender() {
     const grid = document.getElementById("kalenderGrid");
     const maandKeuze = document.getElementById("kalenderMaandKeuze");
@@ -1862,7 +1939,8 @@ const heeftActiviteiten = activiteiten.some(
     }
 
     grid.innerHTML = html;
-
+    
+    tekenKalenderWeekoverzicht();
     tekenKalenderDagoverzicht();
 }
 
