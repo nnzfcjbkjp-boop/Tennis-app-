@@ -2798,6 +2798,7 @@ async function bevestigSeizoenRooster() {
     toonMelding("Seizoen en rooster bevestigd.");
 }
 
+
 function renderOnboardingChecklist() {
 
     const kaart = document.getElementById("onboardingChecklist");
@@ -2820,13 +2821,60 @@ function renderOnboardingChecklist() {
         Number(seizoenRoosterBevestigd);
 
     const totaal = 2;
+    const allesAfgerond = afgerond === totaal;
 
-    if (afgerond === totaal) {
-        kaart.style.display = "none";
+    kaart.style.display = "";
+
+    // Kop en voortgang aanpassen
+    const kop = kaart.querySelector(".onboarding-checklist-kop");
+    const voortgang = kaart.querySelector(".onboarding-checklist-voortgang");
+
+    if (allesAfgerond) {
+
+        kop.innerHTML = `
+            <div>
+                <h2>Ontdek je administratie</h2>
+                <p>Bekijk wat je allemaal uit je administratie kunt halen.</p>
+            </div>
+        `;
+
+        voortgang.style.display = "none";
+
+        // Alleen de informatieve onderdelen tonen
+        taken.innerHTML = `
+            <div class="onboarding-taak onboarding-info">
+                <div>
+                    <strong>Financieel overzicht</strong>
+                    <p>Bekijk je omzet, btw en financiële resultaten.</p>
+                </div>
+                <button onclick="openOnboardingUitleg('financien')">
+                    Bekijk
+                </button>
+            </div>
+
+            <div class="onboarding-taak onboarding-info">
+                <div>
+                    <strong>Kalender en planning</strong>
+                    <p>Ontdek hoe je je geregistreerde lessen en planning kunt bekijken.</p>
+                </div>
+                <button onclick="openOnboardingUitleg('kalender')">
+                    Bekijk
+                </button>
+            </div>
+        `;
+
         return;
     }
 
-    kaart.style.display = "";
+    // Onboarding nog niet afgerond
+    kop.innerHTML = `
+        <div>
+            <h2>Je administratie instellen</h2>
+            <p>Doorloop deze stappen om aan de slag te gaan.</p>
+        </div>
+    `;
+
+    voortgang.style.display = "";
 
     voortgangBalk.style.width =
         `${(afgerond / totaal) * 100}%`;
@@ -2875,24 +2923,24 @@ function renderOnboardingChecklist() {
         </div>
 
         <div class="onboarding-taak onboarding-info">
-    <div>
-        <strong>3. Financieel overzicht</strong>
-        <p>Bekijk je omzet, btw en financiële resultaten.</p>
-    </div>
-    <button onclick="openOnboardingUitleg('financien')">
-        Bekijk
-    </button>
-</div>
+            <div>
+                <strong>3. Financieel overzicht</strong>
+                <p>Bekijk je omzet, btw en financiële resultaten.</p>
+            </div>
+            <button onclick="openOnboardingUitleg('financien')">
+                Bekijk
+            </button>
+        </div>
 
         <div class="onboarding-taak onboarding-info">
-    <div>
-        <strong>4. Kalender en planning</strong>
-        <p>Ontdek hoe je je geregistreerde lessen en planning kunt bekijken.</p>
-    </div>
-    <button onclick="openOnboardingUitleg('kalender')">
-        Bekijk
-    </button>
-</div>
+            <div>
+                <strong>4. Kalender en planning</strong>
+                <p>Ontdek hoe je je geregistreerde lessen en planning kunt bekijken.</p>
+            </div>
+            <button onclick="openOnboardingUitleg('kalender')">
+                Bekijk
+            </button>
+        </div>
     `;
 }
 
