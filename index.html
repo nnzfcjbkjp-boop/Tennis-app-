@@ -262,7 +262,22 @@
         </div>
 
         <div id="kalenderInhoud">
-            
+
+<div class="kalender-weergave-keuze">
+    <button type="button"
+            id="weekWeergaveKnop"
+            class="actief"
+            onclick="wisselKalenderWeergave('week')">
+        Week
+    </button>
+
+    <button type="button"
+            id="maandWeergaveKnop"
+            onclick="wisselKalenderWeergave('maand')">
+        Maand
+    </button>
+</div>
+          
             <div id="kalenderWeekoverzicht" class="kalender-weekoverzicht"></div>
             
             <div class="kalender-navigatie">
