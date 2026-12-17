@@ -2875,18 +2875,24 @@ function renderOnboardingChecklist() {
         </div>
 
         <div class="onboarding-taak onboarding-info">
-            <div>
-                <strong>3. Financieel overzicht</strong>
-                <p>Bekijk je omzet, btw en financiële resultaten in het financiële overzicht.</p>
-            </div>
-        </div>
+    <div>
+        <strong>3. Financieel overzicht</strong>
+        <p>Bekijk je omzet, btw en financiële resultaten.</p>
+    </div>
+    <button onclick="openOnboardingUitleg('financien')">
+        Bekijk
+    </button>
+</div>
 
         <div class="onboarding-taak onboarding-info">
-            <div>
-                <strong>4. Kalender en planning</strong>
-                <p>Bekijk je geregistreerde lessen en houd je planning overzichtelijk bij.</p>
-            </div>
-        </div>
+    <div>
+        <strong>4. Kalender en planning</strong>
+        <p>Ontdek hoe je je geregistreerde lessen en planning kunt bekijken.</p>
+    </div>
+    <button onclick="openOnboardingUitleg('kalender')">
+        Bekijk
+    </button>
+</div>
     `;
 }
 
@@ -4368,6 +4374,94 @@ function bewerkAppNaam() {
         overlay.remove();
     }
 
+function openOnboardingUitleg(onderdeel) {
+
+    // Voorkom meerdere popups tegelijk
+    if (document.getElementById("onboardingUitlegOverlay")) return;
+
+    const uitleg = {
+        financien: {
+            scherm: "financien",
+            titel: "Financieel overzicht",
+            tekst: `
+                <p>Op deze pagina krijg je inzicht in de financiële resultaten van je tennislessen.</p>
+                <p>Je kunt hier onder andere je inkomsten, btw en financiële totalen bekijken.</p>
+            `
+        },
+        kalender: {
+            scherm: "dashboard",
+            titel: "Kalender en planning",
+            tekst: `
+                <p>In de kalender zie je je geregistreerde lessen overzichtelijk terug.</p>
+                <p>Je kunt door verschillende maanden navigeren en per dag bekijken welke lessen, afwezigheden en activiteiten geregistreerd zijn.</p>
+            `
+        }
+    };
+
+    const info = uitleg[onderdeel];
+
+    if (!info) return;
+
+    // Navigeer naar de juiste pagina
+    navigeerNaar(info.scherm);
+
+    // Bij de kalender naar het kalenderonderdeel scrollen
+    if (onderdeel === "kalender") {
+        const kalender = document.getElementById("kalenderInhoud");
+
+        if (kalender) {
+            kalender.closest(".card")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    }
+
+    const overlay = document.createElement("div");
+    overlay.id = "onboardingUitlegOverlay";
+    overlay.className = "app-naam-overlay";
+
+    overlay.innerHTML = `
+        <div class="app-naam-popup">
+
+            <div class="app-naam-popup-kop">
+                <h3>${info.titel}</h3>
+                <button type="button"
+                    class="onboarding-uitleg-sluiten"
+                    aria-label="Sluiten">
+                    &times;
+                </button>
+            </div>
+
+            ${info.tekst}
+
+            <div class="app-naam-acties">
+                <button type="button"
+                    class="onboarding-uitleg-begrijp">
+                    Begrepen
+                </button>
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    function sluiten() {
+        overlay.remove();
+    }
+
+    overlay.querySelector(".onboarding-uitleg-sluiten")
+        .addEventListener("click", sluiten);
+
+    overlay.querySelector(".onboarding-uitleg-begrijp")
+        .addEventListener("click", sluiten);
+
+    overlay.addEventListener("click", function(event) {
+        if (event.target === overlay) sluiten();
+    });
+}
+    
     async function opslaanNaam() {
     const nieuweNaam = invoer.value.trim();
 
