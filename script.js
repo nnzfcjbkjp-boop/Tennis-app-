@@ -1,4 +1,4 @@
-const isBeginschermApp =
+const isBeginschermApp = 
     window.navigator.standalone === true ||
     window.matchMedia('(display-mode: standalone)').matches;
 
