@@ -6091,6 +6091,7 @@ textarea {
     cursor: pointer;
     z-index: 5;
     border: 0;
+    pointer-events: auto;
 }
 
 /* Compact menu kalenderregistraties */
