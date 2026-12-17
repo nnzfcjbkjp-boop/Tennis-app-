@@ -5924,3 +5924,21 @@ textarea {
         width: 100%;
     }
 }
+
+.seizoen-onboarding-skip {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    color: #8b8b98;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.seizoen-onboarding-skip:hover {
+    color: #ffffff;
+}
