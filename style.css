@@ -1585,13 +1585,13 @@ hr {
     background: #344875;
 }
 
-.kalender-week-periode {
+.kalender-week-navigatie .kalender-week-periode {
     background: #26365F;
     color: var(--lime);
     border: 1px solid rgba(168, 240, 68, .10);
     border-radius: 10px;
     padding: 6px 10px;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 600;
     text-align: center;
     white-space: nowrap;
