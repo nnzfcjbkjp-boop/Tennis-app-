@@ -1727,24 +1727,100 @@ function veranderKalenderWeek(richting) {
     selecteerKalenderDatum(datumNaarString(datum));
 }
 
-function openWeekDatumKeuze() {
-    const datumKeuze = document.getElementById("weekDatumKeuze");
+let weekDatumPopupMaand = new Date(
+    stringNaarDatum(geselecteerdeKalenderDatum).getFullYear(),
+    stringNaarDatum(geselecteerdeKalenderDatum).getMonth(),
+    1
+);
 
-    if (!datumKeuze) return;
+function toggleWeekDatumPopup() {
+    const popup = document.getElementById("weekDatumPopup");
 
-    datumKeuze.value = geselecteerdeKalenderDatum;
+    if (!popup) return;
 
-    if (typeof datumKeuze.showPicker === "function") {
-        datumKeuze.showPicker();
-    } else {
-        datumKeuze.click();
+    const openen = popup.style.display === "none";
+
+    popup.style.display = openen ? "block" : "none";
+
+    if (openen) {
+        const datum = stringNaarDatum(geselecteerdeKalenderDatum);
+
+        weekDatumPopupMaand = new Date(
+            datum.getFullYear(),
+            datum.getMonth(),
+            1
+        );
+
+        tekenWeekDatumPopup();
     }
 }
 
-function selecteerWeekViaDatum(datumString) {
-    if (!datumString) return;
+function veranderWeekDatumMaand(richting) {
+    weekDatumPopupMaand.setMonth(
+        weekDatumPopupMaand.getMonth() + richting
+    );
 
+    tekenWeekDatumPopup();
+}
+
+function tekenWeekDatumPopup() {
+    const grid = document.getElementById("weekDatumGrid");
+    const label = document.getElementById("weekDatumMaandLabel");
+
+    if (!grid || !label) return;
+
+    const jaar = weekDatumPopupMaand.getFullYear();
+    const maand = weekDatumPopupMaand.getMonth();
+
+    label.textContent = weekDatumPopupMaand.toLocaleDateString(
+        "nl-NL",
+        { month: "long", year: "numeric" }
+    );
+
+    const eersteDag = new Date(jaar, maand, 1);
+    const startOffset = (eersteDag.getDay() + 6) % 7;
+    const aantalDagen = new Date(jaar, maand + 1, 0).getDate();
+
+    const vandaag = datumNaarString(new Date());
+
+    let html = "";
+
+    for (let i = 0; i < startOffset; i++) {
+        html += `<span class="week-datum-leeg"></span>`;
+    }
+
+    for (let dag = 1; dag <= aantalDagen; dag++) {
+        const datum = datumNaarString(
+            new Date(jaar, maand, dag)
+        );
+
+        const classes = [
+            "week-datum-dag",
+            datum === geselecteerdeKalenderDatum ? "geselecteerd" : "",
+            datum === vandaag ? "vandaag" : ""
+        ].filter(Boolean).join(" ");
+
+        html += `
+            <button
+                type="button"
+                class="${classes}"
+                onclick="selecteerWeekPopupDatum('${datum}')">
+                ${dag}
+            </button>
+        `;
+    }
+
+    grid.innerHTML = html;
+}
+
+function selecteerWeekPopupDatum(datumString) {
     selecteerKalenderDatum(datumString);
+
+    const popup = document.getElementById("weekDatumPopup");
+
+    if (popup) {
+        popup.style.display = "none";
+    }
 }
 
 function kiesKalenderMaand() {
