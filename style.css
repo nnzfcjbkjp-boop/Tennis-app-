@@ -1466,6 +1466,64 @@ hr {
     min-width: 0;
 }
 
+
+/* Weekoverzicht */
+.kalender-weekoverzicht {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.kalender-weekdag {
+    background: #26365F;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    min-width: 0;
+    min-height: 66px;
+    padding: 8px 2px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.weekdag-naam {
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.weekdag-nummer {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.kalender-weekdag.vandaag {
+    border-color: var(--lime);
+}
+
+.kalender-weekdag.geselecteerd {
+    background: var(--lime);
+    color: #19264A;
+}
+
+.kalender-weekdag.geselecteerd .weekdag-naam {
+    color: #19264A;
+}
+
+.kalender-weekdag.geselecteerd .kalender-dot-les {
+    background: #19264A;
+}
+
+.kalender-weekdag.geselecteerd .kalender-dot-afwezig {
+    background: #2877B5;
+}
+
 .kalender-weekdagen,
 .kalender-grid {
     display: grid;
