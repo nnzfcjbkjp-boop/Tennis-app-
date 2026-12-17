@@ -2735,9 +2735,10 @@ html += `
                             id="kalender-activiteit-einde-${index}"
                             value="${activiteit.eindtijd || ""}">
 
-                        <button
-                            type="button"
-                            onclick="opslaanKalenderActiviteit(${index})">
+                       <button
+    type="button"
+    class="opslaan-button"
+    onclick="opslaanKalenderActiviteit(${index})">
                             Wijzigingen opslaan
                         </button>
                     </div>
