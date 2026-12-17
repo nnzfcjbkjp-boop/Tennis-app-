@@ -2068,6 +2068,21 @@ function toggleKalenderActies(index) {
     tekenKalenderDagoverzicht();
 }
 
+document.addEventListener("click", function(event) {
+    if (openKalenderActies === null) return;
+
+    // Klik op het pijltje of binnen het menu?
+    if (
+        event.target.closest(".kalender-acties-toggle") ||
+        event.target.closest(".kalender-acties-menu")
+    ) {
+        return;
+    }
+
+    openKalenderActies = null;
+    tekenKalenderDagoverzicht();
+});
+
 function toggleKalenderBewerken(index) {
     openKalenderBewerkLes =
         openKalenderBewerkLes === index ? null : index;
