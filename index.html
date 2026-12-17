@@ -281,7 +281,18 @@
 <div id="kalenderWeekNavigatie" class="kalender-week-navigatie">
     <button type="button" onclick="veranderKalenderWeek(-1)">‹</button>
 
-    <div id="kalenderWeekPeriode" class="kalender-week-periode"></div>
+   <button
+    type="button"
+    id="kalenderWeekPeriode"
+    class="kalender-week-periode"
+    onclick="openWeekDatumKeuze()">
+</button>
+
+<input
+    type="date"
+    id="weekDatumKeuze"
+    class="week-datum-keuze"
+    onchange="selecteerWeekViaDatum(this.value)">
 
     <button type="button" onclick="veranderKalenderWeek(1)">›</button>
 </div> 
