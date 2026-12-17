@@ -5826,11 +5826,11 @@ textarea {
     }
 }
 
-/* Mobiele activiteiten: tijd boven omschrijving */
+/* Mobiele activiteiten: gelijk aan lesregels */
 @media screen and (max-width: 480px) {
 
     .kalender-activiteit-regel {
-        grid-template-columns: minmax(0, 1fr) 106px;
+        grid-template-columns: minmax(0, 1fr) 76px 106px;
     }
 
     .kalender-activiteit-info {
@@ -5856,11 +5856,17 @@ textarea {
         display: none;
     }
 
-    .kalender-activiteit-acties {
+    .kalender-activiteit-regel .kalender-activiteit-acties {
+        grid-column: 3;
+        width: 106px;
+        min-width: 106px;
+        margin: 0;
+    }
+
+    .kalender-activiteit-regel .kalender-acties-toggle {
         grid-column: 2;
     }
 }
-
 @media screen and (max-width: 480px) {
 
     .kalender-les-regel {
@@ -5885,30 +5891,6 @@ textarea {
         grid-row: 1 !important;
     }
 }
-
-@media screen and (max-width: 480px) {
-
-    .kalender-activiteit-regel .kalender-activiteit-acties {
-        width: 106px !important;
-        min-width: 106px;
-        grid-template-columns: 34px 34px 34px !important;
-        justify-self: end;
-        margin-right: -10px !important;
-    }
-
-    .kalender-activiteit-regel .kalender-actie-placeholder {
-        grid-column: 1;
-    }
-
-    .kalender-activiteit-regel .kalender-bewerk-knop {
-        grid-column: 2;
-    }
-
-    .kalender-activiteit-regel .kalender-verwijder-knop {
-        grid-column: 3;
-    }
-}
-
 
 /* ONBOARDING CHECKLIST */
 
