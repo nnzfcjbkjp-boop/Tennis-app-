@@ -1585,10 +1585,17 @@ hr {
 }
 
 .kalender-week-periode {
+    background: transparent;
     color: var(--text-primary);
+    border: none;
+    padding: 8px 12px;
     font-size: 14px;
     font-weight: 600;
     text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: 1;
+    min-width: 0;
 }
 
 /* Hover-effect alleen op apparaten met een muis */
