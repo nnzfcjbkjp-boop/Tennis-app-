@@ -6106,3 +6106,71 @@ textarea {
     pointer-events: none;
     border: 0;
 }
+
+/* Compact menu kalenderregistraties */
+
+.kalender-activiteit-acties {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.kalender-acties-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 3px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.kalender-acties-toggle svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kalender-acties-toggle:active {
+    background: rgba(255,255,255,.08);
+}
+
+.kalender-acties-menu {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    z-index: 20;
+    display: flex;
+    gap: 5px;
+    padding: 5px;
+    background: #26365F;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 9px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+
+.kalender-acties-menu button {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 10px;
+    background: rgba(255,255,255,.06);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.kalender-acties-menu button.verwijder {
+    color: #ff7777;
+}
