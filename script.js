@@ -1717,6 +1717,14 @@ function veranderKalenderMaand(richting) {
     tekenKalender();
 }
 
+function veranderKalenderWeek(richting) {
+    const datum = stringNaarDatum(geselecteerdeKalenderDatum);
+
+    datum.setDate(datum.getDate() + (richting * 7));
+
+    selecteerKalenderDatum(datumNaarString(datum));
+}
+
 function kiesKalenderMaand() {
     kalenderMaand = Number(
         document.getElementById("kalenderMaandKeuze").value
@@ -1781,6 +1789,32 @@ function tekenKalenderWeekoverzicht() {
     const maandag = new Date(geselecteerdeDatum);
     maandag.setDate(maandag.getDate() - ((maandag.getDay() + 6) % 7));
 
+    // Bepaal zondag van de geselecteerde week
+const zondag = new Date(maandag);
+zondag.setDate(maandag.getDate() + 6);
+
+// Toon de weekperiode
+const periodeElement = document.getElementById("kalenderWeekPeriode");
+
+if (periodeElement) {
+    const startDag = maandag.getDate();
+    const eindDag = zondag.getDate();
+
+    const startMaand = kalenderMaanden[maandag.getMonth()].toLowerCase();
+    const eindMaand = kalenderMaanden[zondag.getMonth()].toLowerCase();
+
+    if (maandag.getMonth() === zondag.getMonth() &&
+        maandag.getFullYear() === zondag.getFullYear()) {
+
+        periodeElement.textContent =
+            `${startDag} – ${eindDag} ${eindMaand} ${zondag.getFullYear()}`;
+
+    } else {
+        periodeElement.textContent =
+            `${startDag} ${startMaand} – ${eindDag} ${eindMaand} ${zondag.getFullYear()}`;
+    }
+}
+    
     const vandaagString = datumNaarString(new Date());
 
     overzicht.innerHTML = Array.from({ length: 7 }, (_, index) => {
