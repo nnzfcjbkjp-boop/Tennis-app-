@@ -2495,30 +2495,35 @@ function tekenKalenderDagoverzicht() {
 
     <button
         type="button"
+        class="kalender-notitie-knop ${gegevens.notitie && gegevens.notitie.trim() !== "" ? "heeft-notitie" : ""}"
+        onclick="toggleKalenderNotitie(${index})"
+        aria-label="Lesnotitie bekijken of bewerken">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h5"/>
+        </svg>
+    </button>
+
+    <button
+        type="button"
         class="kalender-acties-toggle"
-        onclick="toggleKalenderActiviteitActies(${index})"
-        aria-label="Meer activiteitacties">
+        onclick="toggleKalenderActies(${index})"
+        aria-label="Meer lesacties">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m7 10 5 5 5-5"/>
         </svg>
     </button>
 
-    ${openKalenderActiviteitActies === index ? `
+    ${openKalenderActies === index ? `
         <div class="kalender-acties-menu">
-
-            <button
-                type="button"
-                onclick="toggleKalenderBewerkActiviteit(${index})">
+            <button type="button"
+                onclick="toggleKalenderBewerken(${index})">
                 Bewerken
             </button>
-
-            <button
-                type="button"
-                class="verwijder"
-                onclick="verwijderActiviteitUitKalender(${index})">
+            <button type="button" class="verwijder"
+                onclick="verwijderLesUitKalender(${index})">
                 Verwijderen
             </button>
-
         </div>
     ` : ""}
 
@@ -2667,31 +2672,38 @@ html += `
 
         <span class="kalender-activiteit-bedrag"></span>
 
-        <div class="kalender-activiteit-acties">
+       <div class="kalender-activiteit-acties">
 
-            <span class="kalender-actie-placeholder"></span>
+    <button
+        type="button"
+        class="kalender-acties-toggle"
+        onclick="toggleKalenderActiviteitActies(${index})"
+        aria-label="Meer activiteitacties">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m7 10 5 5 5-5"/>
+        </svg>
+    </button>
+
+    ${openKalenderActiviteitActies === index ? `
+        <div class="kalender-acties-menu">
 
             <button
                 type="button"
-                class="kalender-bewerk-knop"
-                onclick="toggleKalenderBewerkActiviteit(${index})"
-                aria-label="Activiteit bewerken">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 20h9"/>
-                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
-                </svg>
+                onclick="toggleKalenderBewerkActiviteit(${index})">
+                Bewerken
             </button>
 
             <button
                 type="button"
-                class="kalender-verwijder-knop"
-                onclick="verwijderActiviteitUitKalender(${index})"
-                aria-label="Activiteit verwijderen">
-                ×
+                class="verwijder"
+                onclick="verwijderActiviteitUitKalender(${index})">
+                Verwijderen
             </button>
 
         </div>
-    </div>
+    ` : ""}
+
+</div>
 `;
 
             if (openKalenderBewerkActiviteit === index) {
