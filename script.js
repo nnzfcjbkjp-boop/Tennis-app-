@@ -10,7 +10,7 @@ const SUPABASE_URL =
 "https://oneuwiyyzhwuckgcviia.supabase.co";
 
 const SUPABASE_KEY =
-"sb_publishable_BsmW4mxxdg1xV7sIwz0efA_x3TjJ7Sy";
+"sb_publishable_BsmW4mxxdg1xV7sIwz0efA_x3TjJ7Sy";t
 
 const supabaseClient =
 window.supabase.createClient(
@@ -1744,6 +1744,22 @@ function selecteerKalenderDatum(datumString) {
     tekenKalender();
 }
 
+
+function wisselKalenderWeergave(weergave) {
+    kalenderWeergave = weergave;
+
+    const week = document.getElementById("kalenderWeekoverzicht");
+    const weekKnop = document.getElementById("weekWeergaveKnop");
+    const maandKnop = document.getElementById("maandWeergaveKnop");
+
+    if (!week || !weekKnop || !maandKnop) return;
+
+    weekKnop.classList.toggle("actief", weergave === "week");
+    maandKnop.classList.toggle("actief", weergave === "maand");
+
+    tekenKalender();
+}
+
 function toggleKalender() {
     kalenderOpen = !kalenderOpen;
 
@@ -1831,6 +1847,41 @@ function tekenKalenderWeekoverzicht() {
 
 
 function tekenKalender() {
+    const weekOverzicht = document.getElementById("kalenderWeekoverzicht");
+    const maandNavigatie = document.querySelector(".kalender-navigatie");
+    const maandWeekdagen = document.querySelector(".kalender-weekdagen");
+    const maandGrid = document.getElementById("kalenderGrid");
+    const legenda = document.querySelector(".kalender-legenda");
+
+    if (weekOverzicht) {
+        weekOverzicht.style.display =
+            kalenderWeergave === "week" ? "grid" : "none";
+    }
+
+    if (maandNavigatie) {
+        maandNavigatie.style.display =
+            kalenderWeergave === "maand" ? "flex" : "none";
+    }
+
+    if (maandWeekdagen) {
+        maandWeekdagen.style.display =
+            kalenderWeergave === "maand" ? "grid" : "none";
+    }
+
+    if (maandGrid) {
+        maandGrid.style.display =
+            kalenderWeergave === "maand" ? "grid" : "none";
+    }
+
+    if (legenda) {
+        legenda.style.display = "flex";
+    }
+
+    if (kalenderWeergave === "week") {
+        tekenKalenderWeekoverzicht();
+        tekenKalenderDagoverzicht();
+        return;
+    }
     const grid = document.getElementById("kalenderGrid");
     const maandKeuze = document.getElementById("kalenderMaandKeuze");
     const jaarKeuze = document.getElementById("kalenderJaarKeuze");
