@@ -1728,17 +1728,7 @@ function veranderKalenderWeek(richting) {
 }
 
 function openWeekDatumKeuze() {
-    const datumKeuze = document.getElementById("weekDatumKeuze");
-
-    if (!datumKeuze) return;
-
-    datumKeuze.value = geselecteerdeKalenderDatum;
-
-    if (typeof datumKeuze.showPicker === "function") {
-        datumKeuze.showPicker();
-    } else {
-        datumKeuze.click();
-    }
+    alert("Klik op periodeknop werkt");
 }
 
 function selecteerWeekViaDatum(datumString) {
