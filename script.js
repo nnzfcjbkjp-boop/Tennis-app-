@@ -89,6 +89,7 @@ let openSeizoensDagen = {
 let openKalenderBewerkLes = null;
 let openKalenderBewerkActiviteit = null;
 let openKalenderNotitie = null;
+let openKalenderActies = null;
 let blokRegistratieBezig = false;
 
 // =========================
@@ -2059,6 +2060,13 @@ const heeftActiviteiten = activiteiten.some(
 // =========================
 // KALENDER LES BEWERKEN
 // =========================
+
+function toggleKalenderActies(index) {
+    openKalenderActies =
+        openKalenderActies === index ? null : index;
+
+    tekenKalenderDagoverzicht();
+}
 
 function toggleKalenderBewerken(index) {
     openKalenderBewerkLes =
