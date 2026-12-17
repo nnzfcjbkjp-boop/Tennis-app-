@@ -6225,3 +6225,11 @@ textarea {
 .kalender-bewerk-paneel .opslaan-button:active {
     background: rgba(168, 240, 68, .10);
 }
+
+.kalender-bewerk-paneel select {
+    font-size: 12px !important;
+}
+
+.kalender-bewerk-paneel select option {
+    font-size: 12px;
+}
