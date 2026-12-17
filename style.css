@@ -1565,6 +1565,7 @@ hr {
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 18px;
+    position: relative;
 }
 
 .kalender-week-navigatie button {
@@ -6093,4 +6094,14 @@ textarea {
 
 .kalender-weergave-keuze button:active {
     transform: scale(.96);
+}
+.week-datum-keuze {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    border: 0;
 }
