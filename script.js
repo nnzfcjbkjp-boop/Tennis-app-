@@ -2504,16 +2504,7 @@ function tekenKalenderDagoverzicht() {
     ` : ""}
 
 </div>
-
-                        <button
-                            type="button"
-                            class="kalender-verwijder-knop"
-                            onclick="verwijderLesUitKalender(${index})"
-                            aria-label="Les verwijderen">
-                            ×
-                        </button>
-                    </div>
-                </div>
+               
             `;
 
             if (openKalenderBewerkLes === index) {
