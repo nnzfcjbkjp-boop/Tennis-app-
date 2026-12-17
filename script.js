@@ -90,6 +90,7 @@ let openKalenderBewerkLes = null;
 let openKalenderBewerkActiviteit = null;
 let openKalenderNotitie = null;
 let openKalenderActies = null;
+let openKalenderActiviteitActies = null;
 let blokRegistratieBezig = false;
 
 // =========================
@@ -2069,9 +2070,14 @@ function toggleKalenderActies(index) {
 }
 
 document.addEventListener("click", function(event) {
-    if (openKalenderActies === null) return;
 
-    // Klik op het pijltje of binnen het menu?
+    if (
+        openKalenderActies === null &&
+        openKalenderActiviteitActies === null
+    ) {
+        return;
+    }
+
     if (
         event.target.closest(".kalender-acties-toggle") ||
         event.target.closest(".kalender-acties-menu")
@@ -2080,8 +2086,17 @@ document.addEventListener("click", function(event) {
     }
 
     openKalenderActies = null;
+    openKalenderActiviteitActies = null;
+
     tekenKalenderDagoverzicht();
 });
+
+function toggleKalenderActiviteitActies(index) {
+    openKalenderActiviteitActies =
+        openKalenderActiviteitActies === index ? null : index;
+
+    tekenKalenderDagoverzicht();
+}
 
 function toggleKalenderBewerken(index) {
     openKalenderBewerkLes =
@@ -2476,42 +2491,31 @@ function tekenKalenderDagoverzicht() {
                         ${bedrag > 0 ? euroFormatter.format(bedrag) : "—"}
                     </span>
 
-                    <div class="kalender-activiteit-acties">
-
-    <button
-        type="button"
-        class="kalender-notitie-knop ${gegevens.notitie && gegevens.notitie.trim() !== "" ? "heeft-notitie" : ""}"
-        onclick="toggleKalenderNotitie(${index})"
-        aria-label="Lesnotitie bekijken of bewerken">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <path d="M14 2v6h6M8 13h8M8 17h5"/>
-        </svg>
-    </button>
+                   <div class="kalender-activiteit-acties">
 
     <button
         type="button"
         class="kalender-acties-toggle"
-        onclick="toggleKalenderActies(${index})"
-        aria-label="Meer lesacties">
+        onclick="toggleKalenderActiviteitActies(${index})"
+        aria-label="Meer activiteitacties">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m7 10 5 5 5-5"/>
         </svg>
     </button>
 
-    ${openKalenderActies === index ? `
+    ${openKalenderActiviteitActies === index ? `
         <div class="kalender-acties-menu">
 
             <button
                 type="button"
-                onclick="toggleKalenderBewerken(${index})">
+                onclick="toggleKalenderBewerkActiviteit(${index})">
                 Bewerken
             </button>
 
             <button
                 type="button"
                 class="verwijder"
-                onclick="verwijderLesUitKalender(${index})">
+                onclick="verwijderActiviteitUitKalender(${index})">
                 Verwijderen
             </button>
 
