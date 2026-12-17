@@ -5806,6 +5806,10 @@ textarea {
         margin: 0;
     }
 
+   .kalender-activiteit-regel {
+    padding-right: 0 !important;
+    }
+   
     .kalender-actie-placeholder {
         display: block;
         width: 34px;
