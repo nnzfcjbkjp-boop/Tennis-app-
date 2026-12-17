@@ -6297,3 +6297,81 @@ textarea {
 .kalender-activiteit-regel {
     padding-right: 0 !important;
 }
+
+/* Eigen datumkeuzemenu weekkalender */
+.week-datum-popup {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    max-width: calc(100vw - 40px);
+    padding: 14px;
+    background: #19264A;
+    border: 1px solid rgba(168, 240, 68, .2);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    z-index: 100;
+}
+
+.week-datum-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.week-datum-popup-header span {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.week-datum-popup-header button {
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 20px;
+}
+
+.week-datum-weekdagen,
+.week-datum-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.week-datum-weekdagen {
+    margin-bottom: 7px;
+}
+
+.week-datum-weekdagen span {
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 11px;
+}
+
+.week-datum-leeg {
+    min-height: 34px;
+}
+
+.week-datum-dag {
+    min-width: 0 !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    background: #26365F !important;
+    color: white !important;
+    font-size: 12px !important;
+}
+
+.week-datum-dag.vandaag {
+    border-color: var(--lime) !important;
+}
+
+.week-datum-dag.geselecteerd {
+    background: var(--lime) !important;
+    color: #19264A !important;
+    font-weight: 700;
+}
