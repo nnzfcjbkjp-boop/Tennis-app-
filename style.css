@@ -5806,10 +5806,6 @@ textarea {
         margin: 0;
     }
 
-   .kalender-activiteit-regel {
-    padding-right: 0 !important;
-    }
-   
     .kalender-actie-placeholder {
         display: block;
         width: 34px;
@@ -5834,6 +5830,7 @@ textarea {
 @media screen and (max-width: 480px) {
 
     .kalender-activiteit-regel {
+        padding-right: 0 !important;
         grid-template-columns: minmax(0, 1fr) 76px 106px;
     }
 
