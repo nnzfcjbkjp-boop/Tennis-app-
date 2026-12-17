@@ -2704,6 +2704,8 @@ html += `
     ` : ""}
 
 </div>
+</div>
+</div>
 `;
 
             if (openKalenderBewerkActiviteit === index) {
