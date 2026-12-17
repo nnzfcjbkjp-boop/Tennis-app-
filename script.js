@@ -1892,6 +1892,13 @@ function tekenKalender() {
             kalenderWeergave === "week" ? "grid" : "none";
     }
 
+    const weekNavigatie = document.getElementById("kalenderWeekNavigatie");
+
+if (weekNavigatie) {
+    weekNavigatie.style.display =
+        kalenderWeergave === "week" ? "flex" : "none";
+}
+
     if (maandNavigatie) {
         maandNavigatie.style.display =
             kalenderWeergave === "maand" ? "flex" : "none";
