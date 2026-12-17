@@ -4421,95 +4421,7 @@ function bewerkAppNaam() {
     function sluiten() {
         overlay.remove();
     }
-
-function openOnboardingUitleg(onderdeel) {
-
-    // Voorkom meerdere popups tegelijk
-    if (document.getElementById("onboardingUitlegOverlay")) return;
-
-    const uitleg = {
-        financien: {
-            scherm: "financien",
-            titel: "Financieel overzicht",
-            tekst: `
-                <p>Op deze pagina krijg je inzicht in de financiële resultaten van je tennislessen.</p>
-                <p>Je kunt hier onder andere je inkomsten, btw en financiële totalen bekijken.</p>
-            `
-        },
-        kalender: {
-            scherm: "dashboard",
-            titel: "Kalender en planning",
-            tekst: `
-                <p>In de kalender zie je je geregistreerde lessen overzichtelijk terug.</p>
-                <p>Je kunt door verschillende maanden navigeren en per dag bekijken welke lessen, afwezigheden en activiteiten geregistreerd zijn.</p>
-            `
-        }
-    };
-
-    const info = uitleg[onderdeel];
-
-    if (!info) return;
-
-    // Navigeer naar de juiste pagina
-    navigeerNaar(info.scherm);
-
-    // Bij de kalender naar het kalenderonderdeel scrollen
-    if (onderdeel === "kalender") {
-        const kalender = document.getElementById("kalenderInhoud");
-
-        if (kalender) {
-            kalender.closest(".card")?.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        }
-    }
-
-    const overlay = document.createElement("div");
-    overlay.id = "onboardingUitlegOverlay";
-    overlay.className = "app-naam-overlay";
-
-    overlay.innerHTML = `
-        <div class="app-naam-popup">
-
-            <div class="app-naam-popup-kop">
-                <h3>${info.titel}</h3>
-                <button type="button"
-                    class="onboarding-uitleg-sluiten"
-                    aria-label="Sluiten">
-                    &times;
-                </button>
-            </div>
-
-            ${info.tekst}
-
-            <div class="app-naam-acties">
-                <button type="button"
-                    class="onboarding-uitleg-begrijp">
-                    Begrepen
-                </button>
-            </div>
-
-        </div>
-    `;
-
-    document.body.appendChild(overlay);
-
-    function sluiten() {
-        overlay.remove();
-    }
-
-    overlay.querySelector(".onboarding-uitleg-sluiten")
-        .addEventListener("click", sluiten);
-
-    overlay.querySelector(".onboarding-uitleg-begrijp")
-        .addEventListener("click", sluiten);
-
-    overlay.addEventListener("click", function(event) {
-        if (event.target === overlay) sluiten();
-    });
-}
-    
+ 
     async function opslaanNaam() {
     const nieuweNaam = invoer.value.trim();
 
@@ -4578,6 +4490,88 @@ document.title = appNaam;
     invoer.select();
 }
 
+
+function openOnboardingUitleg(onderdeel) {
+
+    if (document.getElementById("onboardingUitlegOverlay")) return;
+
+    const uitleg = {
+        financien: {
+            scherm: "financien",
+            titel: "Financieel overzicht",
+            tekst: `
+                <p>Op deze pagina krijg je inzicht in de financiële resultaten van je tennislessen.</p>
+                <p>Je kunt hier onder andere je inkomsten, btw en financiële totalen bekijken.</p>
+            `
+        },
+        kalender: {
+            scherm: "dashboard",
+            titel: "Kalender en planning",
+            tekst: `
+                <p>In de kalender zie je je geregistreerde lessen overzichtelijk terug.</p>
+                <p>Je kunt door verschillende maanden navigeren en per dag bekijken welke lessen, afwezigheden en activiteiten geregistreerd zijn.</p>
+            `
+        }
+    };
+
+    const info = uitleg[onderdeel];
+    if (!info) return;
+
+    navigeerNaar(info.scherm);
+
+    if (onderdeel === "kalender") {
+        const kalender = document.getElementById("kalenderInhoud");
+
+        if (kalender) {
+            kalender.closest(".card")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    }
+
+    const overlay = document.createElement("div");
+    overlay.id = "onboardingUitlegOverlay";
+    overlay.className = "app-naam-overlay";
+
+    overlay.innerHTML = `
+        <div class="app-naam-popup">
+            <div class="app-naam-popup-kop">
+                <h3>${info.titel}</h3>
+                <button type="button"
+                    class="onboarding-uitleg-sluiten"
+                    aria-label="Sluiten">
+                    &times;
+                </button>
+            </div>
+
+            ${info.tekst}
+
+            <div class="app-naam-acties">
+                <button type="button"
+                    class="onboarding-uitleg-begrijp">
+                    Begrepen
+                </button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    function sluiten() {
+        overlay.remove();
+    }
+
+    overlay.querySelector(".onboarding-uitleg-sluiten")
+        .addEventListener("click", sluiten);
+
+    overlay.querySelector(".onboarding-uitleg-begrijp")
+        .addEventListener("click", sluiten);
+
+    overlay.addEventListener("click", function(event) {
+        if (event.target === overlay) sluiten();
+    });
+}
 
 // INSTELLINGEN - INTERNE NAVIGATIE
 
