@@ -2504,7 +2504,8 @@ function tekenKalenderDagoverzicht() {
     ` : ""}
 
 </div>
-               
+         </div>
+         </div>
             `;
 
             if (openKalenderBewerkLes === index) {
