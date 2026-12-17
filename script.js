@@ -4504,14 +4504,26 @@ function openOnboardingUitleg(onderdeel) {
                 <p>Je kunt hier onder andere je inkomsten, btw en financiële totalen bekijken.</p>
             `
         },
-        kalender: {
-            scherm: "dashboard",
-            titel: "Kalender en planning",
-            tekst: `
-                <p>In de kalender zie je je geregistreerde lessen overzichtelijk terug.</p>
-                <p>Je kunt door verschillende maanden navigeren en per dag bekijken welke lessen, afwezigheden en activiteiten geregistreerd zijn.</p>
-            `
-        }
+        
+kalender: {
+    scherm: "dashboard",
+    titel: "Kalender en planning",
+    tekst: `
+        <p>De kalender is het centrale overzicht van je lessen en activiteiten.</p>
+
+        <p><strong>Lessen en vaste lesmomenten</strong><br>
+        Bekijk geregistreerde lessen, bewerk gegevens en beheer vaste lesmomenten.</p>
+
+        <p><strong>Activiteiten</strong><br>
+        Voeg activiteiten toe, pas ze aan of verwijder ze.</p>
+
+        <p><strong>Notities</strong><br>
+        Voeg opmerkingen toe aan lessen, bijvoorbeeld over afspraken of bijzonderheden.</p>
+
+        <p><strong>Beheer</strong><br>
+        Bewerk of verwijder lessen en activiteiten wanneer je planning verandert.</p>
+    `
+}
     };
 
     const info = uitleg[onderdeel];
