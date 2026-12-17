@@ -1559,6 +1559,36 @@ hr {
     font: inherit;
 }
 
+/* Weeknavigatie */
+.kalender-week-navigatie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.kalender-week-navigatie button {
+    background: #26365F;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 23px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kalender-week-periode {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
 /* Hover-effect alleen op apparaten met een muis */
 @media (hover: hover) and (pointer: fine) {
     .kalender-dag:hover {
