@@ -2798,7 +2798,6 @@ async function bevestigSeizoenRooster() {
     toonMelding("Seizoen en rooster bevestigd.");
 }
 
-
 function renderOnboardingChecklist() {
 
     const kaart = document.getElementById("onboardingChecklist");
@@ -2807,6 +2806,18 @@ function renderOnboardingChecklist() {
     const voortgangTekst = document.getElementById("onboardingVoortgangTekst");
 
     if (!kaart || !taken || !voortgangBalk || !voortgangTekst) return;
+
+    const gebruikerId = gebruikersOnboarding?.user_id;
+
+if (
+    gebruikerId &&
+    localStorage.getItem(
+        `ontdekAdministratieVerborgen_${gebruikerId}`
+    ) === "true"
+) {
+    kaart.style.display = "none";
+    return;
+}
 
     const categorieenBevestigd =
         gebruikersOnboarding?.categorieen_bevestigd === true;
@@ -2833,8 +2844,20 @@ function renderOnboardingChecklist() {
 
         kop.innerHTML = `
             <div>
-                <h2>Ontdek je administratie</h2>
-                <p>Bekijk wat je allemaal uit je administratie kunt halen.</p>
+                <div class="onboarding-ontdek-kop">
+    <div>
+        <h2>Ontdek je administratie</h2>
+        <p>Bekijk wat je allemaal uit je administratie kunt halen.</p>
+    </div>
+
+    <button
+        type="button"
+        class="onboarding-ontdek-sluiten"
+        onclick="verbergOntdekAdministratie()"
+        aria-label="Ontdek je administratie verbergen">
+        &times;
+    </button>
+</div>
             </div>
         `;
 
@@ -2942,6 +2965,26 @@ function renderOnboardingChecklist() {
             </button>
         </div>
     `;
+}
+
+function verbergOntdekAdministratie() {
+
+    const gebruikerId = gebruikersOnboarding?.user_id;
+
+    if (!gebruikerId) {
+        console.error("Gebruikers-ID ontbreekt.");
+        return;
+    }
+
+    const sleutel = `ontdekAdministratieVerborgen_${gebruikerId}`;
+
+    localStorage.setItem(sleutel, "true");
+
+    const kaart = document.getElementById("onboardingChecklist");
+
+    if (kaart) {
+        kaart.style.display = "none";
+    }
 }
 
 function updateDashboard() {
