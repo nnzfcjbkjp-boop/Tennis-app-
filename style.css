@@ -6054,3 +6054,36 @@ textarea {
 .onboarding-ontdek-sluiten:hover {
     color: #222;
 }
+
+/* Kalender weergave-schakelaar */
+.kalender-weergave-keuze {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: #111C3D;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 11px;
+    margin-bottom: 14px;
+}
+
+.kalender-weergave-keuze button {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    border-radius: 8px;
+    padding: 7px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.kalender-weergave-keuze button.actief {
+    background: var(--lime);
+    color: #19264A;
+}
+
+.kalender-weergave-keuze button:active {
+    transform: scale(.96);
+}
