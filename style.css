@@ -6288,3 +6288,8 @@ textarea {
     height: auto !important;
     line-height: normal !important;
 }
+
+/* Activiteitenpijltje uitlijnen met lespijltje */
+.kalender-activiteit-regel {
+    padding-right: 0 !important;
+}
