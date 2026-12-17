@@ -315,6 +315,50 @@
 
 </div>
 
+<!-- WEEKOVERZICHT -->
+<div id="kalenderWeekoverzicht" class="kalender-weekoverzicht"></div>
+
+<!-- MAANDNAVIGATIE -->
+<div class="kalender-navigatie">
+
+    <button type="button" onclick="veranderKalenderMaand(-1)">‹</button>
+
+    <div class="kalender-keuze">
+        <select id="kalenderMaandKeuze"
+                onchange="kiesKalenderMaand()"></select>
+
+        <select id="kalenderJaarKeuze"
+                onchange="kiesKalenderMaand()"></select>
+    </div>
+
+    <button type="button" onclick="veranderKalenderMaand(1)">›</button>
+
+</div>
+
+<!-- MAANDKALENDER WEEKDAGEN -->
+<div class="kalender-weekdagen">
+    <span>Ma</span>
+    <span>Di</span>
+    <span>Wo</span>
+    <span>Do</span>
+    <span>Vr</span>
+    <span>Za</span>
+    <span>Zo</span>
+</div>
+
+<!-- MAANDKALENDER -->
+<div id="kalenderGrid" class="kalender-grid"></div>
+
+<!-- LEGENDA -->
+<div class="kalender-legenda">
+    <span><i class="kalender-dot kalender-dot-les"></i>Lessen</span>
+    <span><i class="kalender-dot kalender-dot-afwezig"></i>Afwezigheid / uitval</span>
+    <span><i class="kalender-dot kalender-dot-activiteit"></i>Activiteiten</span>
+</div>
+
+<!-- DAGOVERZICHT -->
+<div id="kalenderDagoverzicht" class="kalender-dagoverzicht"></div>
+            
     <!-- ALLE LESSEN -->
     <div class="card alle-lessen-card">
 
