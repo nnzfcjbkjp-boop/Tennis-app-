@@ -2873,6 +2873,20 @@ function renderOnboardingChecklist() {
                 </button>
             `}
         </div>
+
+        <div class="onboarding-taak onboarding-info">
+            <div>
+                <strong>3. Financieel overzicht</strong>
+                <p>Bekijk je omzet, btw en financiële resultaten in het financiële overzicht.</p>
+            </div>
+        </div>
+
+        <div class="onboarding-taak onboarding-info">
+            <div>
+                <strong>4. Kalender en planning</strong>
+                <p>Bekijk je geregistreerde lessen en houd je planning overzichtelijk bij.</p>
+            </div>
+        </div>
     `;
 }
 
