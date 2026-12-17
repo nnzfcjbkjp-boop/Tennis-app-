@@ -2491,7 +2491,7 @@ function tekenKalenderDagoverzicht() {
                         ${bedrag > 0 ? euroFormatter.format(bedrag) : "—"}
                     </span>
 
-                   <div class="kalender-activiteit-acties">
+                  <div class="kalender-activiteit-acties">
 
     <button
         type="button"
