@@ -6174,3 +6174,37 @@ textarea {
 .kalender-acties-menu button.verwijder {
     color: #ff7777;
 }
+
+/* Compact kalenderbewerkvenster */
+.kalender-bewerk-paneel {
+    padding: 12px 14px !important;
+    gap: 7px;
+    border-radius: 12px;
+}
+
+.kalender-bewerk-paneel label {
+    font-size: 12px;
+    margin-bottom: 3px;
+    color: var(--text-secondary);
+}
+
+.kalender-bewerk-paneel input,
+.kalender-bewerk-paneel select,
+.kalender-bewerk-paneel textarea {
+    min-height: 38px;
+    padding: 8px 11px;
+    font-size: 13px;
+    border-radius: 9px;
+}
+
+.kalender-bewerk-paneel .opslaan-button {
+    width: auto;
+    min-width: 0;
+    display: block;
+    margin: 10px 0 0 auto;
+    padding: 9px 15px;
+    font-size: 12px;
+    border-radius: 9px;
+    background: #8BCB42;
+    color: #19264A;
+}
