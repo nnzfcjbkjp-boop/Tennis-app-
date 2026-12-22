@@ -3532,16 +3532,15 @@ const naam = les.type === "vakantie"
     vandaagHtml += `
         <div class="les-item-compact">
 
-           ${les.type !== "vakantie" ? `
-    <span class="vandaag-tijd">
-        ${les.tijdstip}
+          <span class="vandaag-tijd ${les.type === "vakantie" ? "vandaag-vakantie" : ""}">
+    ${les.type === "vakantie" ? "Vakantie" : les.tijdstip}
+</span>
+
+${les.type !== "vakantie" ? `
+    <span class="vandaag-type">
+        ${naam}
     </span>
 ` : ""}
-
-            <span class="vandaag-type">
-                ${naam}
-            </span>
-
             <span class="vandaag-bedrag">
                 ${les.tarief > 0 ? "€" + Math.round(les.tarief) : ""}
             </span>
