@@ -1,4 +1,4 @@
-/* =========================================================
+#/* =========================================================
    TENNISADMINISTRATIE – OPGESCHOONDE STYLESHEET 
    ========================================================= 
 
@@ -6400,7 +6400,7 @@ textarea {
     border-radius: 13px;
     background: #24335F;
     color: var(--text);
-    font-size: 14px;
+    font-size: 10px;
     text-align: left;
     outline: none;
 }
@@ -6427,7 +6427,7 @@ textarea {
 
 .registraties-datum-placeholder {
     position: absolute;
-    left: 12px;
+    left: 10px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-secondary);
@@ -6471,7 +6471,7 @@ textarea {
     width: auto;
     height: auto;
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: 10px;
     white-space: nowrap;
 }
 
@@ -6518,7 +6518,7 @@ textarea {
 
     .registraties-datum-placeholder {
         left: 7px;
-        font-size: 12px;
+        font-size: 10px;
     }
 
     #registratiesTypeFilter {
