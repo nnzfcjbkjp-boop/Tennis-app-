@@ -4332,8 +4332,8 @@ textarea[id^="kalender-notitie-"] {
 }
 
 #scherm-financien .finance-highlight-stat {
-    border-color: rgba(168,240,68,.22) !important;
-    background: linear-gradient(145deg, #30436c, #24365d) !important;
+    border-color: rgba(100, 116, 139, .15) !important;
+    background: var(--card-hover) !important;
 }
 
 @media screen and (max-width: 600px) {
