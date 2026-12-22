@@ -6791,3 +6791,10 @@ textarea {
     line-height: 1.2;
     text-align: left;
 }
+
+.kalender-acties-menu {
+    top: auto !important;
+    bottom: calc(100% + 5px);
+    right: 0;
+    z-index: 9999;
+}
