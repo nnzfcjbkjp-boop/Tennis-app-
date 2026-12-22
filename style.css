@@ -6534,3 +6534,19 @@ textarea {
     }
 
 } /* Einde mobiele media query */
+
+@media screen and (max-width: 480px) {
+
+    #registratiesDatumFilter,
+    #registratiesTypeFilter {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+    }
+
+    #registratiesDatumFilter::-webkit-datetime-edit,
+    #registratiesDatumFilter::-webkit-date-and-time-value {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+    }
+
+}
