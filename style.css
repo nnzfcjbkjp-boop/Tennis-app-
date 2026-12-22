@@ -6381,18 +6381,21 @@ textarea {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 145px 130px;
     gap: 10px;
+    width: 100%;
+    min-width: 0;
     margin-bottom: 12px;
+    box-sizing: border-box;
 }
 
 #registratiesZoeken,
 #registratiesDatumFilter,
 #registratiesTypeFilter {
     width: 100%;
-    height: 44px;
     min-width: 0;
-    box-sizing: border-box;
+    height: 44px;
     margin: 0;
     padding: 0 12px;
+    box-sizing: border-box;
     border: 1px solid rgba(255, 255, 255, .09);
     border-radius: 13px;
     background: #24335F;
@@ -6407,7 +6410,49 @@ textarea {
     opacity: .75;
 }
 
+.registraties-datum-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.registraties-datum-wrapper input {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+.registraties-datum-placeholder {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.registraties-datum-wrapper:not(.heeft-datum) input[type="date"] {
+    color: transparent;
+}
+
+.registraties-datum-wrapper:not(.heeft-datum) input[type="date"]::-webkit-datetime-edit {
+    color: transparent;
+}
+
+.registraties-datum-wrapper.heeft-datum .registraties-datum-placeholder {
+    display: none;
+}
+
+.registraties-datum-wrapper.heeft-datum input[type="date"] {
+    color: var(--text);
+}
+
 #registratiesZoeken:focus,
+#registratiesDatumFilter:focus,
 #registratiesTypeFilter:focus {
     border-color: var(--lime);
 }
@@ -6430,97 +6475,28 @@ textarea {
     white-space: nowrap;
 }
 
-.registraties-datum-wrapper {
-    position: relative;
-    min-width: 0;
-    width: 100%;
-}
-
-.registraties-datum-wrapper input {
-    width: 100%;
-    height: 44px;
-    margin: 0;
-    padding: 0 12px;
-    text-align: left;
-}
-
-.registraties-datum-placeholder {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-secondary);
-    font-size: 14px;
-    pointer-events: none;
-}
-
-.registraties-datum-wrapper.heeft-datum .registraties-datum-placeholder {
-    display: none;
-}
-
-.registraties-datum-wrapper:not(.heeft-datum) input[type="date"] {
-    color: transparent;
-}
-
-.registraties-datum-wrapper:not(.heeft-datum) input[type="date"]::-webkit-datetime-edit {
-    color: transparent;
-}
-
-.registraties-datum-wrapper.heeft-datum input[type="date"] {
-    color: var(--text);
-}
-
-.registraties-filters {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 145px 130px;
-    gap: 10px;
-}
-
-.registraties-datum-wrapper {
-    grid-column: 2;
-    width: 100%;
-    min-width: 0;
-    max-width: 145px;
-    box-sizing: border-box;
-    flex: none;
-}
-
-#registratiesTypeFilter {
-    grid-column: 3;
-    min-width: 0;
-}
-
 /* Mobiele weergave */
 @media screen and (max-width: 480px) {
 
     .registraties-filters {
         display: flex;
         gap: 6px;
-        width: 100%;
-        min-width: 0;
-        box-sizing: border-box;
     }
 
     #registratiesZoeken {
         flex: 1.3 1 0;
-        min-width: 0;
         font-size: 12px;
         padding: 0 7px;
     }
 
     .registraties-datum-wrapper {
-        position: relative;
         flex: 1 1 0;
-        min-width: 0;
     }
 
     .registraties-datum-wrapper input {
-        width: 100%;
         height: 40px;
-        margin: 0;
         padding: 0 4px;
         font-size: 11px;
-        box-sizing: border-box;
     }
 
     .registraties-datum-placeholder {
@@ -6530,13 +6506,8 @@ textarea {
 
     #registratiesTypeFilter {
         flex: 0.9 1 0;
-        min-width: 0;
         height: 40px;
         padding: 0 7px;
         font-size: 12px;
-    }
-
-    .registraties-datum-wrapper.heeft-datum .registraties-datum-placeholder {
-        display: none;
     }
 }
