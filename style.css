@@ -6379,7 +6379,7 @@ textarea {
 
 .registraties-filters {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 150px;
+    grid-template-columns: minmax(0, 1fr) 145px 130px;
     gap: 10px;
     margin-bottom: 12px;
 }
