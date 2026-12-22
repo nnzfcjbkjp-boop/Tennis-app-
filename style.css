@@ -6502,18 +6502,19 @@ textarea {
         overflow: hidden;
     }
 
-    .registraties-datum-wrapper input[type="date"] {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        height: 40px;
-        padding: 0 4px;
-        font-size: 11px;
-        box-sizing: border-box;
-        appearance: none;
-        -webkit-appearance: none;
-    }
+    #registratiesDatumFilter {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 40px;
+    padding: 0 4px;
+    font-size: 12px;
+    line-height: normal;
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+}
 
     .registraties-datum-placeholder {
         left: 7px;
