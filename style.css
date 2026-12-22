@@ -6682,3 +6682,55 @@ textarea {
         gap: 10px !important;
     }
 }
+
+/* Dashboard - seizoensvoortgang KPI */
+.dashboard-stat-voortgang {
+    align-items: stretch;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 12px;
+    text-align: left;
+}
+
+.dashboard-stat-voortgang .dashboard-stat-label {
+    padding: 0;
+    text-align: left;
+    width: 100%;
+}
+
+.dashboard-stat-voortgang-cijfers {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+}
+
+.dashboard-stat-voortgang-cijfers strong {
+    color: var(--lime);
+    font-size: 21px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.dashboard-stat-voortgang-cijfers span {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.dashboard-stat-voortgang-balk {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,.12);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#dashboardSeizoenBalk {
+    width: 0%;
+    height: 100%;
+    background: var(--lime);
+    border-radius: 20px;
+    transition: width .35s ease;
+}
