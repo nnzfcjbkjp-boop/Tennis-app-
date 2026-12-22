@@ -6432,9 +6432,11 @@ textarea {
 
 /* Mobiele weergave */
 @media screen and (max-width: 480px) {
-    .registraties-filters {
-    grid-template-columns: minmax(0, 1fr) 105px 90px;
+   .registraties-filters {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.9fr);
     gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
     #registratiesZoeken,
