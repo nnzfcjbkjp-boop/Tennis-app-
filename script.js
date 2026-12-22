@@ -3666,6 +3666,7 @@ echteLessen;
 // Alle registraties: chronologisch overzicht met zoeken en filteren
 
 const zoekVeld = document.getElementById("registratiesZoeken");
+const datumFilter = document.getElementById("registratiesDatumFilter");
 const typeFilter = document.getElementById("registratiesTypeFilter");
 
 // Voorkom dat eventlisteners meerdere keren worden toegevoegd
