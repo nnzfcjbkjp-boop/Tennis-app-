@@ -3452,7 +3452,7 @@ let vandaagHtml = "";
     .sort((a, b) => a.tijdstip.localeCompare(b.tijdstip))
     .forEach((les) => {
 
-   const categorie = categorieen.find(
+  const categorie = categorieen.find(
     c => Number(c.id) === Number(les.categorie_id)
 );
 
@@ -3465,16 +3465,18 @@ const naam =
     ? "Privéles"
     : les.type === "groep"
     ? "Groepsles"
-    : les.type === "weersomstandigheden"
-    ? "Weersomstandigheden"
     : les.type === "vakantie"
     ? "Vakantie"
+    : les.type === "weersomstandigheden"
+    ? "Weersomstandigheden"
+    : les.type === "afwezig"
+    ? "Leerling afwezig"
     : les.type === "trainer_afwezig"
     ? "Trainer afwezig"
-    : les.type === "leerling_afwezig"
-    ? "Leerling afwezig"
+    : les.type === "uitgevallen"
+    ? "Uitgevallen"
     : les.type === "uitval"
-    ? "Uitval"
+    ? (les.notitie ? `Uitval: ${esc(les.notitie)}` : "Uitval")
     : "Overige registratie";
         
     vandaagHtml += `
