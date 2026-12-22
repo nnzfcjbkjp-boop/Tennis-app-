@@ -6551,3 +6551,117 @@ textarea {
 }
 
 }
+
+/* =========================================
+   DESKTOP COCKPIT – BASISINDELING
+========================================= */
+
+@media screen and (min-width: 1024px) {
+
+    body {
+        padding: 20px;
+    }
+
+    /* Ruimte voor de zijbalk */
+    .container {
+        width: calc(100% - 270px);
+        max-width: 1400px;
+        margin-left: 250px;
+        margin-right: auto;
+        padding-top: 20px;
+        padding-bottom: 40px;
+    }
+
+    /* Navigatie wordt een zijbalk */
+    .bottom-nav {
+        position: fixed;
+        top: 20px;
+        bottom: 20px;
+        left: 20px;
+        transform: none;
+        width: 200px;
+        max-width: none;
+        height: auto;
+        box-sizing: border-box;
+
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 8px;
+
+        padding: 24px 12px;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 24px;
+
+        box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    }
+
+    .bottom-nav::before {
+        content: "LESADMINISTRATIE";
+        margin: 0 10px 24px;
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: .5px;
+    }
+
+    .nav-item {
+        flex: 0 0 54px;
+        width: 100%;
+        height: 54px;
+        box-sizing: border-box;
+
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+
+        padding: 0 12px;
+        border-radius: 14px;
+    }
+
+    .nav-item small {
+        font-size: 14px;
+    }
+
+    .nav-item.actief {
+        background: rgba(168,240,68,.10);
+        color: var(--lime);
+    }
+
+    .nav-add-button {
+        margin: 8px auto;
+    }
+
+    /* Dashboard krijgt twee kolommen */
+    #scherm-dashboard.app-scherm.actief {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: 20px;
+        align-items: start;
+    }
+
+    #scherm-dashboard > .card {
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+    /* Bovenste dashboardkaart over volledige breedte */
+    #scherm-dashboard > .card:not(.onboarding-checklist):not(.vandaag-card):not(.kalender-card):not(.alle-lessen-card) {
+        grid-column: 1 / -1;
+    }
+
+    /* Volledige breedte */
+    #scherm-dashboard > .onboarding-checklist,
+    #scherm-dashboard > .alle-lessen-card {
+        grid-column: 1 / -1;
+    }
+
+    /* Vandaag links, kalender rechts */
+    #scherm-dashboard > .vandaag-card {
+        grid-column: 1;
+    }
+
+    #scherm-dashboard > .kalender-card {
+        grid-column: 2;
+    }
+}
