@@ -3678,9 +3678,13 @@ const isUitvalRegistratie = les => {
         c => Number(c.id) === Number(les.categorie_id)
     );
 
-    return categorie?.categorie_type === "uitval" ||
-           les.type === "uitval" ||
-           les.type === "vakantie";
+    // Als de categorie bekend is, is het categorie_type leidend
+    if (categorie) {
+        return categorie.categorie_type === "uitval";
+    }
+
+    // Terugvallen op het type bij oudere registraties
+    return !["prive", "groep", "categorie"].includes(les.type);
 };
 
 // Registraties filteren
