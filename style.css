@@ -6932,3 +6932,19 @@ textarea {
         grid-column: 1 / -1;
     }
 }
+
+/* Dashboard: omzetgrafiek en registraties naast elkaar */
+
+@media screen and (min-width: 1024px) {
+
+    #scherm-dashboard > .dashboard-omzet-card {
+        grid-column: 2;
+        grid-row: 3;
+    }
+
+    #scherm-dashboard > .alle-lessen-card {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+}
