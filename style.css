@@ -6949,5 +6949,18 @@ textarea {
         min-width: 0;
         margin-bottom: 0;
     }
+}
 
+/* THEMAKEUZE */
+.thema-instelling-kaart select {
+    flex: 0 0 auto;
+    width: 105px;
+    padding: 9px 10px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
 }
