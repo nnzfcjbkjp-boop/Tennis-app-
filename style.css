@@ -6804,8 +6804,9 @@ textarea {
     font-weight: 800;
 }
 
-/* Vier dashboardkaarten naast elkaar op desktop */
+/* Dashboardkaarten op desktop */
 @media screen and (min-width: 1024px) {
+
     #scherm-dashboard .dashboard-maand-kop {
         display: none;
     }
@@ -6813,5 +6814,10 @@ textarea {
     #scherm-dashboard .dashboard-stats-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
+    }
+
+    #scherm-dashboard > .dashboard-omzet-card {
+        grid-column: 1 / -1;
+        margin-top: 8px;
     }
 }
