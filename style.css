@@ -6430,6 +6430,34 @@ textarea {
     white-space: nowrap;
 }
 
+.registraties-datum-wrapper {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+}
+
+.registraties-datum-wrapper input {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    text-align: left;
+}
+
+.registraties-datum-placeholder {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.registraties-datum-wrapper.heeft-datum .registraties-datum-placeholder {
+    display: none;
+}
+
 /* Mobiele weergave */
 @media screen and (max-width: 480px) {
    .registraties-filters {
