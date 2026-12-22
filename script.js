@@ -3652,147 +3652,105 @@ echteLessen;
     `Alle registraties (${lessen.length})`;
 
 
-// Alle registraties gegroepeerd
+// Alle registraties: chronologisch overzicht met zoeken en filteren
 
-let alleLessenHtml = "";
+const zoekVeld = document.getElementById("registratiesZoeken");
+const typeFilter = document.getElementById("registratiesTypeFilter");
 
-const dagen = {
-    maandag: [],
-    dinsdag: [],
-    woensdag: [],
-    donderdag: [],
-    vrijdag: [],
-    zaterdag: [],
-    zondag: []
-};
+// Voorkom dat eventlisteners meerdere keren worden toegevoegd
+if (zoekVeld && !zoekVeld.dataset.listenerToegevoegd) {
+    zoekVeld.addEventListener("input", updateDashboard);
+    zoekVeld.dataset.listenerToegevoegd = "true";
+}
 
-[...lessen]
-    .reverse()
-    .forEach(les => {
+if (typeFilter && !typeFilter.dataset.listenerToegevoegd) {
+    typeFilter.addEventListener("change", updateDashboard);
+    typeFilter.dataset.listenerToegevoegd = "true";
+}
 
-        const dag =
-            new Date(les.datum)
-                .toLocaleDateString(
-                    "nl-NL",
-                    {
-                        weekday: "long"
-                    }
-                )
-                .toLowerCase();
+const zoekterm = zoekVeld?.value.trim().toLowerCase() || "";
+const gekozenType = typeFilter?.value || "alles";
 
-        if (dagen[dag]) {
+// Bepalen of een registratie les of uitval is
+const isUitvalRegistratie = les => {
 
-            dagen[dag].push(les);
-        }
-    });
-
-Object.entries(dagen)
-.forEach(([dag, dagLessen]) => {
-
-dagLessen.sort((a, b) => {
-
-    return new Date(
-        b.datum + "T" + (b.tijdstip || "00:00")
-    ) - new Date(
-        a.datum + "T" + (a.tijdstip || "00:00")
+    const categorie = categorieen.find(
+        c => Number(c.id) === Number(les.categorie_id)
     );
 
-});
-    
-    alleLessenHtml += `
+    return categorie?.categorie_type === "uitval" ||
+           les.type === "uitval" ||
+           les.type === "vakantie";
+};
 
-        <div
-            class="dag-header"
-            onclick="toggleDag('${dag}')">
+// Registraties filteren
+const gefilterdeRegistraties = lessen
+    .filter(les => {
 
-            ${openDagen[dag] ? "▼" : "▶"}
+        const isUitval = isUitvalRegistratie(les);
 
-            ${dag.charAt(0).toUpperCase() + dag.slice(1)}
+        if (gekozenType === "les" && isUitval) return false;
+        if (gekozenType === "uitval" && !isUitval) return false;
 
-            (${dagLessen.length})
+        const naam = les.categorie_naam || les.type || "";
 
-        </div>
+        const datum = les.datum
+            ? formatteerDatum(les.datum)
+            : "";
 
-    `;
+        const zoekTekst =
+            `${naam} ${les.type || ""} ${les.datum || ""} ${datum} ${les.tijdstip || ""}`
+                .toLowerCase();
 
-    if (!openDagen[dag]) {
+        return zoekTekst.includes(zoekterm);
+    })
+    .sort((a, b) => {
 
-        return;
-    }
+        const datumA = `${a.datum || ""}T${a.tijdstip || "00:00"}`;
+        const datumB = `${b.datum || ""}T${b.tijdstip || "00:00"}`;
 
-    let vorigeDatum = "";
+        return datumB.localeCompare(datumA);
+    });
 
-    dagLessen.forEach(les => {
+// Titel bijwerken
+document.getElementById("alleLessenTitel").innerText =
+    `Alle registraties (${gefilterdeRegistraties.length})`;
 
-        if (les.datum !== vorigeDatum) {
+// Registraties weergeven
+let alleLessenHtml = "";
 
-alleLessenHtml += `
+gefilterdeRegistraties.forEach(les => {
 
-<div
-    class="datum-header"
-    onclick="toggleDatum('${les.datum}')">
-
-    ${openDatums[les.datum] ? "▼" : "▶"}
-
-    📅 ${formatteerDatum(les.datum)}
-
-</div>
-
-`;
-            vorigeDatum = les.datum;
-         
-        }
-        
-if (!openDatums[les.datum]) {
-
-    return;
-
-}
-        
-const naam =
-    les.categorie_naam
-    ? esc(les.categorie_naam)
+    const naam = les.categorie_naam
+        ? esc(les.categorie_naam)
         : les.type === "prive"
         ? "🎾 Privéles"
         : les.type === "groep"
         ? "👥 Groepsles"
-        : les.type === "weersomstandigheden"
-        ? "🌧️ Weer"
         : les.type === "vakantie"
         ? "🏖️ Vakantie"
-        : les.type === "trainer_afwezig"
-        ? "🚫 Trainer afwezig"
-        : "🙃 Leerling afwezig";
+        : "Registratie";
 
+    alleLessenHtml += `
+        <div class="les-item-compact">
+            <span class="les-tijdstip">
+                ${les.tijdstip || ""}
+            </span>
 
-      alleLessenHtml += `
-
-<div class="les-item-compact">
-
-    <span class="les-tijdstip">
-        ${les.tijdstip}
-    </span>
-
-    <div class="les-info">
-
-        <span class="les-naam">
-            ${naam}
-        </span>
-
-    </div>
-
-</div>
-
-`;
-        
-    });
-
+            <div class="les-info">
+                <span class="les-naam">${naam}</span>
+                <span class="les-datum">
+                    ${formatteerDatum(les.datum)}
+                </span>
+            </div>
+        </div>
+    `;
 });
-     
-document.getElementById("alleLessenLijst").innerHTML =
-    alleLessenHtml;
 
-// Uitklapbare weergave Alle lessen
+document.getElementById("alleLessenLijst").innerHTML =
+    alleLessenHtml || "<p>Geen registraties gevonden.</p>";
+
+// Uitklapbare weergave
 document.getElementById("alleLessenInhoud").style.display =
     alleLessenOpen ? "block" : "none";
 
