@@ -15,6 +15,19 @@
     --success: #4CAF50;
 }
 
+/* LICHT THEMA */
+:root[data-theme="light"] {
+    --bg: #EDF4FA;
+    --card: #FFFFFF;
+    --card-hover: #DCEAF5;
+    --lime: #A3E635;
+    --blue: #24496A;
+    --text: #172D43;
+    --text-secondary: #64748B;
+    --danger: #DC4545;
+    --success: #2E8B57;
+}
+
 html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
