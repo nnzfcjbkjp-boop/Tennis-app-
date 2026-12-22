@@ -3507,7 +3507,9 @@ let vandaagHtml = "";
     c => Number(c.id) === Number(les.categorie_id)
 );
 
-const naam = les.categorie_naam
+const naam = les.type === "vakantie"
+    ? "Vakantie"
+    : les.categorie_naam
     ? esc(les.categorie_naam)
     : categorie?.naam
     ? esc(categorie.naam)
@@ -3521,8 +3523,6 @@ const naam = les.categorie_naam
     ? "Weersomstandigheden"
     : les.type === "trainer_afwezig"
     ? "Trainer afwezig"
-    : les.type === "vakantie"
-    ? "Vakantie"
     : les.type === "uitgevallen"
     ? "Uitgevallen"
     : les.type === "uitval"
