@@ -55,6 +55,7 @@ let kalenderMaand = kalenderNu.getMonth();
 let geselecteerdeKalenderDatum = datumNaarString(kalenderNu);
 let kalenderOpen = true;
 let kalenderWeergave = "week";
+let kalenderVandaagBeheerOpen = false;
 
 // Dashboard maandselectie
 const dashboardNu = new Date();
@@ -2550,6 +2551,24 @@ function tekenKalenderDagoverzicht() {
             ${datumTekst.charAt(0).toUpperCase() + datumTekst.slice(1)}
         </div>
     `;
+
+    // Vandaag niet dubbel tonen op het dashboard
+if (
+    geselecteerdeKalenderDatum === vandaag() &&
+    !kalenderVandaagBeheerOpen
+) {
+    html += `
+        <button
+            type="button"
+            class="kalender-vandaag-beheer-knop"
+            onclick="toggleKalenderVandaagBeheer()">
+            Dagbeheer tonen
+        </button>
+    `;
+
+    overzicht.innerHTML = html;
+    return;
+}
 
     if (dagLessen.length === 0 && dagActiviteiten.length === 0) {
         html += `<div class="kalender-leeg">Geen registraties op deze dag.</div>`;
