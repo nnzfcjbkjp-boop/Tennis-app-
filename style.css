@@ -1305,10 +1305,10 @@ box-shadow: 0 5px 14px rgba(0,0,0,.08);
     width: 100%;
     min-height: 44px;
     padding: 10px 14px;
-    border: 1px solid rgba(255, 255, 255, .15);
+    border: 1px solid rgba(100, 116, 139, .25);
     border-radius: 13px;
     background: transparent;
-    color: #B8C3DD;
+    color: var(--text);
     font-size: 14px;
     font-weight: 700;
 }
