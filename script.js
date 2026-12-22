@@ -3743,15 +3743,31 @@ gefilterdeRegistraties.forEach(les => {
     console.log("CONTROLE REGISTRATIE:", les);
 }
     
-    const naam = les.categorie_naam
-        ? esc(les.categorie_naam)
-        : les.type === "prive"
-        ? "🎾 Privéles"
-        : les.type === "groep"
-        ? "👥 Groepsles"
-        : les.type === "vakantie"
-        ? "🏖️ Vakantie"
-        : "Registratie";
+    const categorie = categorieen.find(
+    c => Number(c.id) === Number(les.categorie_id)
+);
+
+const naam = les.categorie_naam
+    ? esc(les.categorie_naam)
+    : categorie?.naam
+    ? esc(categorie.naam)
+    : les.type === "prive"
+    ? "🎾 Privéles"
+    : les.type === "groep"
+    ? "👥 Groepsles"
+    : les.type === "afwezig"
+    ? "Leerling afwezig"
+    : les.type === "weersomstandigheden"
+    ? "Weersomstandigheden"
+    : les.type === "trainer_afwezig"
+    ? "Trainer afwezig"
+    : les.type === "vakantie"
+    ? "Vakantie"
+    : les.type === "uitgevallen"
+    ? "Uitgevallen"
+    : les.type === "uitval"
+    ? "Uitval"
+    : "Overige registratie";
 
     alleLessenHtml += `
         <div class="les-item-compact">
