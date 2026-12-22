@@ -3456,26 +3456,17 @@ let vandaagHtml = "";
     c => Number(c.id) === Number(les.categorie_id)
 );
 
-const naam =
-    les.categorie_naam
-    ? esc(les.categorie_naam)
-    : categorie?.naam
-    ? esc(categorie.naam)
+const naam = les.type === "afwezig"
+    ? "Leerling afwezig"
+    : les.type === "weersomstandigheden"
+    ? "Weersomstandigheden"
     : les.type === "prive"
     ? "Privéles"
     : les.type === "groep"
     ? "Groepsles"
-    : les.type === "afwezig"
-    ? "Leerling afwezig"
-    : les.type === "weersomstandigheden"
-    ? "Weersomstandigheden"
-    : les.type === "trainer_afwezig"
-    ? "Trainer afwezig"
     : les.type === "vakantie"
     ? "Vakantie"
-    : les.type === "uitval"
-    ? "Uitval"
-    : "Overige registratie";
+    : les.categorie_naam || categorie?.naam || "Overige registratie";
         
     vandaagHtml += `
         <div class="les-item-compact">
