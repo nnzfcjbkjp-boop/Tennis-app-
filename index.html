@@ -395,10 +395,11 @@
 
    <div class="registraties-datum-wrapper">
     <span class="registraties-datum-placeholder">Datum</span>
-    <input
-        type="date"
-        id="registratiesDatumFilter"
-        aria-label="Filter op datum">
+   <input
+    type="date"
+    id="registratiesDatumFilter"
+    aria-label="Filter op datum"
+    onchange="this.parentElement.classList.toggle('heeft-datum', this.value !== '')">
 </div>
 
     <select id="registratiesTypeFilter">
