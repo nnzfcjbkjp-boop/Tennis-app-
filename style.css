@@ -6674,3 +6674,11 @@ textarea {
         grid-column: 2;
     }
 }
+
+@media screen and (max-width: 768px) {
+    #scherm-dashboard .dashboard-stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+}
