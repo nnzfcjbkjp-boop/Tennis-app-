@@ -6543,10 +6543,11 @@ textarea {
         line-height: 1.2 !important;
     }
 
-    #registratiesDatumFilter::-webkit-datetime-edit,
-    #registratiesDatumFilter::-webkit-date-and-time-value {
-        font-size: 10px !important;
-        line-height: 1.2 !important;
-    }
+   #registratiesDatumFilter::-webkit-datetime-edit,
+#registratiesDatumFilter::-webkit-date-and-time-value {
+    font-size: 10px !important;
+    line-height: 40px !important;
+    height: 40px;
+}
 
 }
