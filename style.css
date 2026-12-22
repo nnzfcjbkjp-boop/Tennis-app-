@@ -6959,3 +6959,11 @@ textarea {
     font-weight: 600;
     cursor: pointer;
 }
+
+/* FLOATING MENU - LICHT THEMA */
+:root[data-theme="light"] #fabMenu .fab-item:not(.fab-les) {
+    background: var(--card-hover);
+    border: 1px solid rgba(100, 116, 139, .18);
+    color: var(--text);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .10);
+}
