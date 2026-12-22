@@ -3735,12 +3735,12 @@ let alleLessenHtml = "";
 
 gefilterdeRegistraties.forEach(les => {
 
-    console.log("REGISTRATIE OVERZICHT:", {
-    datum: les.datum,
-    tijd: les.tijdstip,
-    type: les.type,
-    categorie_naam: les.categorie_naam
-});
+    if (
+    les.datum === "2026-12-07" ||
+    les.datum === "2026-10-30"
+) {
+    console.log("CONTROLE REGISTRATIE:", les);
+}
     
     const naam = les.categorie_naam
         ? esc(les.categorie_naam)
