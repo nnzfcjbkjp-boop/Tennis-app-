@@ -385,15 +385,20 @@
 
         <div id="alleLessenInhoud" style="display:none;">
 
-    <div class="registraties-filters">
+   <div class="registraties-filters">
 
-        <input
-            type="search"
-            id="registratiesZoeken"
-            placeholder="Zoek op categorie of datum..."
-            autocomplete="off">
+    <input
+        type="search"
+        id="registratiesZoeken"
+        placeholder="Zoek op categorie..."
+        autocomplete="off">
 
-        <select id="registratiesTypeFilter">
+    <input
+        type="date"
+        id="registratiesDatumFilter"
+        aria-label="Filter op datum">
+
+    <select id="registratiesTypeFilter">
             <option value="alles">Alles</option>
             <option value="les">Lessen</option>
             <option value="uitval">Uitval</option>
