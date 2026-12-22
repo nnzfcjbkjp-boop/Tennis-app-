@@ -6899,3 +6899,36 @@ textarea {
         font-size: 11px;
     }
 }
+
+/* FINANCIËN – DASHBOARDINDELING */
+
+@media screen and (min-width: 1024px) {
+
+    #scherm-financien.app-scherm.actief {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        column-gap: 20px;
+        row-gap: 12px;
+        align-items: start;
+    }
+
+    #scherm-financien > .finance-header-card {
+        grid-column: 1 / -1;
+    }
+
+    #scherm-financien > .dashboard-omzet-card {
+        grid-column: 2;
+        grid-row: 2;
+        min-width: 0;
+    }
+
+    #scherm-financien > .alle-lessen-card {
+        grid-column: 1;
+        grid-row: 2;
+        min-width: 0;
+    }
+
+    #scherm-financien > .finance-section {
+        grid-column: 1 / -1;
+    }
+}
