@@ -6816,10 +6816,11 @@ textarea {
         gap: 12px;
     }
 
-    #scherm-dashboard > .dashboard-omzet-card {
-        grid-column: 1 / -1;
-        margin-top: 8px;
-    }
+  #scherm-dashboard > .dashboard-omzet-card {
+    grid-column: 2;
+    margin-top: 0;
+    align-self: start;
+}
 }
 
 /* Dashboard: omzetgrafiek */
