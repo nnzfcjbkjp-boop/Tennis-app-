@@ -6651,10 +6651,19 @@ textarea {
     }
 
     /* Volledige breedte */
-    #scherm-dashboard > .onboarding-checklist,
-    #scherm-dashboard > .alle-lessen-card {
-        grid-column: 1 / -1;
-    }
+    #scherm-dashboard > .onboarding-checklist {
+    grid-column: 1 / -1;
+}
+
+/* Registraties onder Vandaag */
+#scherm-dashboard > .alle-lessen-card {
+    grid-column: 1;
+}
+
+/* Bij openklappen volledige breedte */
+#scherm-dashboard > .alle-lessen-card:has(#alleLessenInhoud[style*="block"]) {
+    grid-column: 1 / -1;
+}
 
     /* Vandaag links, kalender rechts */
     #scherm-dashboard > .vandaag-card {
