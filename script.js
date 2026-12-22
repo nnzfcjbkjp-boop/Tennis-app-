@@ -3465,18 +3465,16 @@ const naam =
     ? "Privéles"
     : les.type === "groep"
     ? "Groepsles"
-    : les.type === "vakantie"
-    ? "Vakantie"
-    : les.type === "weersomstandigheden"
-    ? "Weersomstandigheden"
     : les.type === "afwezig"
     ? "Leerling afwezig"
+    : les.type === "weersomstandigheden"
+    ? "Weersomstandigheden"
     : les.type === "trainer_afwezig"
     ? "Trainer afwezig"
-    : les.type === "uitgevallen"
-    ? "Uitgevallen"
+    : les.type === "vakantie"
+    ? "Vakantie"
     : les.type === "uitval"
-    ? (les.notitie ? `Uitval: ${esc(les.notitie)}` : "Uitval")
+    ? "Uitval"
     : "Overige registratie";
         
     vandaagHtml += `
