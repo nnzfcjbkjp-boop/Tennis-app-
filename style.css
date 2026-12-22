@@ -2414,8 +2414,8 @@ body {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    background: #19264A;
-    border-top: 1px solid rgba(255, 255, 255, .08);
+    background: var(--card);
+    border-top: 1px solid rgba(100, 116, 139, .20);
     z-index: 1000;
 }
 
@@ -2424,7 +2424,7 @@ body {
     height: 100%;
     border: none;
     background: transparent;
-    color: #B8C3DD;
+    color: var(--text-secondary);
     display: flex;
     flex-direction: column;
     justify-content: center;
