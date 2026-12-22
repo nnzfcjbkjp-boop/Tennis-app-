@@ -4107,6 +4107,98 @@ tekenKalender();
 
 renderOnboardingChecklist();
 
+updateDashboardOmzetGrafiek();
+
+}
+
+function updateDashboardOmzetGrafiek() {
+
+    const grafiek = document.getElementById("dashboardOmzetGrafiek");
+    if (!grafiek) return;
+
+    const vandaagString = vandaag();
+    const vandaagDatum = new Date(vandaagString + "T12:00:00");
+
+    const maanden = [];
+
+    // Laatste 6 maanden, inclusief huidige maand
+    for (let i = 5; i >= 0; i--) {
+        const datum = new Date(
+            vandaagDatum.getFullYear(),
+            vandaagDatum.getMonth() - i,
+            1
+        );
+
+        const sleutel =
+            `${datum.getFullYear()}-${String(datum.getMonth() + 1).padStart(2, "0")}`;
+
+        maanden.push({
+            sleutel,
+            naam: datum.toLocaleDateString("nl-NL", {
+                month: "short"
+            }),
+            omzet: 0
+        });
+    }
+
+    // Alleen betaalde, echte lessen tot en met vandaag
+    lessen.forEach(les => {
+
+        if (!les.datum || les.datum > vandaagString) return;
+        if (!isBetaaldeLes(les)) return;
+
+        let isEchteLes = false;
+
+        if (["prive", "groep"].includes(les.type)) {
+            isEchteLes = true;
+        } else if (les.type === "categorie") {
+
+            const categorie = categorieen.find(
+                c => Number(c.id) === Number(les.categorie_id)
+            );
+
+            isEchteLes = categorie?.categorie_type === "les";
+        }
+
+        if (!isEchteLes) return;
+
+        const maand = maanden.find(
+            m => m.sleutel === les.datum.substring(0, 7)
+        );
+
+        if (maand) {
+            maand.omzet += Number(les.tarief) || 0;
+        }
+    });
+
+    const hoogsteOmzet = Math.max(
+        ...maanden.map(maand => maand.omzet),
+        1
+    );
+
+    grafiek.innerHTML = `
+        <div class="dashboard-omzet-grafiek">
+            ${maanden.map(maand => {
+
+                const hoogte = (maand.omzet / hoogsteOmzet) * 100;
+
+                return `
+                    <div class="dashboard-omzet-maand">
+                        <strong>${euro(maand.omzet)}</strong>
+
+                        <div class="dashboard-omzet-balk-container">
+                            <div
+                                class="dashboard-omzet-balk"
+                                style="height: ${hoogte}%">
+                            </div>
+                        </div>
+
+                        <span>${maand.naam}</span>
+                    </div>
+                `;
+            }).join("")}
+        </div>
+    `;
 }
 
 // =========================
