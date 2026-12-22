@@ -3735,6 +3735,13 @@ let alleLessenHtml = "";
 
 gefilterdeRegistraties.forEach(les => {
 
+    console.log("REGISTRATIE OVERZICHT:", {
+    datum: les.datum,
+    tijd: les.tijdstip,
+    type: les.type,
+    categorie_naam: les.categorie_naam
+});
+    
     const naam = les.categorie_naam
         ? esc(les.categorie_naam)
         : les.type === "prive"
