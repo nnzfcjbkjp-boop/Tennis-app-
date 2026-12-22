@@ -6821,3 +6821,68 @@ textarea {
         margin-top: 8px;
     }
 }
+
+/* Dashboard: omzetgrafiek */
+
+.dashboard-omzet-grafiek {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+    margin-top: 24px;
+}
+
+.dashboard-omzet-maand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.dashboard-omzet-maand strong {
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.dashboard-omzet-balk-container {
+    width: 100%;
+    max-width: 54px;
+    height: 140px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+}
+
+.dashboard-omzet-balk {
+    width: 100%;
+    min-height: 0;
+    background: var(--lime);
+    border-radius: 8px;
+    transition: height 0.3s ease;
+}
+
+.dashboard-omzet-maand span {
+    font-size: 13px;
+    font-weight: 650;
+    text-transform: capitalize;
+    color: var(--text);
+}
+
+@media screen and (max-width: 600px) {
+    .dashboard-omzet-grafiek {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px 10px;
+    }
+
+    .dashboard-omzet-balk-container {
+        height: 100px;
+    }
+
+    .dashboard-omzet-maand strong {
+        font-size: 11px;
+    }
+}
