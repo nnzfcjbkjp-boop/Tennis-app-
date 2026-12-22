@@ -6464,3 +6464,28 @@ textarea {
     flex: 0.9 1 0;
     min-width: 0;
 }
+
+   .registraties-datum-wrapper {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.registraties-datum-wrapper input {
+    width: 100%;
+    margin: 0;
+}
+
+.registraties-datum-placeholder {
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 12px;
+    pointer-events: none;
+}
+
+   .registraties-datum-wrapper.heeft-datum .registraties-datum-placeholder {
+    display: none;
+}
