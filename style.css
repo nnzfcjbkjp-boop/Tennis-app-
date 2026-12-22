@@ -6453,6 +6453,8 @@ textarea {
 }
 
 #registratiesDatumFilter {
+    font-size: 11px;
+    padding: 0 4px;
     flex: 1 1 0;
     min-width: 0;
     max-width: 100%;
