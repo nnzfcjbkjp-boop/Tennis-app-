@@ -6735,26 +6735,29 @@ textarea {
     transition: width .35s ease;
 }
 
-/* Dagbeheer knop */
+/* Subtiele dagbeheerknop */
 .kalender-vandaag-beheer-knop {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    margin: 12px 0;
-    padding: 11px 16px;
+    width: auto;
+    margin: 8px 0 2px;
+    padding: 5px 10px;
 
-    background: rgba(168, 240, 68, 0.07);
-    border: 1px solid rgba(168, 240, 68, 0.25);
-    border-radius: 12px;
+    background: rgba(168, 240, 68, 0.05);
+    border: 1px solid rgba(168, 240, 68, 0.16);
+    border-radius: 8px;
 
     color: var(--lime);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
+    font-size: 11px;
+    font-weight: 600;
 
     cursor: pointer;
-    transition: background .2s ease, border-color .2s ease;
+    transition: background .2s ease;
+}
+
+.kalender-vandaag-beheer-knop:hover {
+    background: rgba(168, 240, 68, 0.12);
 }
 
 .kalender-vandaag-beheer-knop:hover {
