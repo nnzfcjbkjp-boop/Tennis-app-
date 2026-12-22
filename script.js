@@ -3532,9 +3532,11 @@ const naam = les.categorie_naam
     vandaagHtml += `
         <div class="les-item-compact">
 
-            <span class="vandaag-tijd">
-                ${les.tijdstip}
-            </span>
+           ${les.type !== "vakantie" ? `
+    <span class="vandaag-tijd">
+        ${les.tijdstip}
+    </span>
+` : ""}
 
             <span class="vandaag-type">
                 ${naam}
