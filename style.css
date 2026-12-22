@@ -6475,28 +6475,44 @@ textarea {
     white-space: nowrap;
 }
 
-/* Mobiele weergave */
 @media screen and (max-width: 480px) {
 
     .registraties-filters {
-        display: flex;
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.9fr);
         gap: 6px;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
     }
 
     #registratiesZoeken {
-        flex: 1.3 1 0;
-        font-size: 12px;
+        min-width: 0;
+        width: 100%;
+        height: 40px;
         padding: 0 7px;
+        font-size: 12px;
     }
 
     .registraties-datum-wrapper {
-        flex: 1 1 0;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        flex: none;
+        overflow: hidden;
     }
 
-    .registraties-datum-wrapper input {
+    .registraties-datum-wrapper input[type="date"] {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
         height: 40px;
         padding: 0 4px;
         font-size: 11px;
+        box-sizing: border-box;
+        appearance: none;
+        -webkit-appearance: none;
     }
 
     .registraties-datum-placeholder {
@@ -6505,7 +6521,8 @@ textarea {
     }
 
     #registratiesTypeFilter {
-        flex: 0.9 1 0;
+        width: 100%;
+        min-width: 0;
         height: 40px;
         padding: 0 7px;
         font-size: 12px;
