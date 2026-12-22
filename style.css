@@ -1833,7 +1833,7 @@ hr {
 
 /* Vandaag geregistreerd verbergen */
 .vandaag-card {
-    display: none;
+    display: block;
 }
 
 .alle-lessen-card .kalender-kop {
