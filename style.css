@@ -4835,8 +4835,8 @@ textarea[id^="kalender-notitie-"] {
 }
 
 .seizoen-kpi-card {
-    background: #1c2b49;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+    border: 1px solid rgba(100, 116, 139, .15);
     border-radius: 14px;
     padding: 18px;
     display: flex;
@@ -4846,20 +4846,20 @@ textarea[id^="kalender-notitie-"] {
 }
 
 .seizoen-kpi-card span {
-    color: #aab8d0;
+    color: var(--lime);
     font-size: 13px;
     font-weight: 500;
 }
 
 .seizoen-kpi-card strong {
-    color: #a5f044;
+    color: var(--lime);
     font-size: 28px;
     font-weight: 700;
     line-height: 1.2;
 }
 
 .seizoen-kpi-card small {
-    color: #8797b2;
+    color: var(--text-secondary);
     font-size: 12px;
 }
 
@@ -4921,12 +4921,8 @@ textarea[id^="kalender-notitie-"] {
     margin-top: 7px;
     padding: 9px 12px;
     border-radius: 12px;
-    background: linear-gradient(
-        135deg,
-        #26385f,
-        #1e2d50
-    );
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--card-hover);
+    border: 1px solid rgba(100, 116, 139, .15);
     font-size: 13px;
 }
 
@@ -4938,12 +4934,12 @@ textarea[id^="kalender-notitie-"] {
 }
 
 .dag-header-info span {
-    color: #ffffff;
+    color: var(--text);
     font-weight: 700;
 }
 
 .dag-header-info strong {
-    color: #a5f044;
+    color: var(--lime);
     font-size: 12px;
 }
 
@@ -4954,8 +4950,8 @@ textarea[id^="kalender-notitie-"] {
     height: 5px;
     overflow: hidden;
     border-radius: 999px;
-    background: #172541;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+    background: rgba(100, 116, 139, .22);
+    box-shadow: none;
 }
 
 .dag-voortgang-balk {
@@ -5055,13 +5051,10 @@ textarea[id^="kalender-notitie-"] {
     padding: 14px;
     box-sizing: border-box;
 
-    border: 1px solid rgba(255,255,255,.07);
+    border: 1px solid rgba(100, 116, 139, .15);
     border-radius: 19px;
 
-    background: linear-gradient(
-        145deg,
-        #293B68,
-        #22335B
+    background: var(--card-hover);
     );
 
     color: var(--text);
