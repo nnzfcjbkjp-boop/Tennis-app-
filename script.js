@@ -2558,7 +2558,7 @@ function tekenKalenderDagoverzicht() {
     `;
 
   // Dagbeheer voor vandaag tonen of verbergen
-if (geselecteerdeKalenderDatum === vandaag()) {
+ {
 
     html += `
         <button
