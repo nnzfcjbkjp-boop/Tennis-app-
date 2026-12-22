@@ -832,7 +832,9 @@ box-shadow: 0 5px 14px rgba(0,0,0,.08);
     bottom: 100px;
     padding: 12px;
     border-radius: 16px;
-    background: #24335F;
+    background: var(--card);
+    border: 1px solid rgba(100, 116, 139, .18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
 }
 
 /* 14. POPUPS EN OVERLAY */
@@ -891,6 +893,7 @@ box-shadow: 0 5px 14px rgba(0,0,0,.08);
     text-align: center;
     font-size: 22px;
     font-weight: 800;
+    color: var(--text);
 }
 
 .popup-close {
@@ -900,7 +903,7 @@ box-shadow: 0 5px 14px rgba(0,0,0,.08);
     border: 1px solid rgba(255, 255, 255, .15);
     border-radius: 18px;
     background: transparent;
-    color: #B8C3DD;
+    color: var(--text-secondary);
     font-size: 15px;
     font-weight: 700;
 }
@@ -939,6 +942,7 @@ box-shadow: 0 5px 14px rgba(0,0,0,.08);
     margin: 0;
     font-size: 13px;
     line-height: 1.2;
+    color: var(--text-secondary);
 }
 
 #fabSubMenu .blok-field input,
@@ -1294,7 +1298,7 @@ box-shadow: 0 5px 14px rgba(0,0,0,.08);
     border: none;
     border-radius: 13px;
     background: #38a35d;
-    color: #ffffff;
+    color: #172D43;
     font-size: 14px;
     font-weight: 700;
     box-shadow: none;
