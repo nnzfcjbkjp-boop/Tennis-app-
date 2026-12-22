@@ -4218,8 +4218,8 @@ textarea[id^="kalender-notitie-"] {
 
 #scherm-financien .finance-header-card {
     padding: 20px;
-    background:
-        linear-gradient(145deg, #1d2b50, #19264A);
+    background: var(--card-hover);
+    border: 1px solid rgba(100, 116, 139, .15);
 }
 
 #scherm-financien .finance-subtitle {
