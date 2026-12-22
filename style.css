@@ -6527,9 +6527,9 @@ textarea {
         padding: 0 7px;
         font-size: 10px;
     }
+    }
     
     .registraties-datum-placeholder,
 #registratiesZoeken::placeholder {
     font-size: 10px;
-}
 }
