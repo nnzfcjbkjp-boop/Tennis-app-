@@ -6647,9 +6647,9 @@ textarea {
     }
 
     /* Bovenste dashboardkaart over volledige breedte */
-    #scherm-dashboard > .card:not(.onboarding-checklist):not(.vandaag-card):not(.kalender-card):not(.alle-lessen-card) {
-        grid-column: 1 / -1;
-    }
+   #scherm-dashboard > .card:not(.onboarding-checklist):not(.vandaag-card):not(.kalender-card):not(.alle-lessen-card):not(.dashboard-omzet-card) {
+    grid-column: 1 / -1;
+}
 
     /* Volledige breedte */
     #scherm-dashboard > .onboarding-checklist {
