@@ -1212,6 +1212,31 @@ if (kpiPercentage) {
     kpiPercentage.textContent = `${percentage}%`;
 }
 
+    // Dashboard voortgangskaart bijwerken
+const dashboardVoortgang =
+    document.getElementById("dashboardSeizoenVoortgang");
+
+const dashboardPercentage =
+    document.getElementById("dashboardSeizoenPercentage");
+
+const dashboardBalk =
+    document.getElementById("dashboardSeizoenBalk");
+
+if (dashboardVoortgang) {
+    dashboardVoortgang.textContent =
+        `${totaal} / ${seizoenDoel}`;
+}
+
+if (dashboardPercentage) {
+    dashboardPercentage.textContent =
+        `${percentage}%`;
+}
+
+if (dashboardBalk) {
+    dashboardBalk.style.width =
+        `${Math.min(100, percentage)}%`;
+}
+
     document.getElementById("seizoenTotaalAantal").textContent = totaal;
 
     document.getElementById("seizoenTotaalDoel").textContent =
