@@ -2505,6 +2505,11 @@ gewijzigdeLes = {
     toonMelding("Registratie bijgewerkt.");
 }
 
+function toggleKalenderVandaagBeheer() {
+    kalenderVandaagBeheerOpen = !kalenderVandaagBeheerOpen;
+    tekenKalenderDagoverzicht();
+}
+
 function tekenKalenderDagoverzicht() {
     const overzicht = document.getElementById("kalenderDagoverzicht");
 
