@@ -6470,6 +6470,26 @@ textarea {
     color: var(--text);
 }
 
+.registraties-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 145px 130px;
+    gap: 10px;
+}
+
+.registraties-datum-wrapper {
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
+    max-width: 145px;
+    box-sizing: border-box;
+    flex: none;
+}
+
+#registratiesTypeFilter {
+    grid-column: 3;
+    min-width: 0;
+}
+
 /* Mobiele weergave */
 @media screen and (max-width: 480px) {
 
