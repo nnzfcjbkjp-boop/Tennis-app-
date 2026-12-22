@@ -3736,12 +3736,6 @@ let alleLessenHtml = "";
 
 gefilterdeRegistraties.forEach(les => {
 
-    if (
-    les.datum === "2026-12-07" ||
-    les.datum === "2026-10-30"
-) {
-    console.log("CONTROLE REGISTRATIE:", les);
-}
     
     const categorie = categorieen.find(
     c => Number(c.id) === Number(les.categorie_id)
@@ -4058,6 +4052,12 @@ renderOnboardingChecklist();
 // =========================
 // Helpers
 // =========================
+function verwijderEmoji(waarde) {
+    return String(waarde ?? "")
+        .replace(/[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Regional_Indicator}\p{Emoji_Modifier}\uFE0F\u200D]/gu, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
 
 function esc(waarde) {
     return String(waarde ?? "").replace(/[&<>"']/g, teken => ({
