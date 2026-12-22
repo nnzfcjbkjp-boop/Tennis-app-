@@ -384,7 +384,25 @@
 </div>
 
         <div id="alleLessenInhoud" style="display:none;">
-            <div id="alleLessenLijst"></div>
+
+    <div class="registraties-filters">
+
+        <input
+            type="search"
+            id="registratiesZoeken"
+            placeholder="Zoek op categorie of datum..."
+            autocomplete="off">
+
+        <select id="registratiesTypeFilter">
+            <option value="alles">Alle registraties</option>
+            <option value="les">Lessen</option>
+            <option value="uitval">Uitval</option>
+            <option value="activiteit">Activiteiten</option>
+        </select>
+
+    </div>
+
+    <div id="alleLessenLijst"></div>
 
             <button class="alles-reset-button"
                     onclick="resetAlleLessen()">
