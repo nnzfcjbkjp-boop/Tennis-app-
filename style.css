@@ -6801,8 +6801,10 @@ textarea {
 
 .vandaag-vakantie {
     font-weight: 800;
+}
 
-    /* Vier dashboardkaarten naast elkaar op desktop */
+/* Vier dashboardkaarten naast elkaar op desktop */
+@media screen and (min-width: 1024px) {
     #scherm-dashboard .dashboard-maand-kop {
         display: none;
     }
