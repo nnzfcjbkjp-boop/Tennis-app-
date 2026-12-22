@@ -6933,18 +6933,26 @@ textarea {
     }
 }
 
-/* Dashboard: omzetgrafiek en registraties naast elkaar */
+/* Dashboard: logische kolommen */
 
 @media screen and (min-width: 1024px) {
 
-    #scherm-dashboard > .dashboard-omzet-card {
-        grid-column: 2;
-        grid-row: 3;
+    #scherm-dashboard > .vandaag-card {
+        grid-column: 1;
     }
 
     #scherm-dashboard > .alle-lessen-card {
         grid-column: 1;
-        grid-row: 3;
+        grid-row: auto;
+    }
+
+    #scherm-dashboard > .kalender-card {
+        grid-column: 2;
+    }
+
+    #scherm-dashboard > .dashboard-omzet-card {
+        grid-column: 2;
+        grid-row: auto;
     }
 
 }
