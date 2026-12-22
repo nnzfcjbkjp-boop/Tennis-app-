@@ -2557,22 +2557,24 @@ function tekenKalenderDagoverzicht() {
         </div>
     `;
 
-    // Vandaag niet dubbel tonen op het dashboard
-if (
-    geselecteerdeKalenderDatum === vandaag() &&
-    !kalenderVandaagBeheerOpen
-) {
+  // Dagbeheer voor vandaag tonen of verbergen
+if (geselecteerdeKalenderDatum === vandaag()) {
+
     html += `
         <button
             type="button"
             class="kalender-vandaag-beheer-knop"
             onclick="toggleKalenderVandaagBeheer()">
-            Dagbeheer tonen
+            ${kalenderVandaagBeheerOpen
+                ? "Dagbeheer verbergen"
+                : "Dagbeheer tonen"}
         </button>
     `;
 
-    overzicht.innerHTML = html;
-    return;
+    if (!kalenderVandaagBeheerOpen) {
+        overzicht.innerHTML = html;
+        return;
+    }
 }
 
     if (dagLessen.length === 0 && dagActiviteiten.length === 0) {
