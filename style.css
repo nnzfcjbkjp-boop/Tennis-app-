@@ -6765,3 +6765,26 @@ textarea {
 .kalender-vandaag-beheer-knop:active {
     transform: scale(0.99);
 }
+
+/* Dashboard KPI-kaarten: uniforme tekstuitlijning */
+#scherm-dashboard .dashboard-stat:not(.dashboard-stat-voortgang) {
+    align-items: flex-start;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 12px;
+    text-align: left;
+}
+
+#scherm-dashboard .dashboard-stat:not(.dashboard-stat-voortgang) .dashboard-stat-label {
+    order: -1;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    font-size: 13px;
+}
+
+#scherm-dashboard .dashboard-stat:not(.dashboard-stat-voortgang) .dashboard-stat-getal {
+    font-size: 21px;
+    line-height: 1.2;
+    text-align: left;
+}
