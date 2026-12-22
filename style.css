@@ -6433,18 +6433,17 @@ textarea {
 /* Mobiele weergave */
 @media screen and (max-width: 480px) {
     .registraties-filters {
-        grid-template-columns: minmax(0, 1fr) 125px;
-        gap: 7px;
-    }
+    grid-template-columns: minmax(0, 1fr) 105px 90px;
+    gap: 6px;
+}
 
     #registratiesZoeken,
-    #registratiesTypeFilter {
-        height: 40px;
-        padding: 0 9px;
-        font-size: 12px;
-    }
-
-    #alleLessenLijst .les-datum {
-        font-size: 11px;
-    }
+#registratiesDatumFilter,
+#registratiesTypeFilter {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 7px;
+    font-size: 12px;
 }
