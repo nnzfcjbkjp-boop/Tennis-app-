@@ -6967,3 +6967,8 @@ textarea {
     color: var(--text);
     box-shadow: 0 6px 18px rgba(0, 0, 0, .10);
 }
+
+:root[data-theme="light"] #fabMenu .fab-item:not(.fab-les) .fab-icon {
+    background: rgba(36, 73, 106, .10);
+    color: var(--blue);
+}
