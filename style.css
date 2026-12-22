@@ -6636,7 +6636,8 @@ textarea {
     #scherm-dashboard.app-scherm.actief {
         display: grid;
         grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-        gap: 20px;
+        row-gap: 12px;
+        column-gap: 20px;
         align-items: start;
     }
 
