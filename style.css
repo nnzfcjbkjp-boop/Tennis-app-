@@ -6873,17 +6873,29 @@ textarea {
     color: var(--text);
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 768px) {
     .dashboard-omzet-grafiek {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px 10px;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 5px;
+        margin-top: 20px;
+    }
+
+    .dashboard-omzet-maand {
+        gap: 7px;
     }
 
     .dashboard-omzet-balk-container {
         height: 100px;
+        max-width: 100%;
     }
 
     .dashboard-omzet-maand strong {
+        font-size: 9px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .dashboard-omzet-maand span {
         font-size: 11px;
     }
 }
