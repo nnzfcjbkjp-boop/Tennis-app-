@@ -7202,4 +7202,30 @@ async function annuleerGeplandSeizoen(seizoenId) {
     await laadEerdereSeizoenen();
 }
 
+// =====================================
+// THEMA INSTELLEN EN OPSLAAN
+// =====================================
+
+function stelThemaIn(thema) {
+    document.documentElement.setAttribute("data-theme", thema);
+    localStorage.setItem("appThema", thema);
+}
+
+// Thema laden bij openen van de app
+document.addEventListener("DOMContentLoaded", () => {
+    const opgeslagenThema = localStorage.getItem("appThema") || "dark";
+
+    stelThemaIn(opgeslagenThema);
+
+    const themaKeuze = document.getElementById("themaKeuze");
+
+    if (themaKeuze) {
+        themaKeuze.value = opgeslagenThema;
+
+        themaKeuze.addEventListener("change", () => {
+            stelThemaIn(themaKeuze.value);
+        });
+    }
+});
+
 
