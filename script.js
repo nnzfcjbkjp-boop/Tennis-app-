@@ -3680,8 +3680,14 @@ if (typeFilter && !typeFilter.dataset.listenerToegevoegd) {
     typeFilter.dataset.listenerToegevoegd = "true";
 }
 
+if (datumFilter && !datumFilter.dataset.listenerToegevoegd) {
+    datumFilter.addEventListener("change", updateDashboard);
+    datumFilter.dataset.listenerToegevoegd = "true";
+}    
+
 const zoekterm = zoekVeld?.value.trim().toLowerCase() || "";
 const gekozenType = typeFilter?.value || "alles";
+const gekozenDatum = datumFilter?.value || "";
 
 // Bepalen of een registratie les of uitval is
 const isUitvalRegistratie = les => {
@@ -3707,6 +3713,7 @@ const gefilterdeRegistraties = lessen
 
         if (gekozenType === "les" && isUitval) return false;
         if (gekozenType === "uitval" && !isUitval) return false;
+        if (gekozenDatum && les.datum !== gekozenDatum) return false;
 
         const naam = les.categorie_naam || les.type || "";
 
