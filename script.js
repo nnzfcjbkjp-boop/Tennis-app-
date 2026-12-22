@@ -3452,21 +3452,31 @@ let vandaagHtml = "";
     .sort((a, b) => a.tijdstip.localeCompare(b.tijdstip))
     .forEach((les) => {
 
-    const naam =
+   const categorie = categorieen.find(
+    c => Number(c.id) === Number(les.categorie_id)
+);
+
+const naam =
     les.categorie_naam
     ? esc(les.categorie_naam)
-        : les.type === "prive"
-        ? "🎾 Privéles"
-        : les.type === "groep"
-        ? "👥 Groepsles"
-        : les.type === "weersomstandigheden"
-        ? "🌧️ Weer"
-        : les.type === "vakantie"
-        ? "🏖️ Vakantie"
-        : les.type === "trainer_afwezig"
-        ? "🚫 Trainer afwezig"
-        : "🙃 Leerling afwezig";
-
+    : categorie?.naam
+    ? esc(categorie.naam)
+    : les.type === "prive"
+    ? "Privéles"
+    : les.type === "groep"
+    ? "Groepsles"
+    : les.type === "weersomstandigheden"
+    ? "Weersomstandigheden"
+    : les.type === "vakantie"
+    ? "Vakantie"
+    : les.type === "trainer_afwezig"
+    ? "Trainer afwezig"
+    : les.type === "leerling_afwezig"
+    ? "Leerling afwezig"
+    : les.type === "uitval"
+    ? "Uitval"
+    : "Overige registratie";
+        
     vandaagHtml += `
         <div class="les-item-compact">
 
