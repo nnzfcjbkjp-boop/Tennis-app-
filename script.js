@@ -3799,8 +3799,6 @@ document.getElementById("alleLessenInhoud").style.display =
 document.getElementById("alleLessenToggle").textContent =
     alleLessenOpen ? "▲" : "▼";
 
-    
-
 // Seizoensmonitor op basis van het opgeslagen seizoensrooster
     
 const geselecteerdVoortgangSeizoen =
