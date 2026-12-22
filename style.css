@@ -4262,10 +4262,10 @@ textarea[id^="kalender-notitie-"] {
     min-height: 88px;
     padding: 14px;
     box-sizing: border-box;
-    border: 1px solid rgba(255,255,255,.07);
+    border: 1px solid rgba(100, 116, 139, .15);
     border-radius: 19px;
-    background: linear-gradient(145deg, #293B68, #22335B);
-    box-shadow: 0 4px 12px rgba(0,0,0,.10);
+    background: var(--card-hover);
+    box-shadow: 0 4px 12px rgba(0,0,0,.06);
 }
 
 #scherm-financien .dashboard-financieel-label,
@@ -4310,8 +4310,9 @@ textarea[id^="kalender-notitie-"] {
     width: 100%;
     height: 46px;
     border-radius: 13px;
-    background: #24335F;
-    color: white;
+    background: var(--card-hover);
+    color: var(--text);
+    border: 1px solid rgba(100, 116, 139, .25);
 }
 
 #scherm-financien .finance-season-grid .omzet-stat:last-child {
