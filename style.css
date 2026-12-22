@@ -1469,8 +1469,8 @@ hr {
 .kalender-weekoverzicht {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 6px;
-    margin-bottom: 18px;
+    gap: 4px;
+    margin-bottom: 12px;
 }
 
 .kalender-weekdag {
@@ -1478,14 +1478,14 @@ hr {
     border: 1px solid transparent;
     border-radius: 10px;
     min-width: 0;
-    min-height: 66px;
-    padding: 8px 2px;
+    min-height: 58px;
+    padding: 6px 2px;
     color: white;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 5px;
     cursor: pointer;
     font: inherit;
 }
