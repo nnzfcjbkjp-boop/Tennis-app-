@@ -6379,12 +6379,10 @@ async function verwijderAccount() {
 // =========================
 
 
-async function laadInstellingenUitSupabase() {
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
+async function laadInstellingenUitSupabase(user = huidigeGebruiker) {
 
-    if (userError || !user) {
-        console.error("Gebruiker niet ingelogd:", userError);
+    if (!user) {
+        console.error("Geen ingelogde gebruiker beschikbaar.");
         return;
     }
 
@@ -6416,7 +6414,7 @@ async function laadInstellingenUitSupabase() {
             return;
         }
 
-        return await laadInstellingenUitSupabase();
+       return await laadInstellingenUitSupabase(user);
     }
 
     priveTarief = Number(data.prive_tarief);
