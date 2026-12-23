@@ -3791,11 +3791,12 @@ textarea[id^="kalender-notitie-"] {
     justify-content: center;
     gap: 8px;
     border-radius: 15px;
-    background: linear-gradient(145deg, #293B68, #22335B);
+    background: var(--card-hover);
+    border: 1px solid rgba(100, 116, 139, .20);
 }
 
 .beheer-stat-kaart strong {
-    color: var(--text);
+    color: var(--lime);
     font-size: 25px;
     line-height: 1;
     font-weight: 800;
@@ -3819,7 +3820,7 @@ textarea[id^="kalender-notitie-"] {
 
 .beheer-gegevens-lijst {
     padding-top: 10px;
-    border-top: 1px solid rgba(255,255,255,.12);
+    border-top: 1px solid rgba(100, 116, 139, .20);
 }
 
 .beheer-gegevens-lijst > div {
