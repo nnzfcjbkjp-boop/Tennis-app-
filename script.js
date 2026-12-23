@@ -233,9 +233,14 @@ if (overgangError) {
 }
 
 console.log("Seizoenscontrole:", overgangData);
-await laadLessenUitSupabase();
-await laadActiviteitenUitSupabase();
-await laadInstellingenUitSupabase();
+// Onafhankelijke gegevens gelijktijdig laden
+await Promise.all([
+    laadLessenUitSupabase(),
+    laadActiviteitenUitSupabase(),
+    laadInstellingenUitSupabase()
+]);
+
+// Afhankelijke gegevens in de juiste volgorde laden
 await maakStandaardCategorieenAan();
 await laadCategorieenUitSupabase();
 await laadActiefSeizoenUitSupabase();
