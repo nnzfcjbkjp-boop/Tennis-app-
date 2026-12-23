@@ -4664,7 +4664,7 @@ textarea[id^="kalender-notitie-"] {
 
 #fabSubMenu .les-type-knop:not(.actief) svg,
 #fabSubMenu .les-type-knop:not(.actief) small {
-    color: #AAB8D2 !important;
+    color: var(--text-secondary) !important;
 }
 
 #fabSubMenu .afwijkend-tarief-knop {
