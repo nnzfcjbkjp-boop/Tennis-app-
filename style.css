@@ -7297,3 +7297,10 @@ input {
         font-size: 9px;
     }
 }
+
+/* Mobiel – minder witruimte boven dashboard */
+@media screen and (max-width: 768px) {
+    .container {
+        padding-top: calc(env(safe-area-inset-top) + 4px);
+    }
+}
