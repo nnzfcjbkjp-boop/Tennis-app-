@@ -7304,3 +7304,9 @@ input {
         padding-top: calc(env(safe-area-inset-top) + 4px);
     }
 }
+
+/* Dashboard – zichtbare scheidingslijn in licht thema */
+:root[data-theme="light"] .dashboard-header {
+    border-bottom-color: rgba(100, 116, 139, .25);
+}
+
