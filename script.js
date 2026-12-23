@@ -5878,13 +5878,10 @@ updateDashboard();
 }
 
 
-async function laadLessenUitSupabase() {
+async function laadLessenUitSupabase(user = huidigeGebruiker) {
 
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
-
-    if (userError || !user) {
-        console.error("Gebruiker niet gevonden:", userError);
+    if (!user) {
+        console.error("Geen ingelogde gebruiker beschikbaar.");
         return;
     }
 
