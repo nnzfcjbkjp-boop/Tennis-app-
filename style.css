@@ -4657,9 +4657,9 @@ textarea[id^="kalender-notitie-"] {
 /* Lesregistratie – definitieve knopafwerking */
 
 #fabSubMenu .les-type-knop:not(.actief) {
-    background: #24335F !important;
-    border: 1px solid rgba(255,255,255,.10) !important;
-    color: #D5DDF0 !important;
+    background: var(--card-hover) !important;
+    border: 1px solid rgba(100, 116, 139, .20) !important;
+    color: var(--text) !important;
 }
 
 #fabSubMenu .les-type-knop:not(.actief) svg,
