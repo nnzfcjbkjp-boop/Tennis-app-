@@ -4586,7 +4586,7 @@ textarea[id^="kalender-notitie-"] {
     border-radius: 8px;
     background: transparent !important;
 
-    color: #A8B5CC !important;
+    color: var(--text-secondary) !important;
     font-size: 12px !important;
     font-weight: 600 !important;
 
