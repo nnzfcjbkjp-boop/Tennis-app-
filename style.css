@@ -5266,9 +5266,9 @@ textarea {
 #scherm-instellingen-categorieen #nieuweCategorieFormulier {
     margin-top: 22px;
     padding: 18px;
-    border: 1px solid rgba(255, 255, 255, .08);
+    border: 1px solid rgba(100, 116, 139, .20);
     border-radius: 18px;
-    background: #22325D;
+    background: var(--card-hover);
 }
 
 #scherm-instellingen-categorieen #nieuweCategorieFormulier h3 {
