@@ -6528,13 +6528,10 @@ async function maakStandaardCategorieenAan(user = huidigeGebruiker) {
 }
 
 
-async function laadCategorieenUitSupabase() {
+async function laadCategorieenUitSupabase(user = huidigeGebruiker) {
 
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
-
-    if (userError || !user) {
-        console.error("Gebruiker ophalen mislukt:", userError);
+    if (!user) {
+        console.error("Geen ingelogde gebruiker beschikbaar.");
         return false;
     }
 
