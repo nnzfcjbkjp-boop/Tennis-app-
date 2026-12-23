@@ -5360,16 +5360,13 @@ async function resetAdministratie() {
     window.location.reload();
 }
 
-async function laadActiefSeizoenUitSupabase() {
+async function laadActiefSeizoenUitSupabase(user = huidigeGebruiker) {
 
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
-
-    if (userError || !user) {
-        console.error("Gebruiker niet gevonden:", userError);
+    if (!user) {
+        console.error("Geen ingelogde gebruiker beschikbaar.");
         return;
     }
-
+    
     const { data, error } = await supabaseClient
         .from("Seizoenen")
         .select("*")
