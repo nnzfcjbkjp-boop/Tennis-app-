@@ -2987,7 +2987,7 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     align-items: center;
     justify-content: center;
     border-radius: 16px;
-    background: #293B68;
+    background: var(--card-hover);
     color: var(--lime);
 }
 
@@ -4386,7 +4386,7 @@ textarea[id^="kalender-notitie-"] {
     margin-left: auto;
     border: 1px solid rgba(168, 240, 68, .35);
     border-radius: 12px;
-    background: #26365F;
+    background: var(--card-hover);
     color: var(--lime);
     font-size: 20px;
     cursor: pointer;
