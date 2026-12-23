@@ -99,6 +99,7 @@ let blokRegistratieBezig = false;
 // =========================
 
 let gebruikersOnboarding = null;
+let huidigeGebruiker = null;
 
 async function laadGebruikersOnboarding() {
 
@@ -204,13 +205,17 @@ window.onload = async function () {
     const appContainer = document.querySelector(".container");
 
     const { data: { session }, error } =
-        await supabaseClient.auth.getSession();
+    await supabaseClient.auth.getSession();
 
-    if (error || !session) {
-        loginScherm.style.display = "flex";
-        appContainer.style.display = "none";
-        return;
-    }
+if (error || !session) {
+    huidigeGebruiker = null;
+    loginScherm.style.display = "flex";
+    appContainer.style.display = "none";
+    return;
+}
+
+// Ingelogde gebruiker centraal beschikbaar maken
+huidigeGebruiker = session.user;
 
     loginScherm.style.display = "none";
     appContainer.style.display = "";
