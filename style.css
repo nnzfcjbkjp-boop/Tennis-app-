@@ -1440,7 +1440,7 @@ box-shadow: 0 5px 14px rgba(0,0,0,.08);
 
 .kalender-toggle,
 .kalender-navigatie button {
-    background: linear-gradient(145deg, #293B68, #22335B);
+    background: var(--card-hover);
     color: var(--lime);
     border: 1px solid rgba(168, 240, 68, .10);
     border-radius: 12px;
@@ -1454,7 +1454,7 @@ box-shadow: 0 5px 14px rgba(0,0,0,.08);
 .kalender-toggle:active,
 .kalender-navigatie button:active {
     transform: scale(.94);
-    background: #344875;
+    background: var(--card);
 }
 
 .kalender-navigatie {
@@ -6058,7 +6058,7 @@ textarea {
     align-items: center;
     gap: 4px;
     padding: 4px;
-    background: #111C3D;
+    background: var(--card-hover);
     border: 1px solid rgba(255,255,255,.07);
     border-radius: 11px;
     margin-bottom: 14px;
