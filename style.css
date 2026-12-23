@@ -7095,3 +7095,13 @@ input {
     border-radius: 17px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, .045);
 }
+
+/* FINANCIËN – BLAUWE TEGELS HORIZONTAAL UITLIJNEN */
+
+@media screen and (min-width: 1024px) {
+
+    #scherm-financien .finance-total-section .omzet-grid {
+        margin-top: 82px;
+    }
+
+}
