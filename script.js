@@ -5590,14 +5590,13 @@ async function laadEerdereSeizoenen() {
 
     if (!geplandeContainer || !afgeslotenContainer) return;
 
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
+    const user = huidigeGebruiker;
 
-    if (userError || !user) {
-        geplandeContainer.innerHTML = "<p>Je bent niet ingelogd.</p>";
-        afgeslotenContainer.innerHTML = "";
-        return;
-    }
+if (!user) {
+    geplandeContainer.innerHTML = "<p>Je bent niet ingelogd.</p>";
+    afgeslotenContainer.innerHTML = "";
+    return;
+}
 
     const { data, error } = await supabaseClient
         .from("Seizoenen")
