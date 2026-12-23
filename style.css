@@ -1473,9 +1473,9 @@ box-shadow: 0 5px 14px rgba(0,0,0,.08);
 }
 
 .kalender-keuze select {
-    background: #26365F;
-    color: white;
-    border: 1px solid #34446B;
+    background: var(--card-hover);
+    color: var(--text);
+    border: 1px solid rgba(100, 116, 139, .20);
     border-radius: 9px;
     padding: 9px 10px;
     font-size: 14px;
@@ -6309,10 +6309,10 @@ textarea {
     width: 280px;
     max-width: calc(100vw - 24px);
     padding: 14px;
-    background: #19264A;
-    border: 1px solid rgba(168, 240, 68, .2);
+    background: var(--card);
+    border: 1px solid rgba(100, 116, 139, .20);
     border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
     z-index: 9999;
 }
 
@@ -6324,7 +6324,7 @@ textarea {
 }
 
 .week-datum-popup-header span {
-    color: white;
+    color: var(--text);
     font-size: 14px;
     font-weight: 600;
     text-transform: capitalize;
@@ -6334,6 +6334,8 @@ textarea {
     min-width: 32px;
     min-height: 32px;
     font-size: 20px;
+    background: var(--card-hover);
+    color: var(--text);
 }
 
 .week-datum-weekdagen,
@@ -6363,8 +6365,8 @@ textarea {
     padding: 0 !important;
     border: 1px solid transparent !important;
     border-radius: 8px !important;
-    background: #26365F !important;
-    color: white !important;
+    background: var(--card-hover) !important;
+    color: var(--text) !important;
     font-size: 12px !important;
 }
 
@@ -6810,6 +6812,9 @@ textarea {
 
 .vandaag-vakantie {
     font-weight: 800;
+    background: var(--card-hover);
+    color: var(--text);
+    border: 1px solid rgba(100, 116, 139, .20);
 }
 
 /* Dashboardkaarten op desktop */
