@@ -7166,3 +7166,78 @@ input {
     border-left: 4px solid var(--lime);
     box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
 }
+
+
+/* =========================================
+   OVERIGE ONBOARDING EN UITLEGVENSTERS
+========================================= */
+
+/* Onboarding-checklist */
+.onboarding-checklist {
+    background: var(--card);
+    color: var(--text);
+    border-color: rgba(100, 116, 139, .20);
+}
+
+.onboarding-checklist-kop h2,
+.onboarding-taak strong {
+    color: var(--text);
+}
+
+.onboarding-checklist-kop p,
+.onboarding-checklist-voortgang,
+.onboarding-taak p,
+#onboardingVoortgangTekst {
+    color: var(--text-secondary);
+}
+
+.onboarding-checklist-balk {
+    background: var(--card-hover);
+}
+
+.onboarding-taak {
+    border-color: rgba(100, 116, 139, .20);
+}
+
+/* Uitlegvensters en appnaam-popup */
+.app-naam-popup {
+    background: var(--card);
+    color: var(--text);
+    border-color: rgba(100, 116, 139, .25);
+}
+
+.app-naam-popup-kop h3 {
+    color: var(--text);
+}
+
+.app-naam-popup p {
+    color: var(--text-secondary);
+}
+
+.app-naam-popup input {
+    background: var(--card-hover);
+    color: var(--text);
+    border-color: rgba(100, 116, 139, .30);
+}
+
+.app-naam-popup label {
+    color: var(--lime);
+}
+
+.onboarding-uitleg-sluiten {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.onboarding-uitleg-begrijp {
+    background: var(--lime);
+    color: #0B1230;
+}
+
+/* Overlay */
+.app-naam-overlay {
+    background: rgba(0, 0, 0, .55);
+}
