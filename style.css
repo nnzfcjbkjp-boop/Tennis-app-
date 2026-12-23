@@ -7016,3 +7016,8 @@ textarea {
         order: 4;
     }
 }
+
+textarea,
+input {
+    font-size: 16px !important;
+}
