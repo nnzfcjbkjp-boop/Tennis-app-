@@ -7288,3 +7288,12 @@ input {
         font-size: 12px;
     }
 }
+
+/* Compacte thema-keuze op mobiel */
+@media screen and (max-width: 768px) {
+    .thema-instelling-kaart #themaKeuze {
+        width: 90px;
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+}
