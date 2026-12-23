@@ -2799,7 +2799,7 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     align-items: center;
     justify-content: center;
     border-radius: 16px;
-    background: #293B68;
+    background: var(--card-hover);
     color: var(--lime);
 }
 
