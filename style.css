@@ -7251,3 +7251,40 @@ input {
 .app-naam-overlay {
     background: rgba(0, 0, 0, .55);
 }
+
+/* Omzet per maand – titel */
+
+.omzet-titel {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.omzet-titel h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 750;
+    color: var(--text);
+}
+
+.omzet-titel p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+@media screen and (max-width: 768px) {
+    .omzet-titel {
+        gap: 3px;
+    }
+
+    .omzet-titel h2 {
+        font-size: 16px;
+    }
+
+    .omzet-titel p {
+        font-size: 12px;
+    }
+}
