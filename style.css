@@ -7046,30 +7046,52 @@ input {
     }
 }
 
-/* FINANCIËLE KAARTEN VERFIJNEN */
+/* FINANCIËN – VERFIJNDE DESKTOPINDELING */
 
-#scherm-financien .finance-section {
-    padding: 22px;
-    border-radius: 24px;
+@media screen and (min-width: 1024px) {
+
+    #scherm-financien.app-scherm.actief {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 20px;
+        row-gap: 20px;
+        align-items: stretch;
+    }
+
+    /* Bovenste onderdelen over volledige breedte */
+    #scherm-financien > .finance-header-card,
+    #scherm-financien > .finance-month-section {
+        grid-column: 1 / -1;
+    }
+
+    /* Onderste kaarten naast elkaar */
+    #scherm-financien > .finance-season-section {
+        grid-column: 1;
+    }
+
+    #scherm-financien > .finance-total-section {
+        grid-column: 2;
+    }
+
+    /* Beide kaarten even hoog */
+    #scherm-financien > .finance-season-section,
+    #scherm-financien > .finance-total-section {
+        height: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Statistiektegels gelijkmatig verdelen */
+    #scherm-financien .finance-season-grid,
+    #scherm-financien .finance-total-section .omzet-grid {
+        grid-auto-rows: minmax(88px, auto);
+        align-content: start;
+    }
 }
 
-#scherm-financien .dashboard-financieel-stat,
-#scherm-financien .omzet-stat {
+/* Gelijke vormgeving van financiële tegels */
+
+#scherm-financien .finance-season-section .omzet-stat,
+#scherm-financien .finance-total-section .omzet-stat {
     border-radius: 17px;
-    box-shadow: 0 3px 10px rgba(0,0,0,.045);
-}
-
-#scherm-financien .dashboard-financieel-bedrag,
-#scherm-financien .omzet-waarde {
-    color: var(--success);
-    font-weight: 800;
-}
-
-/* FINANCIËLE BEDRAGEN – LIME MET SUBTIELE SCHADUW */
-
-#scherm-financien .dashboard-financieel-bedrag,
-#scherm-financien .omzet-waarde {
-    color: var(--lime) !important;
-    font-weight: 800;
-    text-shadow: 0 1px 2px rgba(100, 150, 30, 0.35);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .045);
 }
