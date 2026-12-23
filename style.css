@@ -7064,3 +7064,12 @@ input {
     color: var(--success);
     font-weight: 800;
 }
+
+/* FINANCIËLE BEDRAGEN – HELDER LIMEGROEN */
+
+#scherm-financien .dashboard-financieel-bedrag,
+#scherm-financien .omzet-waarde {
+    color: #C6FF59 !important;
+    font-weight: 800;
+    text-shadow: 0 0 8px rgba(198, 255, 89, 0.18);
+}
