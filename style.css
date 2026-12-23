@@ -6985,3 +6985,33 @@ textarea {
     color: var(--text) !important;
     border: 1px solid rgba(100, 116, 139, .20) !important;
 }
+
+/* MOBIEL DASHBOARD - JUISTE VOLGORDE */
+@media screen and (max-width: 768px) {
+
+    #scherm-dashboard.app-scherm.actief {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #scherm-dashboard .dashboard-kolom {
+        display: contents;
+    }
+
+    #scherm-dashboard > .vandaag-card,
+    #scherm-dashboard .vandaag-card {
+        order: 1;
+    }
+
+    #scherm-dashboard .kalender-card {
+        order: 2;
+    }
+
+    #scherm-dashboard .alle-lessen-card {
+        order: 3;
+    }
+
+    #scherm-dashboard .dashboard-omzet-card {
+        order: 4;
+    }
+}
