@@ -7065,11 +7065,11 @@ input {
     font-weight: 800;
 }
 
-/* FINANCIËLE BEDRAGEN – HELDER LIMEGROEN */
+/* FINANCIËLE BEDRAGEN – LIME MET SUBTIELE SCHADUW */
 
 #scherm-financien .dashboard-financieel-bedrag,
 #scherm-financien .omzet-waarde {
-    color: #C6FF59 !important;
+    color: var(--lime) !important;
     font-weight: 800;
-    text-shadow: 0 0 8px rgba(198, 255, 89, 0.18);
+    text-shadow: 0 1px 2px rgba(100, 150, 30, 0.35);
 }
