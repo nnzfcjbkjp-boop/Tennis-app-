@@ -7105,3 +7105,64 @@ input {
     }
 
 }
+
+
+/* =========================================
+   ONBOARDING EN MELDINGEN – THEMA-AFHANKELIJK
+========================================= */
+
+/* Welkomstvenster */
+.seizoen-onboarding-popup {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid rgba(100, 116, 139, .20);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
+}
+
+.seizoen-onboarding-popup h2,
+.seizoen-onboarding-stap-tekst strong {
+    color: var(--text);
+}
+
+.seizoen-onboarding-popup > .seizoen-onboarding-intro,
+.seizoen-onboarding-stap-tekst p {
+    color: var(--text-secondary);
+}
+
+.seizoen-onboarding-stappen {
+    background: var(--card-hover);
+}
+
+.seizoen-onboarding-icoon,
+.seizoen-onboarding-stap-icoon {
+    background: color-mix(in srgb, var(--lime) 12%, transparent);
+    color: var(--lime);
+}
+
+.seizoen-onboarding-subtitel {
+    color: var(--lime);
+}
+
+.seizoen-onboarding-nummer,
+.seizoen-onboarding-start {
+    background: var(--lime);
+    color: #0B1230;
+}
+
+.seizoen-onboarding-sluiten,
+.seizoen-onboarding-skip {
+    color: var(--text-secondary);
+}
+
+.seizoen-onboarding-skip:hover {
+    color: var(--text);
+}
+
+/* Toastmeldingen */
+.toast {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid rgba(100, 116, 139, .25);
+    border-left: 4px solid var(--lime);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
