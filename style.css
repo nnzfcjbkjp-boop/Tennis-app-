@@ -6978,3 +6978,10 @@ textarea {
     background: rgba(36, 73, 106, .10);
     color: var(--blue);
 }
+
+/* VAKANTIEKNOP - LICHT THEMA */
+:root[data-theme="light"] .vandaag-vakantie {
+    background: var(--card-hover) !important;
+    color: var(--text) !important;
+    border: 1px solid rgba(100, 116, 139, .20) !important;
+}
