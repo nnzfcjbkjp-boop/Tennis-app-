@@ -7021,3 +7021,46 @@ textarea,
 input {
     font-size: 16px !important;
 }
+
+/* FINANCIËN – NIEUWE DESKTOPINDELING */
+
+@media screen and (min-width: 1024px) {
+
+    #scherm-financien.app-scherm.actief {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        align-items: stretch;
+    }
+
+    #scherm-financien > .finance-header-card,
+    #scherm-financien > .finance-month-section {
+        grid-column: 1 / -1;
+    }
+
+    #scherm-financien > .finance-season-section {
+        grid-column: 1;
+    }
+
+    #scherm-financien > .finance-total-section {
+        grid-column: 2;
+    }
+}
+
+/* FINANCIËLE KAARTEN VERFIJNEN */
+
+#scherm-financien .finance-section {
+    padding: 22px;
+    border-radius: 24px;
+}
+
+#scherm-financien .dashboard-financieel-stat,
+#scherm-financien .omzet-stat {
+    border-radius: 17px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.045);
+}
+
+#scherm-financien .dashboard-financieel-bedrag,
+#scherm-financien .omzet-waarde {
+    color: var(--success);
+    font-weight: 800;
+}
