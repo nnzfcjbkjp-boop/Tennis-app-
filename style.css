@@ -2854,9 +2854,9 @@ body:has(#loginScherm[style*="display: flex"]) .bottom-nav {
     height: 40px;
     box-sizing: border-box;
     padding: 0 14px;
-    border: 1px solid rgba(255,255,255,.09);
+    border: 1px solid rgba(100, 116, 139, .20);
     border-radius: 12px;
-    background: linear-gradient(145deg, #293B68, #22335B);
+    background: var(--card-hover);
     color: var(--text);
     font-size: 16px;
     font-weight: 700;
@@ -5202,9 +5202,9 @@ textarea {
     min-width: 0;
     padding: 16px;
     box-sizing: border-box;
-    border: 1px solid rgba(255, 255, 255, .07);
+    border: 1px solid rgba(100, 116, 139, .20);
     border-radius: 18px;
-    background: linear-gradient(145deg, #293B68, #22335B);
+    background: var(--card-hover);
 }
 
 #scherm-instellingen-categorieen .categorie-beheer-item strong {
@@ -6403,9 +6403,9 @@ textarea {
     margin: 0;
     padding: 0 12px;
     box-sizing: border-box;
-    border: 1px solid rgba(255, 255, 255, .09);
+    border: 1px solid rgba(100, 116, 139, .20);
     border-radius: 13px;
-    background: #24335F;
+    background: var(--card-hover);
     color: var(--text);
     font-size: 10px;
     text-align: left;
