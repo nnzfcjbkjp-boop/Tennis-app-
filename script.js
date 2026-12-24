@@ -236,11 +236,17 @@ if (overgangError) {
 
 console.log("Seizoenscontrole:", overgangData);
 // Onafhankelijke gegevens gelijktijdig laden
-await Promise.all([
+const laadResultaten = await Promise.all([
     laadLessenUitSupabase(),
     laadActiviteitenUitSupabase(),
     laadInstellingenUitSupabase()
 ]);
+
+if (laadResultaten.some(resultaat => resultaat !== true)) {
+    console.error("Opstarten afgebroken: niet alle gegevens konden worden geladen.");
+    toonMelding("Gegevens laden mislukt. Vernieuw de app.");
+    return;
+}
 
 // Afhankelijke gegevens in de juiste volgorde laden
 await maakStandaardCategorieenAan();
