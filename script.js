@@ -249,11 +249,43 @@ if (laadResultaten.some(resultaat => resultaat !== true)) {
 }
 
 // Afhankelijke gegevens in de juiste volgorde laden
-await maakStandaardCategorieenAan();
-await laadCategorieenUitSupabase();
-await laadActiefSeizoenUitSupabase();
-await laadEerdereSeizoenen();
 
+const standaardCategorieenGeladen =
+    await maakStandaardCategorieenAan();
+
+if (standaardCategorieenGeladen !== true) {
+    console.error("Standaardcategorieën laden mislukt.");
+    toonMelding("Categorieën laden mislukt. Vernieuw de app.");
+    return;
+}
+
+const categorieenGeladen =
+    await laadCategorieenUitSupabase();
+
+if (categorieenGeladen !== true) {
+    console.error("Categorieën laden mislukt.");
+    toonMelding("Categorieën laden mislukt. Vernieuw de app.");
+    return;
+}
+
+const actiefSeizoenGeladen =
+    await laadActiefSeizoenUitSupabase();
+
+if (actiefSeizoenGeladen !== true) {
+    console.error("Actief seizoen laden mislukt.");
+    toonMelding("Seizoensgegevens laden mislukt. Vernieuw de app.");
+    return;
+}
+
+const eerdereSeizoenenGeladen =
+    await laadEerdereSeizoenen();
+
+if (eerdereSeizoenenGeladen !== true) {
+    console.error("Eerdere seizoenen laden mislukt.");
+    toonMelding("Seizoensgegevens laden mislukt. Vernieuw de app.");
+    return;
+}
+    
 // Onboardingstatus ophalen
 await laadGebruikersOnboarding();
 
