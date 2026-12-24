@@ -5253,11 +5253,10 @@ function openAdministratiebeheer() {
 
 async function laadAdministratieOverzicht() {
 
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
+    const user = huidigeGebruiker;
 
-    if (userError || !user) {
-        console.error("Gebruiker niet ingelogd:", userError);
+    if (!user) {
+        console.error("Geen ingelogde gebruiker beschikbaar.");
         return;
     }
 
