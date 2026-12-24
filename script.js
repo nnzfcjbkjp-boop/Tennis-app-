@@ -5589,14 +5589,17 @@ async function laadEerdereSeizoenen() {
     const afgeslotenContainer =
         document.getElementById("eerdereSeizoenenLijst");
 
-    if (!geplandeContainer || !afgeslotenContainer) return;
+   if (!geplandeContainer || !afgeslotenContainer) {
+    console.error("Seizoencontainers niet gevonden.");
+    return false;
+}
 
     const user = huidigeGebruiker;
 
 if (!user) {
     geplandeContainer.innerHTML = "<p>Je bent niet ingelogd.</p>";
     afgeslotenContainer.innerHTML = "";
-    return;
+    return false;
 }
 
     const { data, error } = await supabaseClient
@@ -5610,7 +5613,7 @@ if (!user) {
         console.error("Seizoenen ophalen mislukt:", error);
         geplandeContainer.innerHTML = "<p>Seizoenen konden niet worden geladen.</p>";
         afgeslotenContainer.innerHTML = "";
-        return;
+        return false;
     }
 
     alleSeizoenen = [
@@ -5725,6 +5728,8 @@ function maakSeizoenKaart(seizoen) {
             ${afgeslotenSeizoenen.map(maakSeizoenKaart).join("")}
            </div>`
         : "<p>Nog geen afgesloten seizoenen.</p>";
+
+     return true;
 }
 
 async function slaRoosterSeizoenOp(seizoenId) {
