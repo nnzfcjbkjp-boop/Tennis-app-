@@ -5364,9 +5364,9 @@ async function laadActiefSeizoenUitSupabase(user = huidigeGebruiker) {
 
     if (!user) {
         console.error("Geen ingelogde gebruiker beschikbaar.");
-        return;
+        return false;
     }
-    
+
     const { data, error } = await supabaseClient
         .from("Seizoenen")
         .select("*")
@@ -5376,13 +5376,13 @@ async function laadActiefSeizoenUitSupabase(user = huidigeGebruiker) {
 
     if (error) {
         console.error("Actief seizoen ophalen mislukt:", error);
-        return;
+        return false;
     }
 
     if (!data) {
         actiefSeizoen = null;
-        console.error("Geen actief seizoen gevonden.");
-        return;
+        toonHuidigSeizoen();
+        return true;
     }
 
     actiefSeizoen = data;
@@ -5394,9 +5394,10 @@ async function laadActiefSeizoenUitSupabase(user = huidigeGebruiker) {
 
     document.getElementById("seizoenWeken").value = seizoenWeken;
 
-toonHuidigSeizoen();
-}
+    toonHuidigSeizoen();
 
+    return true;
+}
 
 function toonHuidigSeizoen() {
 
