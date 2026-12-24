@@ -101,13 +101,10 @@ let blokRegistratieBezig = false;
 let gebruikersOnboarding = null;
 let huidigeGebruiker = null;
 
-async function laadGebruikersOnboarding() {
+async function laadGebruikersOnboarding(user = huidigeGebruiker) {
 
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
-
-    if (userError || !user) {
-        console.error("Gebruiker ophalen voor onboarding mislukt:", userError);
+    if (!user) {
+        console.error("Geen ingelogde gebruiker beschikbaar voor onboarding.");
         return false;
     }
 
