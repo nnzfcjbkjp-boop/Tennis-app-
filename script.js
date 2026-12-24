@@ -5872,7 +5872,7 @@ async function laadLessenUitSupabase(user = huidigeGebruiker) {
 
     if (!user) {
         console.error("Geen ingelogde gebruiker beschikbaar.");
-        return;
+        return false;
     }
 
     const alleOpgehaaldeLessen = [];
@@ -5890,7 +5890,7 @@ async function laadLessenUitSupabase(user = huidigeGebruiker) {
 
         if (error) {
             console.error("Lessen ophalen mislukt:", error);
-            return;
+            return false;
         }
 
         alleOpgehaaldeLessen.push(...(data || []));
@@ -5905,6 +5905,7 @@ async function laadLessenUitSupabase(user = huidigeGebruiker) {
     lessen = alleOpgehaaldeLessen;
 
     console.log("Totaal lessen opgehaald:", lessen.length);
+    return true;
 }
 
 async function voegLesToeAanSupabase(les) {
@@ -6074,7 +6075,7 @@ async function laadActiviteitenUitSupabase(user = huidigeGebruiker) {
 
     if (!user) {
         console.error("Geen ingelogde gebruiker beschikbaar.");
-        return;
+        return false;
     }
 
     const { data, error } = await supabaseClient
@@ -6084,12 +6085,13 @@ async function laadActiviteitenUitSupabase(user = huidigeGebruiker) {
 
     if (error) {
         console.error("Activiteiten ophalen mislukt:", error);
-        return;
+        return false;
     }
 
-    activiteiten = data || [];
-}
+      activiteiten = data || [];
 
+    return true;
+}
 async function voegActiviteitToeAanSupabase(activiteit) {
 
     const { data: { user }, error: userError } =
