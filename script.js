@@ -6375,7 +6375,7 @@ async function laadInstellingenUitSupabase(user = huidigeGebruiker) {
 
     if (!user) {
         console.error("Geen ingelogde gebruiker beschikbaar.");
-        return;
+        return false;
     }
 
     const { data, error } = await supabaseClient
@@ -6386,7 +6386,7 @@ async function laadInstellingenUitSupabase(user = huidigeGebruiker) {
 
     if (error) {
         console.error("Instellingen ophalen mislukt:", error);
-        return;
+        return false;
     }
 
     if (!data) {
@@ -6403,7 +6403,7 @@ async function laadInstellingenUitSupabase(user = huidigeGebruiker) {
 
         if (insertError) {
             console.error("Standaardinstellingen aanmaken mislukt:", insertError);
-            return;
+            return false;
         }
 
        return await laadInstellingenUitSupabase(user);
@@ -6419,7 +6419,9 @@ async function laadInstellingenUitSupabase(user = huidigeGebruiker) {
     document.getElementById("seizoenWeken").value = seizoenWeken;
     document.getElementById("appNaamTitel").textContent = appNaam;
 
-    document.title = appNaam;
+        document.title = appNaam;
+
+    return true;
 }
 
 
