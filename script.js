@@ -5175,9 +5175,6 @@ async function laadAccountGegevens() {
     emailElement.textContent = user.email || "Geen e-mailadres bekend";
 }
 
-    emailElement.textContent = user.email || "Geen e-mailadres bekend";
-}
-
 function openInstellingenOverzicht() {
 
     document.querySelectorAll(".app-scherm").forEach(scherm => {
