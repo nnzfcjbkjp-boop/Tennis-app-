@@ -5163,16 +5163,17 @@ if (onderdeel === "account") {
 }
 
 async function laadAccountGegevens() {
-    const { data: { user }, error } =
-        await supabaseClient.auth.getUser();
-
+    const user = huidigeGebruiker;
     const emailElement = document.getElementById("accountEmail");
 
-    if (error || !user) {
-        console.error("Accountgegevens ophalen mislukt:", error);
+    if (!user) {
+        console.error("Geen ingelogde gebruiker beschikbaar.");
         emailElement.textContent = "Niet beschikbaar";
         return;
     }
+
+    emailElement.textContent = user.email || "Geen e-mailadres bekend";
+}
 
     emailElement.textContent = user.email || "Geen e-mailadres bekend";
 }
