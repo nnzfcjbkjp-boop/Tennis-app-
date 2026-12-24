@@ -287,7 +287,13 @@ if (eerdereSeizoenenGeladen !== true) {
 }
     
 // Onboardingstatus ophalen
-await laadGebruikersOnboarding();
+const onboardingGeladen = await laadGebruikersOnboarding();
+
+if (onboardingGeladen !== true) {
+    console.error("Onboardingstatus kon niet worden geladen.");
+    toonMelding("Instellingen laden mislukt. Vernieuw de app.");
+    return;
+}
 
 // Welkomstintroductie alleen tonen bij eerste gebruik
 const introPopup = document.getElementById("seizoenOnboarding");
