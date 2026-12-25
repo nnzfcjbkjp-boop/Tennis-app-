@@ -2396,6 +2396,11 @@ async function opslaanKalenderNotitie(index) {
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De notitie kon niet worden opgeslagen.");
+    return;
+    }
+    
     const notitie = document.getElementById(
         `kalender-notitie-${index}`
     ).value.trim();
@@ -2431,6 +2436,11 @@ async function opslaanKalenderLes(index) {
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De les kon niet worden gewijzigd.");
+    return;
+    }
+    
     const selectie = document.getElementById(
         `kalender-edit-type-${index}`
     ).value;
