@@ -4592,7 +4592,6 @@ const opgeslagenActiviteit =
     await voegActiviteitToeAanSupabase(activiteit);
 
 if (!opgeslagenActiviteit) {
-    toonMelding("Activiteit opslaan mislukt.");
     return;
 }
 
@@ -6174,7 +6173,7 @@ async function voegActiviteitToeAanSupabase(activiteit) {
 
     if (error) {
         console.error("Activiteit opslaan mislukt:", error);
-        toonMelding("Activiteit opslaan mislukt. Controleer je internetverbinding.");
+        toonMelding("Geen internetverbinding. De activiteit kon niet worden opgeslagen.");
         return null;
     }
 
