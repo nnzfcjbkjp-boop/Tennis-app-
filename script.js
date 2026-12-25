@@ -5983,7 +5983,7 @@ async function voegLesToeAanSupabase(les) {
 
     if (seizoenError) {
         console.error("Seizoenen ophalen mislukt:", seizoenError);
-        toonMelding("Seizoen controleren mislukt.");
+        toonMelding("Geen internetverbinding. De les kon niet worden opgeslagen.");
         return null;
     }
 
