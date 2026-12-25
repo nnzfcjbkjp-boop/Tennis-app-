@@ -7259,6 +7259,11 @@ async function annuleerGeplandSeizoen(seizoenId) {
 
     if (!bevestiging) return;
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. Het seizoen kon niet worden geannuleerd.");
+    return;
+    }
+
     const { data, error } = await supabaseClient.rpc(
         "annuleer_gepland_seizoen",
         {
