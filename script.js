@@ -5417,6 +5417,11 @@ async function resetAdministratie() {
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De administratie kon niet worden gereset.");
+    return;
+    }
+
     const knop = document.getElementById("beheerResetKnop");
     knop.disabled = true;
 
