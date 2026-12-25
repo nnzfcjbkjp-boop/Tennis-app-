@@ -204,6 +204,7 @@ window.onload = async function () {
     const { data: { session }, error } =
     await supabaseClient.auth.getSession();
 
+    
 if (error || !session) {
     huidigeGebruiker = null;
     loginScherm.style.display = "flex";
@@ -5960,14 +5961,19 @@ async function laadLessenUitSupabase(user = huidigeGebruiker) {
 
 async function voegLesToeAanSupabase(les) {
 
-       const user = huidigeGebruiker;
+    if (!navigator.onLine) {
+        toonMelding("Geen internetverbinding. De les kon niet worden opgeslagen.");
+        return null;
+    }
+
+    const user = huidigeGebruiker;
 
     if (!user) {
         console.error("Geen ingelogde gebruiker beschikbaar.");
         toonMelding("Je moet opnieuw inloggen.");
         return null;
     }
-
+    
     if (!les.datum) {
         toonMelding("Geen geldige lesdatum.");
         return null;
