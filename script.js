@@ -832,6 +832,12 @@ async function slaSeizoenWekenOp() {
         return;
     }
 
+    if (!navigator.onLine) {
+        toonMelding("Geen internetverbinding. De lesweken konden niet worden opgeslagen.");
+        invoer.value = actiefSeizoen.seizoen_weken;
+        return;
+    }
+
     const { error } = await supabaseClient
         .from("Seizoenen")
         .update({
@@ -854,7 +860,6 @@ async function slaSeizoenWekenOp() {
 
     toonMelding("Aantal lesweken opgeslagen.");
 }
-
 
 function startNieuwSeizoen() {
 
