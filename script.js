@@ -5960,12 +5960,11 @@ async function laadLessenUitSupabase(user = huidigeGebruiker) {
 
 async function voegLesToeAanSupabase(les) {
 
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
+       const user = huidigeGebruiker;
 
-    if (userError || !user) {
-        console.error("Gebruiker niet ingelogd:", userError);
-        toonMelding("Je moet ingelogd zijn.");
+    if (!user) {
+        console.error("Geen ingelogde gebruiker beschikbaar.");
+        toonMelding("Je moet opnieuw inloggen.");
         return null;
     }
 
@@ -6056,7 +6055,6 @@ if (les.vast_moment === true && teltMeeSeizoen) {
 
     return data;
 }
-
 
 async function updateLesInSupabase(les) {
 
