@@ -416,6 +416,11 @@ async function verwijderActiviteitUitKalender(index) {
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De activiteit kon niet worden verwijderd.");
+    return;
+    }
+
     const verwijderd =
         await verwijderActiviteitUitSupabase(activiteit.id);
 
