@@ -6061,16 +6061,17 @@ if (les.vast_moment === true && teltMeeSeizoen) {
     return data;
 }
 
+
 async function updateLesInSupabase(les) {
 
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
+    if (!navigator.onLine) {
+        return false;
+    }
 
-    if (userError || !user || !les?.id) {
-        console.error(
-            "Les bijwerken: gebruiker of les ontbreekt.",
-            userError
-        );
+    const user = huidigeGebruiker;
+
+    if (!user || !les?.id) {
+        console.error("Les bijwerken: gebruiker of les ontbreekt.");
         return false;
     }
 
