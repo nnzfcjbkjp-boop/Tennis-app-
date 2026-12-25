@@ -1751,6 +1751,11 @@ async function resetAlleLessen() {
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De registraties konden niet worden verwijderd.");
+    return;
+    }
+
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
 
