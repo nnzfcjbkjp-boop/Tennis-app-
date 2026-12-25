@@ -6146,13 +6146,20 @@ async function laadActiviteitenUitSupabase(user = huidigeGebruiker) {
 
     return true;
 }
+
+
 async function voegActiviteitToeAanSupabase(activiteit) {
 
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
+    if (!navigator.onLine) {
+        toonMelding("Geen internetverbinding. De activiteit kon niet worden opgeslagen.");
+        return null;
+    }
 
-    if (userError || !user) {
-        console.error("Gebruiker niet gevonden:", userError);
+    const user = huidigeGebruiker;
+
+    if (!user) {
+        console.error("Geen ingelogde gebruiker beschikbaar.");
+        toonMelding("Je moet opnieuw inloggen.");
         return null;
     }
 
@@ -6167,6 +6174,7 @@ async function voegActiviteitToeAanSupabase(activiteit) {
 
     if (error) {
         console.error("Activiteit opslaan mislukt:", error);
+        toonMelding("Activiteit opslaan mislukt. Controleer je internetverbinding.");
         return null;
     }
 
