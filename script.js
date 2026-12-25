@@ -335,6 +335,11 @@ async function verwijderLes(index) {
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De les kon niet worden verwijderd.");
+    return;
+}
+
     const verwijderd =
         await verwijderLesUitSupabase(les.id);
 
@@ -371,6 +376,11 @@ async function verwijderLesUitKalender(index) {
     if (!les?.id) {
         toonMelding("Les niet gevonden.");
         return;
+    }
+
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De les kon niet worden verwijderd.");
+    return;
     }
 
     const verwijderd = await verwijderLesUitSupabase(les.id);
