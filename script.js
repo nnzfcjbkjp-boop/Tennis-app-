@@ -1070,6 +1070,11 @@ async function slaNieuwSeizoenOp() {
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. Het nieuwe seizoen kon niet worden opgeslagen.");
+    return;
+    }
+
     const knop = document.querySelector(
         "#bevestigNieuwSeizoenOverlay button:last-child"
     );
