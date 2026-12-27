@@ -6434,9 +6434,14 @@ async function verwijderAccount() {
     if (invoer === null) return;
 
     if (invoer.trim().toLowerCase() !== user.email.toLowerCase()) {
-        alert("Het e-mailadres komt niet overeen. Er is niets verwijderd.");
-        return;
-    }
+    alert("Het e-mailadres komt niet overeen. Er is niets verwijderd.");
+    return;
+}
+
+if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. Je account kon niet worden verwijderd.");
+    return;
+}
 
     try {
 
