@@ -6967,6 +6967,11 @@ async function verwijderCategorie(categorieId) {
 
     if (!bevestigd) return;
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De categorie kon niet worden verwijderd.");
+    return;
+}
+
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
 
