@@ -7323,13 +7323,20 @@ async function importeerBackup(event) {
             throw new Error("Je moet ingelogd zijn.");
         }
 
-        // Herstel uitvoeren als één database-transactie
-        const { data, error } = await supabaseClient.rpc(
-            "herstel_backup",
-            {
-                p_backup: backup
-            }
-        );
+        // Laadscherm tonen tijdens het herstellen
+const laadOverlay = document.getElementById("backupLaadOverlay");
+
+if (laadOverlay) {
+    laadOverlay.classList.add("zichtbaar");
+}
+
+// Herstel uitvoeren als één database-transactie
+const { data, error } = await supabaseClient.rpc(
+    "herstel_backup",
+    {
+        p_backup: backup
+    }
+);
 
         if (error) throw error;
 
@@ -7352,11 +7359,18 @@ async function importeerBackup(event) {
             error.message || "Het herstellen van de back-up is mislukt."
         );
 
-    } finally {
+   } finally {
 
-        // Bestand opnieuw kunnen selecteren
-        event.target.value = "";
+    // Laadscherm verbergen
+    const laadOverlay = document.getElementById("backupLaadOverlay");
+
+    if (laadOverlay) {
+        laadOverlay.classList.remove("zichtbaar");
     }
+
+    // Bestand opnieuw kunnen selecteren
+    event.target.value = "";
+}
 }
 
 async function annuleerGeplandSeizoen(seizoenId) {
