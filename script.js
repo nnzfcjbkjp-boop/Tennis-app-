@@ -539,6 +539,18 @@ if (blurOverlay) {
 
 }
 
+function sluitFabMenu() {
+    document.getElementById("fabMenu").classList.remove("open");
+    document.getElementById("fabSubMenu").classList.remove("open");
+    document.getElementById("fabBlurOverlay").classList.remove("open");
+
+    document.querySelectorAll(".fab-label").forEach(label => {
+        label.classList.remove("show");
+    });
+
+    document.getElementById("fab").textContent = "+";
+}
+
 function openSubMenu(type) {
 
     const popup = document.getElementById("fabSubMenu");
