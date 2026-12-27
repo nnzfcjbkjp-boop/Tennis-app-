@@ -509,7 +509,15 @@ function toggleMenu() {
         document.getElementById("fab");
 
     menu.classList.toggle("open");
+    const blurOverlay = document.getElementById("fabBlurOverlay");
 
+if (blurOverlay) {
+    blurOverlay.classList.toggle(
+        "open",
+        menu.classList.contains("open")
+    );
+}
+    
     document
         .querySelectorAll(".fab-label")
         .forEach(label =>
@@ -531,12 +539,12 @@ function toggleMenu() {
 
 }
 
-
 function openSubMenu(type) {
 
     const popup = document.getElementById("fabSubMenu");
     const overlay = document.getElementById("overlay");
-
+    document.getElementById("fabBlurOverlay")
+    ?.classList.remove("open");
     // 1. LES TOEVOEGEN
   
 if (type === "les") {
@@ -4454,7 +4462,6 @@ function formatteerDatum(datum) {
 
 }
 
-
 function closePopup() {
 
     document.getElementById("overlay")
@@ -4467,8 +4474,10 @@ function closePopup() {
         .classList.remove("open");
 
     document.getElementById("fab").textContent = "+";
-}
 
+    document.getElementById("fabBlurOverlay")
+    ?.classList.remove("open");
+}
 
 async function registreerPopupLes() {
 
