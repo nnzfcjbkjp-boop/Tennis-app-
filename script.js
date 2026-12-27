@@ -4986,12 +4986,10 @@ document.addEventListener("click", function(event) {
         event.preventDefault();
         event.stopPropagation();
 
-        menu.classList.remove("open");
-        knop.textContent = "+";
+        sluitFabMenu();
     }
 
 }, true);
-
 // ===============================
 // SWIPE NAVIGATIE KALENDER
 // ===============================
