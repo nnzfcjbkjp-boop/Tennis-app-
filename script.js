@@ -5822,6 +5822,11 @@ function maakSeizoenKaart(seizoen) {
 
 async function slaRoosterSeizoenOp(seizoenId) {
 
+    if (!navigator.onLine) {
+    console.error("Geen internetverbinding. Seizoensrooster niet opgeslagen.");
+    return false;
+}
+    
     if (!seizoenId) {
         console.error("Geen seizoen-ID opgegeven.");
         return false;
