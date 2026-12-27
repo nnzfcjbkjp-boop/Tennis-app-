@@ -162,6 +162,11 @@ async function rondIntroductieAf(overgeslagen) {
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De introductie kon niet worden opgeslagen.");
+    return;
+}
+
     const { error } = await supabaseClient
         .from("GebruikersInstellingen")
         .update({
@@ -1552,6 +1557,11 @@ async function registreerBlok(categorieId) {
             return false;
         }
 
+        if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. Het lesblok kon niet worden geregistreerd.");
+    return false;
+}
+        
         const { data: seizoenen, error: seizoenError } =
             await supabaseClient
                 .from("Seizoenen")
@@ -3226,6 +3236,12 @@ async function bevestigCategorieenInstellingen() {
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De bevestiging kon niet worden opgeslagen.");
+    return;
+}
+    
+
     const { error } = await supabaseClient
         .from("GebruikersInstellingen")
         .update({
@@ -3256,6 +3272,11 @@ async function bevestigSeizoenRooster() {
         toonMelding("Je moet ingelogd zijn.");
         return;
     }
+
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De seizoenbevestiging kon niet worden opgeslagen.");
+    return;
+}
 
     if (!actiefSeizoen) {
         toonMelding("Maak eerst een seizoen aan.");
@@ -5061,6 +5082,11 @@ function bewerkAppNaam() {
         return;
     }
 
+        if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De appnaam kon niet worden opgeslagen.");
+    return;
+}
+
     const { error } = await supabaseClient
         .from("Instellingen")
         .upsert({
@@ -6743,6 +6769,11 @@ const toonInLesblok =
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De categorie kon niet worden opgeslagen.");
+    return;
+}
+
         let opslagFout = null;
 
     if (teBewerkenCategorieId !== null) {
@@ -6947,6 +6978,11 @@ async function wijzigCategorieStatus(categorieId) {
         console.error("Categorie status wijzigen mislukt:", error);
         toonMelding("Wijzigen van categorie mislukt.");
         return;
+    }
+
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De categoriewijziging kon niet worden opgeslagen.");
+    return;
     }
 
     const geladen = await laadCategorieenUitSupabase();
