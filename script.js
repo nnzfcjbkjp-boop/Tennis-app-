@@ -2345,6 +2345,11 @@ async function opslaanKalenderActiviteit(index) {
         return;
     }
 
+    if (!navigator.onLine) {
+    toonMelding("Geen internetverbinding. De activiteit kon niet worden gewijzigd.");
+    return;
+}
+
     const opgeslagen = await updateActiviteitInSupabase(gewijzigdeActiviteit);
 
     if (!opgeslagen) {
