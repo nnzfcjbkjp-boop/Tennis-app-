@@ -1704,17 +1704,29 @@ async function registreerBlok(categorieId) {
             }
         }
 
-        const { data: opgeslagen, error: insertError } =
-            await supabaseClient
-                .from("Lessen")
-                .insert(rijen)
-                .select();
+        // Laadscherm tonen voordat de registraties worden opgeslagen
+const laadOverlay = document.getElementById("lesblokLaadOverlay");
+
+if (laadOverlay) {
+    laadOverlay.classList.add("zichtbaar");
+}
+
+const { data: opgeslagen, error: insertError } =
+    await supabaseClient
+        .from("Lessen")
+        .insert(rijen)
+        .select();
 
         if (insertError) {
-            console.error("Lesblok opslaan mislukt:", insertError);
-            toonMelding("Opslaan van het lesblok mislukt.");
-            return false;
-        }
+    console.error("Lesblok opslaan mislukt:", insertError);
+
+    if (laadOverlay) {
+        laadOverlay.classList.remove("zichtbaar");
+    }
+
+    toonMelding("Opslaan van het lesblok mislukt.");
+    return false;
+}
 
         lessen.push(...opgeslagen);
 
@@ -1746,24 +1758,35 @@ async function registreerBlok(categorieId) {
             }
         }
 
-        if (roosterFout) {
-            toonMelding(
-                `${opgeslagen.length} registraties opgeslagen. Een of meer roosters konden niet worden bijgewerkt.`
-            );
-        } else {
-            toonMelding(
-                `${opgeslagen.length} ${isVakantie ? "dagen" : "registraties"} toegevoegd`
-            );
-        }
+       // Laadscherm verbergen nadat alle verwerking klaar is
+if (laadOverlay) {
+    laadOverlay.classList.remove("zichtbaar");
+}
 
-        return true;
+if (roosterFout) {
+    toonMelding(
+        `${opgeslagen.length} registraties opgeslagen. Een of meer roosters konden niet worden bijgewerkt.`
+    );
+} else {
+    toonMelding(
+        `${opgeslagen.length} ${isVakantie ? "dagen" : "registraties"} toegevoegd`
+    );
+}
 
-    } catch (error) {
+return true;
 
-        console.error("Onverwachte fout bij lesblok:", error);
-        toonMelding("Er is iets misgegaan bij het registreren.");
-        return false;
+   } catch (error) {
+
+    const laadOverlay = document.getElementById("lesblokLaadOverlay");
+
+    if (laadOverlay) {
+        laadOverlay.classList.remove("zichtbaar");
     }
+
+    console.error("Onverwachte fout bij lesblok:", error);
+    toonMelding("Er is iets misgegaan bij het registreren.");
+    return false;
+}
 }
 
 // =========================
