@@ -5354,6 +5354,67 @@ function openInstellingenOverzicht() {
     document.body.scrollTop = 0;
 }
 
+// ================================
+// SWIPE TERUG BIJ INSTELLINGEN
+// ================================
+
+(function () {
+
+    let startX = 0;
+    let startY = 0;
+    let swipeActief = false;
+
+    const swipeDrempel = 80;
+    const randBreedte = 35;
+
+    document.addEventListener("touchstart", function (event) {
+
+        const detailScherm = document.querySelector(
+            "#scherm-instellingen-tarieven.actief, " +
+            "#scherm-instellingen-seizoendoel.actief, " +
+            "#scherm-instellingen-account.actief, " +
+            "#scherm-instellingen-categorieen.actief"
+        );
+
+        if (!detailScherm || event.touches.length !== 1) {
+            swipeActief = false;
+            return;
+        }
+
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+
+        swipeActief = startX <= randBreedte;
+
+    }, { passive: true });
+
+
+    document.addEventListener("touchend", function (event) {
+
+        if (!swipeActief || event.changedTouches.length !== 1) {
+            swipeActief = false;
+            return;
+        }
+
+        const eindX = event.changedTouches[0].clientX;
+        const eindY = event.changedTouches[0].clientY;
+
+        const verschilX = eindX - startX;
+        const verschilY = Math.abs(eindY - startY);
+
+        if (
+            verschilX >= swipeDrempel &&
+            verschilY < 70
+        ) {
+            openInstellingenOverzicht();
+        }
+
+        swipeActief = false;
+
+    }, { passive: true });
+
+})();
+
 function navigeerNaar(scherm) {
 
     document.querySelectorAll(".app-scherm").forEach(element => {
