@@ -220,6 +220,15 @@ if (error || !session) {
 // Ingelogde gebruiker centraal beschikbaar maken
 huidigeGebruiker = session.user;
 
+// Laadscherm tonen tijdens het opstarten
+const laadScherm = document.getElementById("laadScherm");
+
+if (laadScherm) {
+    laadScherm.classList.add("zichtbaar");
+}
+
+try {
+
     loginScherm.style.display = "none";
     appContainer.style.display = "";
 
@@ -320,6 +329,16 @@ const resetKnop = document.getElementById("beheerResetKnop");
 if (resetKnop) {
     resetKnop.addEventListener("click", resetAdministratie);
 }
+
+} finally {
+
+    // Laadscherm altijd verbergen, ook bij een fout
+    if (laadScherm) {
+        laadScherm.classList.remove("zichtbaar");
+    }
+
+}
+
 };
 
 // =========================
