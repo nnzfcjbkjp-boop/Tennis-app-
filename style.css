@@ -750,6 +750,24 @@ box-shadow: 0 5px 14px rgba(0,0,0,.08);
     bottom: 24px;
 }
 
+/* Blur achtergrond bij openen plusmenu */
+#fabBlurOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9997;
+    background: rgba(0, 0, 0, .18);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+#fabBlurOverlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
 #fabMenu .fab-item {
     white-space: nowrap;
     position: fixed;
